@@ -2,6 +2,7 @@
 // 가이드 내용은 data/apps.json의 각 프로그램 "guide" 항목을 고치세요.
 
 const $ = (sel) => document.querySelector(sel);
+const isBadgeOn = (a) => !a.badge_until || new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }) <= a.badge_until;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function section(title, inner) {
@@ -12,7 +13,7 @@ function render(app, site) {
   const g = app.guide || {};
   document.title = `${app.title} 사용 가이드 · ${site.name}`;
   $('.back').textContent = `← ${site.name}`;
-  $('#gMeta').innerHTML = `<span class="g-cat">${esc(app.category)}</span><span>${esc(app.type)}</span>${app.date ? `<span>${esc(app.date)}</span>` : ''}${app.badge ? `<span class="g-badge">${esc(app.badge)}</span>` : ''}`;
+  $('#gMeta').innerHTML = `<span class="g-cat">${esc(app.category)}</span><span>${esc(app.type)}</span>${app.date ? `<span>${esc(app.date)}</span>` : ''}${app.badge && isBadgeOn(app) ? `<span class="g-badge">${esc(app.badge)}</span>` : ''}`;
   $('#gTitle').textContent = app.title;
   $('#gSummary').textContent = app.summary;
 
