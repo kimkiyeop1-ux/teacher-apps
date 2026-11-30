@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ko" class="wide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드로 AI 입문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a warm, friendly study guide in Claude's own colours
+   IDEA a course book with an orange index tab rail on the left, read front to back
+   PICTURE an orange cover band with the seven-step learning route
+   COLOUR Claude orange (#d97757) on warm paper white; chapter 6 in a deeper clay
+   TYPE Noto Sans KR 900 titles + Noto Sans KR body
+   LAYOUT left sidebar of chapters and cards, content on the right; on phones the sidebar becomes a top chip bar */
+:root{color-scheme:light dark;
+--g:#d97757;--gd:light-dark(#b4532f,#f0a184);--gl:light-dark(#f8e6dc,#3a2419);--gll:light-dark(#fbf3ee,#21180f);
+--bg:light-dark(#faf9f5,#1a1917);--ink:light-dark(#2b2722,#f1ece4);--sub:light-dark(#6f675d,#b0a798);--line:light-dark(#ebe3d7,#38332c);--card:light-dark(#ffffff,#24221f);--code:light-dark(#2b2722,#121110)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none;border-right:1px solid var(--line);padding:24px 14px 32px;background:var(--gll)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin:0 6px 18px;color:var(--gd)}
+.brand i{width:32px;height:32px;border-radius:10px;background:radial-gradient(circle at 30% 25%,#ec9877,#d97757 55%,#bf5a38);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.search{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:16px "Noto Sans KR",sans-serif;background:var(--card);color:var(--ink);margin-bottom:16px}
+.search:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 45%,transparent);outline-offset:2px}
+.nav{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.nav>li>button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;color:var(--ink);font:700 15px "Noto Sans KR",sans-serif;padding:9px 10px;border-radius:10px;cursor:pointer;min-height:44px}
+.nav>li>button b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--gl);color:var(--gd);font-size:13px}
+.nav>li>button small{margin-left:auto;color:var(--sub);font-weight:500;font-size:13px}
+.nav>li>button:hover{background:var(--gl)}
+.nav>li.on>button{background:var(--g);color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--g) 30%,transparent)}
+.nav>li.on>button b{background:rgba(255,255,255,.22);color:#fff}
+.nav>li.on>button small{color:rgba(255,255,255,.85)}
+.nav>li.six>button b{background:light-dark(#f3e1da,#3b201a);color:light-dark(#8e3520,#f0a088)}
+.nav>li.six.on>button{background:#a8452e}
+.sub{list-style:none;margin:4px 0 8px 22px;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.sub a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:7px}
+.sub a:hover{background:var(--gl);color:var(--gd)}
+.sub a.all{color:var(--gd);font-weight:700}
+.sub a.on{background:var(--gl);color:var(--gd);font-weight:700}
+.sub a span{font-size:12.5px;color:var(--sub);margin-right:5px}
+.content{padding:0 0 60px}
+.cover{margin:20px clamp(12px,2.4vw,28px) 0;color:#fff;padding:clamp(28px,4vw,52px) clamp(18px,4vw,48px) 34px;border-radius:28px;position:relative;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 140% at 0% 0%,#ec9877 0%,#d97757 42%,#bf5a38 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -10px 24px rgba(120,40,10,.18) inset,0 18px 40px -12px rgba(150,60,25,.45),0 4px 10px rgba(150,60,25,.15)}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px)}
+.orb{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.orb.a{width:300px;height:300px;right:-70px;top:-110px;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),rgba(255,210,185,.25) 35%,rgba(190,80,45,.15) 70%,transparent 72%);box-shadow:-20px 30px 60px rgba(120,40,10,.18)}
+.orb.b{width:130px;height:130px;right:180px;bottom:-60px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),rgba(255,200,170,.2) 40%,transparent 70%)}
+.orb.c{width:54px;height:54px;right:120px;top:96px;background:radial-gradient(circle at 35% 30%,#fff3ea,#f2b394 45%,#c9663f 100%);box-shadow:6px 10px 18px rgba(110,35,10,.3)}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:900;margin:0 0 10px;text-wrap:balance;text-shadow:0 2px 0 rgba(140,50,20,.25),0 8px 24px rgba(110,35,10,.25)}
+.show{margin-top:24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:center;background:#fffaf6;color:#2b2722;border-radius:22px;padding:20px;box-shadow:0 14px 30px -10px rgba(110,35,10,.45),0 1px 0 #fff inset;position:relative}
+.show-pic{display:grid;place-items:center}
+.bw{width:100%;max-width:300px;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(120,50,20,.18);overflow:hidden;transform:rotate(-2deg)}
+.bw-bar{display:flex;align-items:center;gap:5px;background:#f3e5dc;padding:7px 10px;font-size:11.5px;color:#8a5a44}
+.bw-bar i{width:8px;height:8px;border-radius:50%;background:#e7b49c}
+.bw-bar span{margin-left:6px;font-weight:700}
+.bw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.bw-grid b{aspect-ratio:1;border-radius:12px;background:linear-gradient(160deg,#fbe9df,#f4cdb8);display:grid;place-items:center;font-size:24px;box-shadow:inset 0 -3px 0 rgba(180,80,40,.12);animation:tile 3s var(--d) infinite}
+@keyframes tile{0%,70%,100%{transform:none}10%{transform:translateY(-5px)}20%{transform:none}}
+.show-tag{display:inline-block;font-size:13px;font-weight:700;color:#b4532f;background:#f8e6dc;border-radius:999px;padding:3px 12px}
+.show h2{margin:8px 0 6px;font-size:clamp(21px,2.4vw,26px);line-height:1.3;font-weight:900;letter-spacing:-.01em}
+.show p{margin:0 0 14px;font-size:15.5px;color:#5c5249}
+.show-btns{display:flex;flex-wrap:wrap;gap:8px}
+.show-go{display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:12px;background:#d97757;color:#fff;font-weight:900;text-decoration:none;box-shadow:0 6px 14px rgba(180,80,40,.3),inset 0 -3px 0 rgba(0,0,0,.12)}
+.show-go:hover{background:#c8633f}
+.show-sub{display:inline-flex;align-items:center;height:46px;padding:0 14px;border-radius:12px;border:1px solid #ebd5c8;color:#8a4a30;text-decoration:none;font-weight:700;background:#fff}
+@media (max-width:760px){.show{grid-template-columns:minmax(0,1fr)}.bw{max-width:240px}}
+.show{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.slider{width:100%;position:relative}
+.sl-track{display:flex;overflow-x:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;box-shadow:0 12px 26px rgba(120,50,20,.22)}
+.sl-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0;background:#fff;border-radius:14px;overflow:hidden}
+.sl-bar{display:flex;align-items:center;gap:5px;background:#f3e5dc;padding:7px 10px;font-size:11.5px;color:#8a5a44}
+.sl-bar i{width:8px;height:8px;border-radius:50%;background:#e7b49c;flex:none}
+.sl-bar span{margin-left:6px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-media{aspect-ratio:16/15;overflow:hidden;position:relative;background:#f6efe9}
+.sl-media img,.sl-media video{width:100%;height:100%;object-fit:contain;display:block;background:#f3f6f1}
+.sl-media img{animation:kb 7s ease-in-out infinite alternate}
+.sl-media.tall img{object-fit:contain;animation:none}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-3%)}}
+.sl-cap{padding:10px 12px 12px;color:#2b2722}
+.sl-cap em{font-style:normal;font-size:12px;font-weight:700;color:#b4532f;background:#f8e6dc;border-radius:999px;padding:2px 9px}
+.sl-cap b{display:block;margin-top:5px;font-size:15.5px}
+.sl-cap p{margin:2px 0 0;font-size:13.5px;color:#6f675d;line-height:1.5}
+.sl-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.sl-btn{width:36px;height:36px;border-radius:50%;border:1px solid #ebd5c8;background:#fff;color:#b4532f;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(120,50,20,.12)}
+.sl-dots{display:flex;gap:6px}
+.sl-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#e9cfc1;cursor:pointer;transition:width .25s}
+.sl-dots button.on{width:22px;background:#d97757}
+@media (prefers-reduced-motion:reduce){.sl-media img{animation:none}}
+@media (max-width:760px){.show{grid-template-columns:minmax(0,1fr)}}
+.byline{display:inline-block;margin:0 0 14px;font-size:14.5px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 14px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}
+.made{color:var(--ink);font-size:15px}
+.made b{color:var(--gd)}
+.lead{font-size:17px;margin:0 0 12px;max-width:38em;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;opacity:.92}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:26px;position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:18px 8px 14px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 20px rgba(110,35,10,.15)}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:40px;border-top:3px dashed rgba(255,255,255,.55)}
+.stop{position:relative;text-align:center;color:#fff;padding:0 4px;cursor:pointer;background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start;height:100%}
+.stop .dot{width:46px;height:46px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--g);font-weight:900;font-size:19px;box-shadow:0 5px 12px rgba(90,40,10,.25),inset 0 -3px 0 rgba(0,0,0,.08);transition:transform .2s;flex:none}
+.stop .go{display:none}
+.stop:hover .dot{transform:translateY(-3px)}
+.stop strong{display:block;font-size:13.5px;line-height:1.35}
+.inner{padding:0 clamp(18px,4vw,48px)}
+section.ch{scroll-margin-top:24px}
+.chapter{margin:40px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chapter .no{background:var(--g);color:#fff;font-weight:900;font-size:15px;border-radius:10px;padding:4px 12px}
+.chapter h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.chapter .cnt{color:var(--sub);font-size:14px;margin-left:auto}
+.chapter .desc{flex-basis:100%;margin:4px 0 0;background:var(--gl);color:var(--ink);border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.7;max-width:62em}
+section[data-n="5"]{--g:#a8452e;--gd:light-dark(#8e3520,#f0a088);--gl:light-dark(#f3e1da,#3b201a);--gll:light-dark(#faf1ed,#231511);margin-top:56px;padding:4px 20px 24px;border-radius:24px;background:light-dark(#f6ebe6,#1f1613);border:1px solid light-dark(#e6cfc5,#3d2a23)}
+section[data-n="5"] .chapter .no::after{content:" · 꼭 읽어 주세요"}
+section[data-n="5"] .chapter .desc{border:1px solid light-dark(#e0c2b5,#4a2e25);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(90,50,20,.05),0 8px 22px rgba(90,50,20,.07);display:flex;flex-direction:column;gap:12px;scroll-margin-top:24px;transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--g)}
+.c-l,.c-r{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* 가로형 카드(데스크탑 전용) — 되돌리려면 html의 class="wide"만 지우면 됨 */
+@media (min-width:901px){
+ .wide .grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wide .card{padding:26px 30px}
+ .wide .mock,.wide .demo{max-width:560px;width:100%}
+ .wide section[data-n="6"] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .wide section[data-n="6"] .card{padding:22px}
+ .wide section[data-n="6"] .card h3{font-size:24px}
+ .wide section[data-n="6"] .demo{max-width:none}
+ .wide .card h3{font-size:26px}
+}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--gd)}
+.tag em{font-style:normal;background:var(--gl);padding:3px 10px;border-radius:999px}
+.tag small{color:var(--sub);font-weight:500;font-size:13px}
+.card h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+.card h3 span{font-size:14.5px;font-weight:500;color:var(--sub);margin-left:6px}
+.mean{margin:0;font-size:16.5px}
+.box{border-radius:12px;padding:12px 14px;background:var(--gll);border:1px solid var(--line);font-size:15.5px}
+.box b.h{display:block;font-size:14px;margin-bottom:2px;color:var(--gd)}
+.box.easy{background:var(--gl);border-color:transparent}
+.box.tip{background:light-dark(#fff7df,#2a2414);border-color:transparent}
+.box.tip b.h{color:light-dark(#8a5a00,#f2c35b)}
+.box.law b.h{color:var(--ink)}
+.box p{margin:0;white-space:pre-line}
+.box ul{margin:4px 0 0;padding-left:20px}
+.box li{margin:2px 0}
+.ex{display:grid;gap:8px}
+.ex .lab{font-size:13px;font-weight:700;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ex pre{margin:0;background:var(--code);color:#faf6f0;border-radius:12px;padding:12px 14px;font:14.5px/1.6 "Noto Sans KR",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.ex pre.bad{background:transparent;color:var(--sub);border:1px dashed var(--line);text-decoration:line-through;text-decoration-color:#e5484d}
+.copy{height:32px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 12px;font:500 13px "Noto Sans KR",sans-serif;cursor:pointer;flex:none}
+.src{font-size:13.5px;color:var(--sub);display:flex;flex-direction:column;gap:2px}
+.src a{color:var(--sub)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.links a{font-size:13.5px;text-decoration:none;color:var(--ink);background:var(--gll);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.links a:hover{background:var(--gl);color:var(--gd)}
+.tables{margin-top:22px;display:grid;gap:22px}
+.tbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 22px rgba(90,50,20,.07)}
+.pbox h4{margin:18px 0 8px;font-size:16px;color:var(--gd)}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.copy.all{height:40px;padding:0 16px;background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.plist li{background:var(--gll);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.p-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.plist pre{margin:0;background:var(--code);color:#faf6f0;border-radius:10px;padding:10px 12px;font:14px/1.6 "Noto Sans KR",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+@media (max-width:760px){.plist{grid-template-columns:minmax(0,1fr)}}
+.tbox h3{margin:0 0 4px;font-size:20px;font-weight:900}
+.tbox .note{margin:0 0 12px;color:var(--sub);font-size:14px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--gl);color:var(--gd);font-weight:900;white-space:nowrap}
+thead th:first-child{border-radius:10px 0 0 0}thead th:last-child{border-radius:0 10px 0 0}
+tbody th{font-weight:700;white-space:nowrap;color:var(--ink);background:var(--gll)}
+.t1{min-width:640px}
+.t1 tbody th,.t1 thead th:first-child{position:sticky;left:0;z-index:1}
+.t1 thead th:first-child{background:var(--gl)}
+.demo{height:150px;border-radius:14px;background:var(--gl);display:grid;place-items:center;overflow:hidden;position:relative}
+.phone{width:170px;height:118px;border-radius:14px;background:var(--card);box-shadow:0 6px 16px rgba(90,50,20,.14);padding:12px;position:relative;overflow:hidden}
+.sk{height:12px;border-radius:6px;margin-bottom:9px;background:linear-gradient(90deg,var(--gll) 25%,light-dark(#f1d9cc,#43302a) 50%,var(--gll) 75%);background-size:300% 100%;animation:shim 1.4s infinite linear}
+.sk.av{width:34px;height:34px;border-radius:50%;float:left;margin-right:10px}
+@keyframes shim{from{background-position:100% 0}to{background-position:-50% 0}}
+.toast{position:absolute;left:12px;right:12px;bottom:10px;background:#2b2722;color:#fff;font-size:13px;border-radius:10px;padding:8px 10px;animation:toast 3s infinite ease}
+@keyframes toast{0%,10%{transform:translateY(140%);opacity:0}22%,70%{transform:none;opacity:1}85%,100%{transform:translateY(140%);opacity:0}}
+.ui-line{height:10px;border-radius:5px;background:var(--gll);margin-bottom:8px}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--gl);border-top-color:var(--g);animation:rot .9s linear infinite;margin:26px auto 0}
+@keyframes rot{to{transform:rotate(360deg)}}
+.bigbtn{margin:14px auto 0;width:120px;height:40px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 0 color-mix(in srgb,var(--g) 60%,#000);animation:press 2.4s infinite}
+@keyframes press{0%,40%{transform:none;box-shadow:0 4px 0 color-mix(in srgb,var(--g) 60%,#000)}46%{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--g) 60%,#000)}54%,100%{transform:none}}
+.okmark{position:absolute;right:10px;top:8px;font-size:13px;color:var(--gd);font-weight:700;animation:ok 2.4s infinite}
+@keyframes ok{0%,50%{opacity:0;transform:scale(.6)}60%,90%{opacity:1;transform:none}100%{opacity:0}}
+.respwrap{width:220px;height:118px;display:flex;align-items:center;justify-content:center}
+.resp{background:var(--card);border-radius:12px;box-shadow:0 6px 16px rgba(90,50,20,.14);padding:8px;display:flex;flex-wrap:wrap;gap:6px;animation:rs 4s ease-in-out infinite;overflow:hidden;height:112px;align-content:flex-start}
+.resp i{flex:1 1 52px;height:28px;border-radius:6px;background:var(--gl);display:block}
+.resp i:first-child{background:var(--g);opacity:.8}
+@keyframes rs{0%,15%{width:220px}50%,65%{width:86px}100%{width:220px}}
+.modal-bg{position:absolute;inset:0;background:rgba(30,20,10,.45);animation:mbg 3.2s infinite}
+.modal{position:absolute;left:18px;right:18px;top:28px;background:var(--card);border-radius:10px;padding:8px 10px;font-size:12.5px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);animation:mdl 3.2s infinite}
+.modal b{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.modal b i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--gl)}
+.modal b i+i{background:var(--g);color:#fff}
+@keyframes mbg{0%,20%{opacity:0}30%,80%{opacity:1}90%,100%{opacity:0}}
+@keyframes mdl{0%,22%{opacity:0;transform:scale(.85)}32%,80%{opacity:1;transform:none}90%,100%{opacity:0;transform:scale(.9)}}
+.pull{position:absolute;left:12px;right:12px;top:12px;animation:pl 3s infinite}
+.pullspin{position:absolute;left:50%;top:8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid var(--gl);border-top-color:var(--g);animation:rot .8s linear infinite,pls 3s infinite}
+@keyframes pl{0%,15%{transform:none}35%,65%{transform:translateY(30px)}80%,100%{transform:none}}
+@keyframes pls{0%,20%{opacity:0}35%,65%{opacity:1}75%,100%{opacity:0}}
+.bubble{display:inline-flex;gap:5px;background:var(--gll);border-radius:14px 14px 14px 4px;padding:10px 14px;margin-top:40px}
+.bubble i{width:8px;height:8px;border-radius:50%;background:var(--sub);animation:bounce 1.2s infinite}
+.bubble i:nth-child(2){animation-delay:.15s}.bubble i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.sw{width:64px;height:34px;border-radius:999px;background:light-dark(#d9d2c8,#4a443c);position:relative;margin:34px auto 0;animation:swb 2.4s infinite}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:swk 2.4s infinite}
+@keyframes swb{0%,40%{background:light-dark(#d9d2c8,#4a443c)}50%,90%{background:var(--g)}100%{background:light-dark(#d9d2c8,#4a443c)}}
+@keyframes swk{0%,40%{transform:none}50%,90%{transform:translateX(30px)}100%{transform:none}}
+.photo{position:absolute;inset:10px;border-radius:10px;background:linear-gradient(160deg,#f6c9a8,#d97757 60%,#a8452e);display:grid;place-items:center}
+.heart{font-size:40px;color:#fff;animation:hrt 2.6s infinite;text-shadow:0 4px 12px rgba(0,0,0,.25)}
+@keyframes hrt{0%,30%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.25)}50%,70%{transform:scale(1)}85%,100%{opacity:0;transform:scale(1.1)}}
+.pbar{height:12px;border-radius:6px;background:var(--gl);margin-top:26px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--g);border-radius:6px;animation:pfill 3s infinite}
+@keyframes pfill{0%{width:0}70%,100%{width:100%}}
+.ptxt{font-size:11.5px;color:var(--sub);margin-top:6px;text-align:right}
+.tabs{display:flex;position:relative;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.tabs span{flex:1;text-align:center;padding:4px 0 6px}
+.tabs b{position:absolute;left:0;bottom:-1px;width:33.33%;height:3px;border-radius:3px;background:var(--g);animation:tabm 4.5s infinite}
+@keyframes tabm{0%,25%{transform:none}33%,58%{transform:translateX(100%)}66%,92%{transform:translateX(200%)}100%{transform:none}}
+.acc-h,.acc-h2{font-size:12px;font-weight:700;display:flex;justify-content:space-between;padding:5px 6px;background:var(--gll);border-radius:6px}
+.acc-h i{font-style:normal;color:var(--g)}
+.acc-p{font-size:11.5px;color:var(--sub);overflow:hidden;max-height:0;padding:0 6px;animation:accp 3.4s infinite}
+.acc-h2{margin-top:6px}
+@keyframes accp{0%,20%{max-height:0;padding-top:0;padding-bottom:0}40%,80%{max-height:40px;padding-top:6px;padding-bottom:6px}100%{max-height:0}}
+.dd-b{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.dd-l{margin-top:4px;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.1);transform-origin:top;animation:ddl 3s infinite;background:var(--card)}
+.dd-l span{display:block;font-size:11.5px;padding:3px 8px}
+.dd-l span:nth-child(2){background:var(--gl)}
+@keyframes ddl{0%,20%{transform:scaleY(0);opacity:0}35%,80%{transform:none;opacity:1}95%,100%{transform:scaleY(0);opacity:0}}
+.crl{overflow:hidden;margin:0 12px;border-radius:10px}
+.car-t{display:flex;width:300%;animation:carm 6s infinite}
+.car-t i{flex:1;height:70px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:22px}
+@keyframes carm{0%,28%{transform:none}33%,61%{transform:translateX(-33.333%)}66%,94%{transform:translateX(-66.666%)}100%{transform:none}}
+.car-d{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.car-d b{width:6px;height:6px;border-radius:50%;background:var(--gl)}
+.bell{font-size:40px;text-align:center;margin-top:22px;position:relative;width:60px;margin-left:auto;margin-right:auto}
+.bd{position:absolute;right:2px;top:-2px;min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card);animation:bdp 2.6s infinite}
+@keyframes bdp{0%,30%{transform:scale(0)}40%{transform:scale(1.3)}48%,90%{transform:scale(1)}100%{transform:scale(0)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--card);border-radius:14px 14px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.15);font-size:12px;font-weight:700;text-align:center;padding-top:6px;animation:sht 3.2s infinite}
+.sheet b{display:block;width:30px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+@keyframes sht{0%,20%{transform:translateY(100%)}35%,80%{transform:none}95%,100%{transform:translateY(100%)}}
+.swp{position:relative;height:34px;border-radius:8px;overflow:hidden;margin-top:14px;background:#e5484d}
+.del{position:absolute;right:0;top:0;bottom:0;width:56px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.swp-row{position:absolute;inset:0;background:var(--gll);display:flex;align-items:center;padding:0 10px;font-size:12px;animation:swpm 3s infinite}
+@keyframes swpm{0%,20%{transform:none}40%,75%{transform:translateX(-56px)}90%,100%{transform:none}}
+.swp2{margin-top:6px;height:34px;border-radius:8px;background:var(--gll);display:flex;align-items:center;padding:0 10px;font-size:12px}
+.dnd{position:relative;display:flex;gap:8px;height:94px}
+.zone{flex:1;border:2px dashed var(--line);border-radius:10px;font-size:11.5px;color:var(--sub);text-align:center;padding-top:4px}
+.chip{position:absolute;left:10px;top:40px;font-size:11.5px;font-weight:700;background:var(--g);color:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:dndm 3.4s infinite}
+@keyframes dndm{0%,15%{transform:none}25%{transform:scale(1.08)}60%,85%{transform:translateX(82px) scale(1)}100%{transform:none}}
+.conf-t{text-align:center;font-weight:900;font-size:16px;margin-top:28px}
+.cf{position:absolute;left:50%;top:36%;width:7px;height:10px;border-radius:2px;opacity:0;animation:cff 2.4s infinite ease-out}
+@keyframes cff{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.snk{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.snk b{color:#f2c35b;font-weight:700}
+.bnr{position:absolute;left:0;right:0;top:0;background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:8px 10px;display:flex;justify-content:space-between;animation:bnr 3.4s infinite}
+.bnr i{font-style:normal;opacity:.85}
+@keyframes bnr{0%,15%{transform:translateY(-100%)}28%,82%{transform:none}95%,100%{transform:translateY(-100%)}}
+.ie-l{font-size:11.5px;font-weight:700;margin-top:10px}
+.ie-in{margin-top:4px;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12.5px;animation:iein 3s infinite}
+.ie-m{font-size:11px;color:#e5484d;margin-top:4px;opacity:0;animation:iem 3s infinite}
+@keyframes iein{0%,30%{border-color:var(--line);transform:none}35%{border-color:#e5484d;transform:translateX(-4px)}40%{transform:translateX(4px)}45%{transform:translateX(-2px)}50%,90%{border-color:#e5484d;transform:none}100%{border-color:var(--line)}}
+@keyframes iem{0%,32%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+.tt-row{position:relative;margin-top:44px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.tt-q{width:18px;height:18px;border-radius:50%;background:var(--gl);color:var(--gd);font-size:11px;display:grid;place-items:center}
+.tt-b{position:absolute;left:30px;bottom:26px;background:#2b2722;color:#fff;font-size:11px;font-weight:500;padding:5px 8px;border-radius:7px;white-space:nowrap;animation:ttb 2.8s infinite}
+.tt-b::after{content:"";position:absolute;left:34px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#2b2722}
+@keyframes ttb{0%,25%{opacity:0;transform:translateY(4px)}35%,80%{opacity:1;transform:none}92%,100%{opacity:0}}
+.co-btn{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:70px;height:28px;border-radius:8px;background:var(--g);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2;animation:cob 3.2s infinite}
+.co-dim{position:absolute;inset:0;background:rgba(20,12,6,.55);animation:mbg 3.2s infinite;z-index:1}
+.co-msg{position:absolute;left:14px;right:14px;bottom:8px;background:#fff;color:#2b2722;border-radius:8px;font-size:11.5px;padding:5px 8px;display:flex;justify-content:space-between;z-index:3;animation:mdl 3.2s infinite}
+.co-msg b{color:#b4532f}
+@keyframes cob{0%,25%{box-shadow:none}35%,80%{box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 9px rgba(255,255,255,.3)}100%{box-shadow:none}}
+.askbtn{position:absolute;right:clamp(16px,3vw,36px);top:clamp(16px,2.4vw,26px);z-index:2;height:42px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 14px rgba(110,35,10,.18)}
+.askbtn:hover{background:rgba(255,255,255,.28)}
+.crumb .askmini{margin-left:auto;background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+.board{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px clamp(16px,3vw,28px);box-shadow:0 8px 22px rgba(90,50,20,.06)}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.bd-head h2{margin:0;font-size:22px;font-weight:900}
+.bd-head p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.bd-new{height:42px;padding:0 18px;border-radius:12px;border:0;background:var(--g);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.bd-list{display:grid;gap:12px;margin-top:16px}
+.bd-empty{color:var(--sub);font-size:15px;margin:6px 0}
+.post{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--gll)}
+.post.hid{opacity:.55;border-style:dashed}
+.p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.p-kind{font-weight:700;color:var(--gd);background:var(--gl);border-radius:999px;padding:2px 10px}
+.p-who{font-weight:700;color:var(--ink)}
+.p-body{margin:8px 0 0;font-size:15.5px;white-space:pre-line;overflow-wrap:anywhere}
+.p-reply{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:0;border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;position:relative}
+.p-reply b{display:block;font-size:13px;color:var(--gd);margin-bottom:2px}
+.p-wait{margin-top:8px;font-size:13px;color:var(--sub)}
+.p-adm{margin-top:10px;display:grid;gap:8px}
+.p-adm textarea{width:100%;font:15px "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
+.p-adm .row{display:flex;gap:6px;flex-wrap:wrap}
+.p-adm button,.adm-bar button,.adm-form button{height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px "Noto Sans KR",sans-serif;cursor:pointer}
+.p-adm button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.p-adm button.dan{color:#c4372b}
+.bd-more{margin:14px auto 0;display:block;height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.bd-admin{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--sub)}
+.adm-link{background:none;border:0;color:var(--sub);font:13px "Noto Sans KR",sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.adm-form{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.adm-form input{height:36px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:16px;background:var(--card);color:var(--ink);width:180px}
+.adm-msg{color:#c4372b}
+.adm-bar{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--gd)}
+.ask-bg{position:fixed;inset:0;z-index:50;background:rgba(30,20,10,.45);display:grid;place-items:center;padding:16px}
+.ask-bg[hidden]{display:none}
+.ask{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:grid;gap:12px}
+.ask-top{display:flex;justify-content:space-between;align-items:center}
+.ask-top h3{margin:0;font-size:20px;font-weight:900}
+.ask-x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--gll);font-size:14px}
+.seg input:checked+span{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.seg input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--g) 45%,transparent)}
+#askName,#askBody{width:100%;font:16px "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+#askBody{resize:vertical;min-height:120px}
+.ask-note{margin:4px 0 0;font-size:13px;color:var(--gd)}
+.ask-foot{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.ask-warn{color:#b4532f}
+.ask-msg{margin:0;font-size:14px;min-height:1em}
+.ask-msg.err{color:#c4372b}.ask-msg.ok{color:#1f8a4c}
+.ask-send{height:48px;border-radius:12px;border:0;background:var(--g);color:#fff;font:900 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.ask-send:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.movebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:#2b2722;color:#fff;font-size:14px;border-radius:12px;padding:10px 14px;box-shadow:0 10px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px)}
+.movebar a{color:#f2c35b;font-weight:700;margin-left:6px}
+@media (max-width:640px){.askbtn{position:static;margin-bottom:14px}}
+.mock{position:relative;height:178px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(90,50,20,.1);display:grid;grid-template-columns:28% 1fr;overflow:hidden;font-size:11.5px}
+.m-side{background:var(--gll);border-right:1px solid var(--line);padding:8px 6px;display:flex;flex-direction:column;gap:3px}
+.m-it{padding:4px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-sp{flex:1}
+.m-main{display:flex;flex-direction:column;padding:8px 10px;gap:6px}
+.m-tabs{display:flex;gap:4px;align-self:center;background:var(--gll);border-radius:8px;padding:3px}
+.m-tabs span{padding:2px 9px;border-radius:6px}.m-tabs span.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.m-body{flex:1;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.m-body .b{height:9px;border-radius:5px;background:var(--gl)}
+.m-body .b.u{width:45%;align-self:flex-end;background:color-mix(in srgb,var(--g) 30%,var(--card))}
+.m-body .b.a{width:85%}.m-body .b.s{width:60%}
+.m-input{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:5px 7px;background:var(--card)}
+.m-input .m-ph{flex:1;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-plus,.m-web{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none}
+.m-model{white-space:nowrap;color:var(--sub);padding:1px 5px;border-radius:6px}
+.t{animation:hl 4.6s infinite}
+@keyframes hl{0%,36%{background:transparent;box-shadow:none}42%,86%{background:var(--gl);box-shadow:0 0 0 2px var(--g)}94%,100%{background:transparent;box-shadow:none}}
+.m-pop{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;box-shadow:0 8px 20px rgba(60,30,10,.18);font-size:12px;line-height:1.5;animation:pop 4.6s infinite;z-index:2;max-width:62%}
+.m-pop b{color:var(--gd)}
+@keyframes pop{0%,40%{opacity:0;transform:translateY(6px) scale(.96)}47%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+.m-cur{position:absolute;width:16px;height:20px;z-index:3;animation:cur 4.6s infinite;pointer-events:none}
+@keyframes cur{0%{left:92%;top:95%;opacity:0}8%{opacity:1;left:92%;top:95%}34%{left:var(--x);top:var(--y);transform:none}38%{transform:scale(.8)}42%{transform:none}86%{left:var(--x);top:var(--y);opacity:1}100%{left:var(--x);top:var(--y);opacity:0}}
+
+.pbox h4:first-of-type{margin-top:6px}
+aside::-webkit-scrollbar{display:none}
+.nav>li.apxg{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);position:relative}
+.nav>li.apxg::before{content:'부록';display:block;font-size:12px;font-weight:700;color:var(--sub);margin:0 0 4px 10px}
+.nav>li.apx{margin-top:0}
+.nav>li.apx>button b{background:var(--gl);color:var(--gd)}
+.apxrow{margin-top:12px;color:#fff;font-size:14px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;opacity:.95}
+.apxrow .apxlink{display:inline;margin:0}
+.nav>li.apx>button{font-size:15px;font-weight:700;color:var(--ink);min-height:44px}
+.nav>li.apx.on>button{background:var(--gl);color:var(--gd);box-shadow:none;font-weight:700}
+.apxlink{display:block;margin-top:10px;background:none;border:0;color:#fff;opacity:.9;font:500 14px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
+.sub{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0!important;margin-bottom:0!important;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
+.nav>li.open .sub{max-height:var(--h,900px);opacity:1;margin-top:4px!important;margin-bottom:8px!important}
+@media (prefers-reduced-motion:reduce){.sub{transition:none}}
+.nav>li>button .car{margin-left:6px;font-size:11px;color:var(--sub);transition:transform .2s}
+.nav>li.open>button .car{transform:rotate(90deg)}
+.nav>li.on>button .car{color:#fff}
+.brand{cursor:pointer;background:none;border:0;font-family:inherit;padding:0;text-align:left}
+.startbtn{margin-top:22px;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:14px;border:0;background:#fff;color:#b4532f;font:900 17px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(110,35,10,.25),inset 0 -3px 0 rgba(0,0,0,.08)}
+.startbtn:hover{transform:translateY(-2px)}
+.hint{margin:22px 0 0;color:var(--sub);font-size:15px;text-align:center}
+.crumb{display:flex;align-items:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.crumb button,.chnav button{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Noto Sans KR",sans-serif;padding:0 14px;cursor:pointer}
+.crumb button:hover,.chnav button:hover{background:var(--gl);color:var(--gd)}
+.chnav{display:flex;justify-content:space-between;gap:10px;margin:28px 0 0;flex-wrap:wrap}
+.chnav button.next{background:var(--g);color:#fff;border-color:var(--g);font-weight:700;margin-left:auto}
+.view-in{}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cover.hide{display:none}
+.empty{display:none;color:var(--sub);padding:40px 0}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--sub)}
+footer ul{padding-left:18px;margin:6px 0 0}footer a{color:var(--sub)}
+@media (max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{position:sticky;top:0;z-index:5;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+ .brand,.orb.c{display:none}
+ .search{margin-bottom:8px}
+ .nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+ .nav>li{flex:none}
+ .nav>li.apxg{margin-top:0;padding-top:0;border-top:0}
+ .nav>li.apxg::before{display:none}
+ .nav>li>button .car{display:none}
+ section.ch,.card{scroll-margin-top:130px}
+ .nav>li>button{white-space:nowrap;min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--card)}
+ .nav>li>button small,.sub{display:none!important}
+ .cover{margin:12px 12px 0;border-radius:22px}
+}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:18px}.card h3{font-size:22px}section[data-n="5"]{padding:4px 12px 18px}.chapter .cnt{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.toast,.m-pop,.modal,.modal-bg,.heart,.okmark{opacity:1!important}.m-cur{display:none}html{scroll-behavior:auto}}
+@media (max-width:640px){
+ .route{grid-template-columns:minmax(0,1fr);row-gap:20px;padding:18px 16px}
+ .route::before{display:block;left:39px;right:auto;top:38px;bottom:38px;border-top:0;border-left:3px dashed rgba(255,255,255,.55)}
+ .stop{flex-direction:row;align-items:center;gap:14px;text-align:left;height:auto}
+ .stop .dot{margin:0}
+ .stop strong{font-size:15.5px;flex:1}
+ .stop{padding:4px 6px 4px 0;border-radius:14px}
+ .stop:active{background:rgba(255,255,255,.14)}
+ .stop .go{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);line-height:0;padding:0}
+ .stop .go svg{display:block}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <button class="brand" type="button" data-to="home"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 7.5c2.6-.9 5.4-.6 8.5 1.2v11c-3.1-1.8-5.9-2.1-8.5-1.2z" fill="#fff"/><path d="M20.5 7.5c-2.6-.9-5.4-.6-8.5 1.2v11c3.1-1.8 5.9-2.1 8.5-1.2z" fill="#fff" opacity=".82"/><path d="M12 1.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#fff"/></svg></i>클로드로 AI 입문</button>
+  <input class="search" id="q" type="search" placeholder="용어 검색 (예: 토큰)" aria-label="용어 검색">
+  <ul class="nav" id="nav"></ul>
+</aside>
+
+<div class="content">
+  <section class="cover" id="cover">
+    <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+    <button class="askbtn" type="button" data-ask="1">💬 질문·요청하기</button>
+    <h1>클로드를 통해 쉽게 AI 입문하기</h1>
+    <p class="byline">By 김기엽(기엽쌤)</p>
+    <p class="lead">클로드와 대화형 AI를 처음 쓰는 분을 위한 카드 코스입니다. 1장부터 순서대로 읽으면 우리 모두 클로드를 의미있게 사용할 수 있어요.</p>
+    <div class="meta" id="meta"></div>
+    <div class="show">
+      <div class="show-pic"><div class="slider" id="slider"><div class="sl-track" id="track"></div><div class="sl-ctrl"><button type="button" class="sl-btn" id="slPrev" aria-label="이전 도구">‹</button><div class="sl-dots" id="dots"></div><button type="button" class="sl-btn" id="slNext" aria-label="다음 도구">›</button></div></div></div>
+      <div class="show-txt">
+        <span class="show-tag">먼저 구경해 볼까요?</span>
+        <h2>이 도구들, 모두 클로드로 만들었어요</h2>
+        <p>수업과 학교 업무를 하다가 필요해서 직접 만든 도구 모음이에요. 코딩을 몰라도 클로드에게 말로 부탁해서 만들었어요. 이 페이지를 다 읽고 나면 여러분도 만들 수 있어요.</p>
+        <div class="show-btns"><a class="show-go" href="https://kimkiyeop1-ux.github.io/teacher-apps/" target="_blank" rel="noopener">기엽쌤의 업무도구 구경하기 ↗</a><a class="show-sub" href="https://kimkiyeop1-ux.github.io/teacher-apps/intro.html" target="_blank" rel="noopener">어떻게 만들었을까? ↗</a></div>
+      </div>
+    </div>
+    <div class="route" id="route"></div>
+    <button class="startbtn" type="button" data-to="ch0">0장부터 차근차근 알아보기 →</button>
+    <div class="apxrow">📎 부록 <button class="apxlink" type="button" data-to="ch6">A 앱 화면 용어</button> · <button class="apxlink" type="button" data-to="prompts">B 프롬프트 모음</button></div>
+  </section>
+  <div class="inner">
+    <div id="main"></div>
+    <p class="empty" id="empty">찾는 용어가 없어요. 다른 낱말로 검색해 보세요.</p>
+    <section class="board" id="board" aria-labelledby="boardTitle">
+      <div class="bd-head"><div><h2 id="boardTitle">💬 질문 게시판</h2><p>궁금한 점, 있었으면 하는 카드, 오류를 남겨 주세요. 기엽쌤이 답글로 알려 드려요.</p></div><button class="bd-new" type="button" data-ask="1">등록하기</button></div>
+      <div id="bdList" class="bd-list"><p class="bd-empty">불러오는 중…</p></div>
+      <button class="bd-more" id="bdMore" type="button" hidden>더 보기</button>
+      <div class="bd-admin"><button type="button" id="admBtn" class="adm-link">관리자</button><form id="admForm" class="adm-form" hidden><input id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호"><button type="submit">들어가기</button><span id="admMsg" class="adm-msg" role="status"></span></form><div id="admBar" class="adm-bar" hidden>관리자 모드 <button type="button" id="admPwChange">비밀번호 바꾸기</button><button type="button" id="admOut">나가기</button></div></div>
+    </section>
+    <footer>
+      <p class="made">제작: <b>김기엽(기엽쌤)</b> · 2026년 11월</p>
+      <p>이 페이지는 2026년 11월 기준으로 작성했습니다. AI 서비스의 요금, 모델 이름, 화면은 자주 바뀌니 공식 페이지에서 최신 내용을 확인하세요. 5장 법률 내용은 이해를 돕기 위한 안내이며 법률 자문이 아닙니다.</p>
+      <p>주요 출처</p>
+      <ul>
+        <li><a href="https://www.anthropic.com/pricing">Anthropic 요금 안내</a> · <a href="https://chatgpt.com/pricing">ChatGPT 요금 안내</a> · <a href="https://gemini.google/subscriptions/">Gemini 요금 안내</a></li>
+        <li><a href="https://support.claude.com/ko/articles/15424964">Claude 고객센터: 플랜별 Fable 모델</a> · <a href="https://claude.com/resources/tutorials/navigating-the-claude-desktop-app">Claude 데스크탑 앱 안내</a> · <a href="https://claude.com/docs/extend/overview">커넥터·스킬·플러그인 안내</a></li>
+        <li><a href="https://www.law.go.kr/법령/개인정보보호법">국가법령정보센터 개인정보 보호법</a> · <a href="https://byline.network/2026/05/19-618/">개인정보위 생성형 AI 이용자 가이드 보도</a> · <a href="https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253">한국저작권위원회 생성형 AI 저작권 등록 안내서</a></li>
+      </ul>
+    </footer>
+  </div>
+</div>
+</div>
+
+<div class="ask-bg" id="askBg" hidden>
+  <form class="ask" id="askForm" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="ask-top"><h3 id="askTitle">질문·요청하기</h3><button type="button" class="ask-x" id="askClose" aria-label="닫기">✕</button></div>
+    <div class="seg" role="radiogroup" aria-label="종류">
+      <label><input type="radio" name="kind" value="질문" checked><span>❓ 질문</span></label>
+      <label><input type="radio" name="kind" value="요청"><span>💡 이런 카드도 있으면</span></label>
+      <label><input type="radio" name="kind" value="오류"><span>🐞 오류 제보</span></label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="이름 표시">
+      <label><input type="radio" name="who" value="anon" checked><span>익명으로 남기기</span></label>
+      <label><input type="radio" name="who" value="name"><span>이름 표시하기</span></label>
+    </div>
+    <div id="nameWrap" hidden><input id="askName" maxlength="20" placeholder="이름이나 별명 (20자 이내)" aria-label="이름"><p class="ask-note">입력한 이름은 이 페이지를 보는 모든 사람에게 보여요.</p></div>
+    <textarea id="askBody" maxlength="500" rows="5" placeholder="내용을 적어 주세요." aria-label="내용" required></textarea>
+    <input id="askHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="ask-foot"><span class="ask-warn">⚠ 학생 이름·연락처 등 개인정보는 적지 말아 주세요.</span><span id="askCnt" class="ask-cnt">0/500</span></div>
+    <p id="askMsg" class="ask-msg" role="status"></p>
+    <button type="submit" class="ask-send" id="askSend">보내기</button>
+  </form>
+</div>
+<div class="movebar" id="moveBar" hidden>📢 이 페이지가 새 주소로 옮겨졌어요. 질문 게시판도 새 주소에서 쓸 수 있어요. <a href="https://kimkiyeop1-ux.github.io/teacher-apps/claude-intro/" target="_blank" rel="noopener">새 주소로 가기 ↗</a></div>
+<script>
+{
+const CH=[
+ {n:0,t:'대화형 AI란?',s:'클로드·챗GPT·제미나이',d:'많이 쓰는 대화형 AI 세 가지가 무엇이 같고 무엇이 다른지 한눈에 비교해요. 1장부터는 그중 클로드를 중심으로 배워요.'},
+ {n:1,t:'AI 기초 개념 익히기',s:'AI가 뭐길래?',d:'AI가 어떻게 말을 지어내는지, 그리고 토큰·컨텍스트 창처럼 AI를 쓰다 보면 꼭 마주치는 기본 개념을 알아봐요.'},
+ {n:2,t:'클로드 화면 둘러보기',s:'새 채팅부터 메모리까지',d:'클로드 화면의 각 부분이 무엇인지 살펴보고, 새 채팅·모델 선택·파일 첨부·프로젝트처럼 처음 쓸 때 가장 자주 누르는 기능을 하나씩 짚어 봐요.'},
+ {n:3,t:'클로드에게 일 맡기기',s:'말만 하던 AI가 일을 해요',d:'클로드가 대답을 넘어 문서와 웹페이지를 만들고, 다른 앱과 연결되어 일을 직접 처리하는 기능을 알아봐요. 일을 많이 맡길수록 사용량이 왜 늘어나는지도 함께 살펴봐요.'},
+ {n:4,t:'잘 부탁하는 법 배우기',s:'원하는 답을 얻는 말하기',d:'같은 AI라도 어떻게 부탁하느냐에 따라 결과가 달라져요. 역할·맥락·예시·형식을 주는 방법을 아쉬운 예와 좋은 예로 비교하고, 바로 복사해 쓸 수 있는 문장을 드려요.'},
+ {n:5,t:'안전하게 쓰기',s:'개인정보와 책임',d:'AI에 무엇을 입력하면 안 되는지 개인정보 보호법과 정부 지침을 근거로 정리했어요. 학생·업무 정보를 안전하게 다루는 방법과 AI 답변을 확인하는 습관을 배워요.'},
+ {n:6,apx:'A',t:'앱 화면 용어 배우기',s:'화면·애니메이션 용어',d:'AI에게 앱이나 웹페이지를 만들어 달라고 할 때 알아 두면 좋은 화면 용어예요. 각 효과가 실제로 어떻게 움직이는지 보고, AI에게 정확히 주문하는 문장도 익혀요.'}
+];
+const LAW='https://www.law.go.kr/법령/개인정보보호법';
+const C=[
+/* 0장 */
+{id:'ai-chat',ch:0,term:'대화형 AI는 무엇일까?',en:'Conversational AI',
+ mean:'질문하면 사람처럼 문장으로 답하는 AI예요. 글쓰기, 요약, 번역, 아이디어 내기처럼 말로 할 수 있는 일을 도와줘요.',
+ easy:'아주 박식한 동료 선생님에게 메신저로 물어보는 것과 비슷해요. 다만 이 동료는 가끔 틀린 말도 자신 있게 해서, 중요한 내용은 확인이 필요해요.',
+ claude:'클로드, 챗GPT, 제미나이가 대표적이에요. 아래 비교표에서 차이를 확인해 보세요.',rel:['which-one','halluc']},
+{id:'which-one',ch:0,term:'하나만 써야 하나요?',en:'Choosing an AI',
+ mean:'아니에요. 셋 다 무료로 시작할 수 있고, 일의 종류에 따라 골라 써도 돼요.',
+ easy:'운동화, 축구화, 실내화를 상황에 따라 바꿔 신는 것과 같아요. 하나로 다 해도 되지만 맞는 신발이 더 편하죠.',
+ claude:'이 페이지는 클로드를 예로 배우지만, 1~5장 개념 대부분은 다른 AI에도 똑같이 통해요.',rel:['genai']},
+/* 1장 */
+{id:'genai',ch:1,term:'생성형 AI',en:'Generative AI',
+ mean:'많은 글과 그림을 학습한 뒤, 요청에 맞춰 새로운 글·그림·코드를 만들어 내는 AI입니다.',
+ easy:'검색이 도서관에서 책을 찾아 주는 사서라면, 생성형 AI는 내 부탁에 맞춰 새 글을 써 주는 작가예요.',
+ claude:'“가정통신문 초안 써 줘”라고 하면 검색 결과가 아니라 새로 쓴 글을 보여 줘요.'},
+{id:'llm',ch:1,term:'LLM',en:'Large Language Model, 대형 언어 모델',
+ mean:'엄청난 양의 글을 학습해 문장 다음에 올 말을 예측하며 답을 만드는 AI의 핵심 엔진입니다. 클로드도 LLM입니다.',
+ easy:'도서관 책을 전부 읽은 사람이 “이 말 다음엔 보통 이런 말이 오지” 하고 문장을 이어 가는 것과 같아요.',
+ claude:'클로드가 자연스럽게 대화하는 힘이 바로 LLM에서 나와요.'},
+{id:'cutoff',ch:1,term:'지식 기준일',en:'Knowledge cutoff',
+ mean:'AI가 학습한 자료가 끝나는 시점입니다. 그 이후 소식은 따로 찾아보지 않으면 모릅니다.',
+ easy:'1년 동안 해외 파견을 다녀온 사람처럼, 그사이 뉴스는 모르고 있어요.',
+ list:{h:'💬 클로드에서 기준일 확인하기',items:['클로드에게 “너의 지식 기준일은 언제야?”라고 직접 물어보세요.','Anthropic 공식 문서의 모델 소개 표에서도 모델별 기준 시점을 확인할 수 있어요.','최신 정보가 필요하면 웹 검색을 켜 주세요.']},
+ rel:['search']},
+{id:'token',ch:1,term:'토큰',en:'Token',
+ mean:'AI가 글을 읽고 쓸 때 잘게 나누는 작은 조각입니다. 주고받은 대화의 양과 사용량을 셀 때 이 단위를 씁니다.',
+ easy:'휴대폰 데이터 요금과 비슷해요. 영상을 많이 볼수록 데이터가 빨리 닳듯, 긴 글이나 큰 파일을 주고받을수록 토큰이 많이 쓰여요.',
+ list:{h:'📊 클로드 플랜별 한도 (2026년 11월, 짧은 대화 기준 대략)',items:['클로드에는 두 가지 한도가 있어요. 5시간마다 다시 채워지는 5시간 한도와, 일주일마다 다시 채워지는 주간 한도예요. 둘 중 하나라도 다 쓰면 다시 채워질 때까지 기다려야 해요.','무료: 그때그때 달라요.','Pro($20): 5시간에 메시지 약 45개 이상','Max($100): Pro의 5배, 5시간에 약 225개 이상','Ultra($200): 5시간 제한 없음, 주간 한도는 Pro의 10배']},
+ tip:'🟢 짧은 질문, 가정통신문 한 장 쓰고 고치기: 거의 안 닳아요.\n🟡 한 대화에서 수십 번 주고받기: 오후 내내 쓰면 안내가 뜰 수 있어요.\n🔴 두꺼운 PDF로 계속 질문, 앱 만들기, 에이전트, 오푸스·페이블 모델: 몇 번 만에 한도에 닿을 수 있어요.\n(Pro 기준 대략적인 감각이며, 정확한 토큰 한도는 공개되지 않아요.)',tipLabel:'⏱ 어느 정도 쓰면 다 쓸까?',
+ src:[['Claude 요금 안내','https://claude.com/pricing'],['Claude 고객센터: Pro 플랜 사용량','https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage']],rel:['usage','agent-token']},
+{id:'context',ch:1,term:'컨텍스트 창',en:'Context window',
+ mean:'AI가 한 번에 기억하고 참고할 수 있는 대화와 자료의 양입니다.',
+ easy:'교실 칠판과 같아요. 판서를 계속하다 칠판이 꽉 차면 앞에 쓴 내용을 지워야 새로 쓸 수 있죠. AI도 대화가 너무 길어지면 앞부분을 잘 기억하지 못해요.',
+ claude:'대화가 아주 길어지면 앞 내용을 놓칠 수 있어요. 주제가 바뀌면 새 채팅을 여세요.',rel:['new-chat']},
+{id:'halluc',ch:1,term:'할루시네이션',en:'Hallucination, 환각',
+ mean:'AI가 사실이 아닌 내용을 그럴듯하게 지어내는 현상입니다.',
+ easy:'모르는 걸 물어봤는데 “아, 그거?” 하고 아는 척 자신 있게 대답하는 친구 같아요.',
+ list:{h:'❓ 왜 생길까요?',items:['AI는 사실을 찾아보는 게 아니라 다음에 올 그럴듯한 말을 예측해서 문장을 만들어요.','학습 자료에 없거나 드문 내용을 물으면, 모른다고 하기보다 그럴듯한 말로 빈칸을 채울 때가 있어요.']},
+ tip:'출처도 함께 알려 달라고 하고 웹 검색을 켜 두세요. 자료를 첨부했다면 “첨부한 자료 안에서만 답해 줘”, 그리고 “확실하지 않으면 모른다고 말해 줘”라고 미리 말해 두세요. 날짜·숫자·법 조항은 마지막에 원문으로 확인하세요.',tipLabel:'🛡 이렇게 하면 줄일 수 있어요',
+ good:'첨부한 연수 자료 안에서만 답해 줘. 자료에 없는 내용이면 “자료에 없음”이라고 말해 줘.',
+ rel:['llm','prompt','factcheck']},
+{id:'multimodal',ch:1,term:'멀티모달',en:'Multimodal',
+ mean:'글뿐 아니라 사진, 문서, 표 같은 여러 형태의 자료를 함께 이해하는 능력입니다.',
+ easy:'말만 듣는 게 아니라 눈으로 보고도 이해하는 사람이에요.',
+ claude:'칠판 사진이나 PDF를 올리고 “정리해 줘”라고 할 수 있어요.',rel:['attach']},
+/* 2장 */
+{id:'chat-screen',ch:2,term:'채팅 화면',en:'Chat',
+ demo:{k:'app',hl:'input',x:'62%',y:'84%',pp:'right:6%;top:16%',pop:'<b>가정통신문 초안</b>을 써 드릴게요. 먼저 날짜와 대상을 알려 주세요.'},
+ mean:'아래 입력창에 메시지를 쓰면 클로드가 답하는 기본 화면입니다. 왼쪽 사이드바에는 지난 대화 목록이 있습니다.',
+ easy:'카톡 대화방과 같아요. 지난 대화방에 다시 들어가 이어서 말할 수도 있어요.',
+ claude:'답변 아래 버튼으로 복사하거나 다시 생성할 수 있어요.'},
+{id:'new-chat',ch:2,term:'새 채팅',en:'New chat',
+ demo:{k:'app',hl:'new',x:'12%',y:'12%',pp:'left:36%;top:30%',pop:'<b>새 대화</b>가 시작됐어요. 이전 대화와 섞이지 않아요.'},
+ mean:'이전 대화와 분리된 새 대화를 시작하는 것입니다.',
+ easy:'새 공책을 펼치는 것과 같아요. 과목이 바뀌면 공책도 바꾸죠.',
+ claude:'주제마다 새 채팅을 열면 답이 더 정확하고 사용량도 아낄 수 있어요.',rel:['context']},
+{id:'model',ch:2,term:'모델 선택',en:'Model picker',
+ demo:{k:'app',hl:'model',x:'88%',y:'84%',pp:'right:4%;bottom:28%',pop:'하이쿠 · 빠르고 가벼움<br>소넷 · 균형<br>오푸스 · 어려운 일<br><b>페이블 · 최고 성능</b>'},
+ mean:'클로드에는 성능과 속도가 다른 여러 모델이 있으며, 입력창 근처에서 고를 수 있습니다.',
+ easy:'하이쿠는 빠른 아르바이트생, 소넷은 믿음직한 베테랑, 오푸스는 어려운 일을 맡는 전문가, 페이블은 가장 어려운 일에 모셔 오는 최고 전문가예요.',
+ list:{h:'💎 페이블은 유료 플랜 전용이에요',items:['Pro·Max·Ultra·Team·Enterprise 같은 유료 플랜에서만 쓸 수 있고, 무료 플랜에서는 쓸 수 없어요.','Max·Ultra 플랜은 기본 포함이라 주간 사용량 한도의 최대 50%까지 추가 비용 없이 쓸 수 있어요. 다른 모델보다 사용량이 빨리 줄어요.','Pro 플랜에서는 플랜 사용량에 포함되지 않아, 처음부터 쓴 만큼 따로 비용이 드는 사용량 크레딧으로 작동해요.']},
+ claude:'간단한 질문은 가벼운 모델로, 복잡한 문서 작업은 강한 모델로 하면 좋아요. 모델 이름은 새 버전이 나오면 바뀔 수 있어요.',
+ src:[['Claude 고객센터: 플랜별 Fable 모델','https://support.claude.com/ko/articles/15424964']],rel:['usage']},
+{id:'usage',ch:2,term:'사용량 한도',en:'Usage limits',
+ demo:{k:'app',hl:'model',x:'88%',y:'84%',pp:'left:32%;bottom:26%',pop:'⚠ <b>사용량 한도</b>에 가까워졌어요. 잠시 후 다시 채워져요.'},
+ mean:'일정 시간 동안 쓸 수 있는 클로드 사용량의 상한선입니다. 시간이 지나면 다시 채워집니다.',
+ easy:'일 잘하는 직원일수록 급여가 높듯, 강한 모델과 긴 작업은 사용량을 더 많이 써요.',
+ claude:'한도에 가까워지면 안내가 떠요. 5시간마다 다시 채워지는 한도와 일주일마다 채워지는 주간 한도가 있고, 웹·데스크탑·클로드 코드에서 쓴 양이 모두 합쳐져요.',
+ list:{h:'❓ 왜 빨리 닳을까요?',items:['긴 대화: 답할 때마다 대화 전체를 다시 읽어서, 길어질수록 더 많이 써요.','큰 파일: 첨부 파일도 매번 함께 읽혀요.','강한 모델: 오푸스·페이블은 같은 일에도 더 많이 써요.','에이전트: 스스로 여러 번 찾고 고치느라 많이 써요.']},
+ tip:'주제가 바뀌면 새 채팅을 열고, 자주 쓰는 자료는 프로젝트에 넣어 두세요(다시 참고할 때 덜 계산돼요). 간단한 일은 하이쿠·소넷처럼 가벼운 모델로 하세요.',tipLabel:'💡 아껴 쓰는 법',rel:['token','agent-token']},
+{id:'attach',ch:2,term:'파일 첨부',en:'Attach files',
+ demo:{k:'app',hl:'plus',x:'34%',y:'84%',pp:'left:32%;bottom:26%',pop:'📄 <b>체육대회계획.pdf</b> 첨부됨'},
+ mean:'PDF, 한글이나 워드 문서, 엑셀, 사진 등을 대화에 올려 함께 보게 하는 기능입니다.',
+ easy:'상담할 때 서류를 같이 내밀며 “이거 좀 봐 주세요” 하는 것과 같아요.',
+ claude:'입력창의 + 버튼이나 끌어다 놓기로 올려요. 학생 개인정보가 담긴 파일은 먼저 가려 주세요.',rel:['multimodal','pseudo']},
+{id:'search',ch:2,term:'웹 검색',en:'Web search',
+ demo:{k:'app',hl:'web',x:'42%',y:'84%',pp:'left:32%;bottom:26%',pop:'🌐 <b>웹 검색 켜짐</b> · 출처 3개 확인'},
+ mean:'클로드가 인터넷에서 최신 정보를 찾아 출처와 함께 답하는 기능입니다.',
+ easy:'모르는 건 휴대폰으로 찾아보고 “여기 나와 있네요” 하고 알려 주는 친구예요.',
+ claude:'답변의 출처 표시를 눌러 원문을 확인할 수 있어요.',rel:['cutoff']},
+{id:'project',ch:2,term:'프로젝트',en:'Projects',
+ demo:{k:'app',hl:'project',x:'12%',y:'34%',pp:'left:34%;top:14%',pop:'📁 <b>체육대회 바인더</b><br>자료 4개 · 지침 1개 · 대화 6개'},
+ mean:'관련 자료, 지침, 대화를 한곳에 모아 두는 작업 공간입니다.',
+ easy:'과목별 바인더예요. ‘체육대회’ 바인더에 자료를 넣어 두면 매번 다시 꺼낼 필요가 없어요.',
+ claude:'프로젝트에 올린 자료와 지침은 그 안의 모든 대화에서 함께 쓰여요.',rel:['instructions']},
+{id:'memory',ch:2,term:'메모리',en:'Memory',
+ demo:{k:'app',hl:'me',x:'12%',y:'86%',pp:'left:4%;bottom:22%',pop:'🧠 메모리 <b>켜짐</b><br>기억한 내용 보기 · 지우기'},
+ mean:'대화에서 알게 된 내 정보와 선호를 클로드가 기억해 다음 대화에 활용하는 기능입니다.',
+ easy:'내 입맛을 기억해 주는 단골 식당 사장님 같아요.',
+ claude:'설정에서 켜고 끌 수 있고, 무엇을 기억하는지 확인하고 지우라고 할 수 있어요. 학생 정보는 기억시키지 않는 게 좋아요.',rel:['no-input']},
+{id:'modes',ch:2,term:'채팅과 클로드 코드는 뭐가 달라요?',en:'Chat · Claude Code',
+ demo:{k:'app',tabs:1,hl:'tabs',x:'60%',y:'8%',pp:'left:34%;top:26%',pop:'<b>채팅</b>에서 묻고, 일도 맡겨요. 큰 개발은 <b>코드</b> 탭에서.'},
+ mean:'클로드 데스크탑 앱에는 채팅과 코드, 두 개의 탭이 있어요.',
+ list:{h:'🧭 두 가지 탭',items:['채팅: 묻고 답을 읽는 것부터 여러 단계의 일을 맡기는 것까지 모두 여기서 해요. 내 컴퓨터의 파일, 브라우저, 연결한 앱을 오가는 일 맡기기(예전 ‘Cowork’ 기능)도 채팅 안에서 클로드가 알아서 판단해 진행해요.','클로드 코드: 내 컴퓨터나 깃허브에 있는 프로젝트 폴더를 직접 열어 여러 파일을 고치고, 실행해 보고, 배포까지 하는 개발 전용 도구예요.']},
+ easy:'채팅은 무엇이든 부탁할 수 있는 만능 비서, 클로드 코드는 컴퓨터실에 앉아 큰 프로그램을 처음부터 끝까지 관리하는 개발 담당자예요.',
+ claude:'코드를 몰라도, 클로드 코드를 쓰지 않아도 채팅만으로 웹페이지와 간단한 앱을 만들 수 있어요. 채팅에서 “○○ 만들어 줘”라고 하면 아티팩트로 바로 만들어 주고, 링크로 공유도 돼요. 지금 보고 계신 이 페이지도 채팅으로만 만들었어요.\n클로드 코드는 파일이 많은 큰 앱을 계속 고쳐 나가거나, 내 컴퓨터·깃허브의 프로젝트를 직접 다루고 배포해야 할 때 꺼내 쓰는 도구예요.',
+ good:'중학교 2학년 8개 반 피구 리그전 대진표 웹페이지를 만들어 줘. 반별 승점이 자동으로 계산되게 해 줘.',
+ tip:'예전에는 채팅과 작업 맡기기(Cowork)를 따로 골라야 했지만, 이제는 채팅 하나로 합쳐지고 있어요. 원하는 결과를 말하면 클로드가 대답만 할지, 일을 직접 맡아 처리할지 스스로 판단해요. 클로드 코드는 개발 전용이라 여전히 ‘Code’ 탭으로 따로 있어요. 계정이나 앱 버전에 따라 아직 Cowork 탭이 따로 보일 수도 있어요.',tipLabel:'💡 요즘 바뀌는 점',
+ src:[['Claude 데스크탑 앱 안내','https://claude.com/resources/tutorials/navigating-the-claude-desktop-app']],rel:['agent','uiux']},
+/* 3장 */
+{id:'artifact',ch:3,term:'아티팩트',en:'Artifact',
+ mean:'클로드가 대화 옆에 만들어 주는 완성 결과물입니다. 문서, 웹페이지, 표, 슬라이드 등이 있습니다.',
+ easy:'말로 설명만 듣는 대신 완성품을 손에 쥐여 받는 거예요.',
+ claude:'이 페이지도 처음에는 클로드 채팅에서 아티팩트로 만들었어요. 링크로 바로 공유할 수 있어요.'},
+{id:'instructions',ch:3,term:'지침',en:'Instructions, 사용자 지정 지침',
+ mean:'모든 대화에 적용할 내 소개와 원하는 답변 방식을 미리 적어 두는 설정입니다. 프로젝트마다 따로 둘 수도 있습니다.',
+ easy:'신입 직원에게 건네는 업무 매뉴얼이에요. 한 번 주면 매번 설명할 필요가 없죠.',
+ good:'나는 중학교 체육 교사야. 항상 존댓말로 답하고, 답이 길면 끝에 한 줄 요약을 붙여 줘.',
+ rel:['project','prompt']},
+{id:'skill',ch:3,term:'스킬',en:'Skill',
+ mean:'특정 작업을 잘하는 방법을 묶어 둔 설명서입니다. 필요할 때 클로드가 꺼내 씁니다.',
+ easy:'요리사의 레시피 카드예요. 김치찌개를 끓일 때 그 카드만 꺼내 보죠.',
+ claude:'엑셀이나 PPT 파일 만들기 같은 기본 스킬이 있고, 우리 학교 서류 양식처럼 나만의 스킬도 만들 수 있어요.'},
+{id:'connector',ch:3,term:'커넥터',en:'Connector',
+ mean:'클로드를 구글 드라이브, 지메일, 캘린더, 노션 같은 다른 앱과 연결하는 기능입니다.',
+ easy:'클로드에게 내 앱의 출입증을 발급해 주는 것과 같아요. 출입증을 받은 앱에만 들어가서 자료를 보고 일을 할 수 있어요. 필요 없어지면 출입증을 회수(연결 해제)하면 돼요.',
+ good:'드라이브에 있는 작년 체육대회 계획서를 찾아서 올해 날짜로 고쳐 줘.',
+ rel:['conn-perm']},
+{id:'mcp',ch:3,term:'MCP',en:'Model Context Protocol',
+ mean:'AI와 다른 프로그램을 연결하는 공통 규격입니다. 많은 커넥터가 이 방식으로 작동합니다.',
+ easy:'USB-C 충전 단자 같아요. 규격이 같으니 어느 회사 기기든 꽂을 수 있죠.',
+ claude:'직접 다룰 일은 드물지만, ‘커넥터가 연결되는 원리’라고 알아 두면 충분해요.'},
+{id:'plugin',ch:3,term:'플러그인',en:'Plugin',
+ mean:'설치해서 쓰는 꾸러미예요. 하나의 플러그인 안에 스킬, 커넥터, 이름으로 부르는 명령어, 일을 나눠 맡는 에이전트가 함께 들어 있을 수 있어요.',
+ easy:'커넥터가 앱 출입증, 스킬이 업무 매뉴얼 한 장이라면, 플러그인은 새 학교에 온 선생님이 받는 ‘업무 인수인계 꾸러미’예요. 출입증, 매뉴얼, 양식 파일이 한 상자에 들어 있죠.',
+ claude:'플러그인은 유료 구독이 필요해요. 커넥터와 스킬은 따로 하나씩 추가할 수도 있어요.',
+ src:[['커넥터·스킬·플러그인 안내','https://claude.com/docs/extend/overview']],rel:['skill','connector']},
+{id:'api',ch:3,term:'API',en:'Application Programming Interface, 응용 프로그램 인터페이스',
+ mean:'프로그램끼리 정해진 방식으로 요청과 결과를 주고받는 창구입니다.',
+ easy:'식당 주방의 주문 창구예요. 손님(다른 앱)은 주방에 들어가지 않고 창구로 주문만 넣어요.',
+ claude:'개발자가 자기 앱이나 웹사이트에 클로드를 넣을 때 써요. 채팅 화면과는 요금 방식이 달라요.'},
+{id:'agent',ch:3,term:'에이전트',en:'Agent',
+ mean:'목표를 주면 스스로 계획을 세우고, 도구를 쓰고, 결과를 확인하며 일을 끝까지 해내는 AI입니다.',
+ list:{h:'💬 채팅 안에서 대화와 일 맡기기',items:['대화: 내가 묻고 클로드가 답하면 그 답을 읽는 방식이에요. 웹, 휴대폰, 데스크탑 어디서나 쓸 수 있어요.','일 맡기기(에이전트): 같은 채팅에서 여러 단계가 필요한 일을 부탁하면, 클로드가 알아서 일 맡기기로 전환해 계획을 세우고 파일, 브라우저, 연결한 앱을 오가며 직접 처리해요. 내 컴퓨터의 파일을 다루는 일은 데스크탑 앱이 켜져 있어야 해요.']},
+ easy:'대화는 안내 데스크에 묻는 것이고, 일 맡기기는 비서에게 심부름을 맡기고 끝나면 보고받는 것이에요.',
+ good:'드라이브의 반별 종목 신청서를 모아서 표로 정리하고, 겹치는 신청이 있으면 따로 표시해 줘.',rel:['modes']},
+{id:'subagent',ch:3,term:'서브에이전트',en:'Sub-agent',
+ mean:'큰 일을 여러 조각으로 나눠 다른 작은 에이전트에게 맡기는 방식입니다.',
+ easy:'체육대회 준비를 체육 선생님 혼자 다 하지 않고, 종목별로 다른 선생님께 나눠 맡기는 것과 같아요.',
+ claude:'조사할 것이 많은 큰 작업에서 클로드가 스스로 일을 나눠 처리하기도 해요.'},
+{id:'agent-token',ch:3,term:'에이전트와 토큰',en:'Agents & tokens',
+ mean:'에이전트는 스스로 여러 번 읽고, 찾고, 고치기 때문에 일반 대화보다 토큰을 훨씬 많이 씁니다.',
+ easy:'일 잘하는 직원이 급여를 더 받듯, 일을 많이 해 주는 만큼 사용량도 커져요.',
+ claude:'큰 작업을 맡기기 전에 요청을 구체적으로 정리하면 사용량을 아낄 수 있어요.',rel:['token','usage','prompt']},
+/* 4장 */
+{id:'prompt',ch:4,term:'프롬프트',en:'Prompt',
+ mean:'AI에게 보내는 요청 문장 전체입니다. 3장의 지침도 사실은 ‘미리 써 둔 프롬프트’예요.',
+ easy:'짜장면집에서 “아무거나 주세요”보다 “곱빼기, 양파 빼 주세요”라고 해야 원하는 게 나와요.',
+ bad:'체육대회 계획 써 줘',good:'중학교 2학년 8개 반 체육대회 계획서를 써 줘. 날짜는 5월 중, 종목은 피구·줄다리기·계주야.',rel:['instructions']},
+{id:'role',ch:4,term:'역할 주기',en:'Role prompting',
+ mean:'AI에게 어떤 입장과 전문성으로 답할지 먼저 정해 주는 방법입니다.',
+ easy:'연극의 배역과 같아요. 같은 배우라도 선생님 역을 맡으면 말투와 단어가 달라지죠.',
+ bad:'가정통신문 써 줘',good:'너는 중학교 담임교사야. 학부모님께 보내는 체육대회 안내 가정통신문을 격식 있고 따뜻한 말투로 A4 한 장 분량으로 써 줘.',
+ tip:'역할, 읽을 사람, 말투를 한 문장에 함께 적으면 결과가 훨씬 안정돼요. 매번 적기 귀찮다면 지침에 저장해 두세요.',rel:['instructions']},
+{id:'ctx',ch:4,term:'맥락 주기',en:'Context',
+ mean:'AI가 모르는 배경 정보(대상, 상황, 목적)를 알려 주는 것입니다.',
+ easy:'새로 오신 선생님께 하는 인수인계예요. 배경을 알아야 일을 제대로 하죠.',
+ bad:'안내문 써 줘',good:'비 때문에 체육대회가 다음 주 수요일로 미뤄졌어. 학부모님께 바뀐 날짜와 준비물을 안내하는 문자를 3줄로 써 줘.'},
+{id:'example',ch:4,term:'예시 보여 주기',en:'Examples',
+ mean:'원하는 결과의 견본을 함께 주는 방법입니다.',
+ easy:'미용실에 사진을 보여 주며 “이렇게 해 주세요” 하는 것과 같아요.',
+ bad:'짧고 따뜻하게 안내문 써 줘',good:'아래 작년 문장처럼 짧고 따뜻한 말투로 올해 안내문을 써 줘.\n[작년 문장 붙여 넣기]'},
+{id:'format',ch:4,term:'형식 정하기',en:'Output format',
+ mean:'표, 목록, 글자 수, 문단 수처럼 결과의 모양을 지정하는 것입니다.',
+ easy:'택배 상자 크기를 미리 정해 주는 것과 같아요.',
+ bad:'반별 종목 정리해 줘',good:'반별 종목 배정을 ‘반 | 종목 | 담당 교사’ 표로 정리해 줘.'},
+{id:'steps',ch:4,term:'단계 나누기',en:'Step by step',
+ mean:'큰 일을 한 번에 시키지 않고 순서대로 나눠 요청하는 방법입니다.',
+ easy:'요리 레시피처럼 재료 손질 다음에 볶기를 하는 거예요.',
+ bad:'연수 자료 전체 다 만들어 줘',good:'먼저 목차만 만들어 줘. 내가 확인하면 1장부터 써 줘.'},
+{id:'ask-back',ch:4,term:'되묻게 하기',en:'Ask me first',
+ mean:'AI가 바로 답하지 말고 필요한 것을 먼저 물어보게 하는 방법입니다.',
+ easy:'미용실에서 “어떻게 잘라 드릴까요?” 하고 먼저 묻는 것과 같아요.',
+ bad:'수업 계획 짜 줘',good:'수업 계획을 짜기 전에, 더 좋은 결과를 위해 필요한 질문을 3개 먼저 해 줘.'},
+{id:'reverse',ch:4,term:'리버스 프롬프트',en:'Reverse prompting',
+ mean:'원하는 결과물이나 목표를 보여 주고, AI에게 그 결과를 만들 수 있는 프롬프트를 거꾸로 써 달라고 하는 방법이에요.',
+ easy:'맛있는 음식을 먹어 보고 요리사에게 “이 요리 레시피 좀 알려 주세요” 하는 것과 같아요. 레시피를 받아 두면 다음에도 똑같이 만들 수 있죠.',
+ bad:'이런 가정통신문 또 써 줘',good:'아래 가정통신문이 아주 마음에 들어. 다음에도 이런 글을 쓸 수 있도록, 이 글을 만들어 낼 프롬프트를 써 줘. 바꿔 쓸 부분은 [ ]로 표시해 줘.\n[마음에 든 가정통신문 붙여 넣기]',
+ tip:'이렇게 받은 프롬프트를 3장의 지침이나 스킬에 저장해 두면, 매번 같은 품질로 쓸 수 있어요.',rel:['instructions','skill']},
+{id:'refine',ch:4,term:'다듬기',en:'Iterate',
+ mean:'결과를 보고 고칠 점을 말해 여러 번 다듬는 과정입니다.',
+ easy:'미용실에서 “조금만 더 짧게요” 하는 것처럼, 한 번에 끝내지 않아도 돼요.',
+ bad:'다시 써 줘',good:'좋아. 둘째 문단만 더 짧게, 마지막 문장은 감사 인사로 바꿔 줘.'},
+/* 5장 */
+{id:'uiux',ch:6,term:'UI와 UX',en:'User Interface · User Experience',demo:{k:'uiux'},
+ mean:'UI는 화면에 보이는 버튼과 배치, UX는 쓰면서 느끼는 편리함과 경험입니다.',
+ easy:'UI는 식당 메뉴판과 인테리어, UX는 그 식당에서 겪는 전체 경험이에요.',
+ good:'버튼을 크게 만들고, 한 화면에는 하나의 할 일만 보이게 해 줘.',rel:['modes','artifact']},
+{id:'responsive',ch:6,term:'반응형',en:'Responsive',demo:{k:'resp'},
+ mean:'휴대폰, 태블릿, 컴퓨터처럼 화면 크기에 맞춰 배치가 바뀌는 디자인입니다.',
+ easy:'그릇 모양에 맞춰 담기는 물과 같아요.',
+ good:'휴대폰에서도 잘 보이게 반응형으로 만들어 줘.'},
+{id:'spinner',ch:6,term:'스피너',en:'Spinner',demo:{k:'spin'},
+ mean:'기다리는 동안 빙글빙글 도는 로딩 표시입니다.',
+ easy:'전자레인지 안에서 빙글빙글 도는 접시 같아요.',
+ good:'결과를 불러오는 동안 스피너를 보여 줘.'},
+{id:'skeleton',ch:6,term:'스켈레톤',en:'Skeleton',demo:{k:'sk'},
+ mean:'내용을 불러오는 동안 글과 사진이 들어갈 자리를 회색 판으로 먼저 보여 주는 화면 효과입니다.',
+ easy:'공사 중인 건물의 뼈대와 같아요. 아직 완성은 아니지만 어디에 무엇이 들어설지 미리 알 수 있죠.',
+ good:'목록을 불러오는 동안 회색 스켈레톤 로딩을 보여 줘.'},
+{id:'toast',ch:6,term:'토스트',en:'Toast',demo:{k:'toast'},
+ mean:'화면 아래나 위에 짧은 알림이 잠깐 떴다가 저절로 사라지는 메시지입니다.',
+ easy:'토스터에서 빵이 톡 튀어 올랐다가 내려가는 모습에서 이름이 왔어요.',
+ good:'저장 버튼을 누르면 화면 아래에 “저장했어요” 토스트를 2초 동안 띄워 줘.'},
+{id:'modal',ch:6,term:'모달',en:'Modal, 팝업',demo:{k:'modal'},
+ mean:'화면 위에 뜨는 창으로, 확인해야 뒤 화면을 다시 쓸 수 있습니다.',
+ easy:'확인을 눌러야 지나갈 수 있는 교문 앞 안내판 같아요.',
+ good:'삭제 버튼을 누르면 “정말 삭제할까요?” 모달을 띄워 줘.'},
+{id:'pull',ch:6,term:'당겨서 새로고침',en:'Pull to refresh',demo:{k:'pull'},
+ mean:'화면을 아래로 당겼다 놓으면 새 내용을 불러오는 동작입니다.',
+ easy:'우편함을 한 번 더 열어 보는 것과 같아요.',
+ good:'목록을 아래로 당기면 새로고침되게 해 줘.'},
+{id:'typing',ch:6,term:'타이핑 인디케이터',en:'Typing indicator',demo:{k:'typing'},
+ mean:'상대가 입력 중일 때 말풍선 안에서 점 세 개가 통통 튀는 표시입니다.',
+ easy:'전화기 너머 “음…” 하고 생각하는 소리 같아요.',
+ good:'답을 기다리는 동안 점 세 개 타이핑 표시를 보여 줘.'},
+{id:'switch',ch:6,term:'스위치',en:'Switch, 토글',demo:{k:'switch'},
+ mean:'켜짐과 꺼짐 두 가지 상태를 오가는 버튼입니다.',
+ easy:'벽에 붙은 전등 스위치와 같아요.',
+ good:'알림 받기를 켜고 끄는 스위치를 넣어 줘.'},
+{id:'doubletap',ch:6,term:'더블 탭 좋아요',en:'Double-tap like',demo:{k:'heart'},
+ mean:'사진을 두 번 톡톡 누르면 하트가 커졌다가 사라지는 효과입니다.',
+ easy:'박수를 두 번 짝짝 치며 좋다고 표현하는 것과 같아요.',
+ good:'사진을 두 번 누르면 하트 애니메이션이 나오게 해 줘.'},
+{id:'progress',ch:6,term:'진행 바',en:'Progress bar',demo:{k:'progress'},
+ mean:'일이 얼마나 진행됐는지 막대가 차오르며 보여 주는 표시입니다.',
+ easy:'물컵에 물이 차오르는 것과 같아요. 얼마나 남았는지 한눈에 보여요.',
+ good:'수행평가 기록을 입력한 학생 수만큼 위쪽에 진행 바가 차오르게 해 줘.'},
+{id:'tab',ch:6,term:'탭',en:'Tab',demo:{k:'tab'},
+ mean:'한 화면 안에서 메뉴를 눌러 내용을 바꿔 보는 방식입니다. 선택한 메뉴 아래 밑줄이 따라 움직여요.',
+ easy:'공책 옆에 붙인 색인 견출지와 같아요. 원하는 칸을 바로 펼쳐 보죠.',
+ good:'1반·2반·3반 탭을 만들고, 탭을 누르면 그 반 점수표만 보이게 해 줘.'},
+{id:'accordion',ch:6,term:'아코디언',en:'Accordion',demo:{k:'acc'},
+ mean:'제목을 누르면 아래 내용이 펼쳐지고, 다시 누르면 접히는 목록입니다.',
+ easy:'접었다 폈다 하는 부채와 같아요. 필요한 부분만 펼쳐 보면 돼요.',
+ good:'자주 묻는 질문을 아코디언으로 만들어서, 질문을 누르면 답이 펼쳐지게 해 줘.'},
+{id:'dropdown',ch:6,term:'드롭다운',en:'Dropdown',demo:{k:'dd'},
+ mean:'버튼을 누르면 고를 수 있는 목록이 아래로 펼쳐지는 메뉴입니다.',
+ easy:'창문 블라인드를 아래로 내리는 것과 같아요.',
+ good:'반을 고르는 드롭다운을 넣고, 고른 반의 명단만 보여 줘.'},
+{id:'carousel',ch:6,term:'캐러셀',en:'Carousel',demo:{k:'car'},
+ mean:'여러 장의 카드나 사진이 옆으로 한 장씩 넘어가는 영역입니다. 첫 화면의 업무도구 슬라이드가 이 방식이에요.',
+ easy:'놀이공원 회전목마처럼 차례대로 돌아가며 보여 줘요.',
+ good:'행사 사진을 캐러셀로 넣고, 4초마다 다음 사진으로 넘어가게 해 줘.'},
+{id:'badge',ch:6,term:'배지',en:'Badge',demo:{k:'badge'},
+ mean:'아이콘 위에 새 알림 개수 같은 작은 숫자를 표시하는 동그라미입니다.',
+ easy:'카톡의 안 읽은 메시지 숫자와 같아요.',
+ good:'새 공지가 있으면 종 아이콘 위에 빨간 숫자 배지를 띄워 줘.'},
+{id:'bottomsheet',ch:6,term:'바텀 시트',en:'Bottom sheet',demo:{k:'bs'},
+ mean:'화면 아래에서 창이 쓱 올라와 추가 메뉴나 정보를 보여 주는 방식입니다. 휴대폰 화면에서 많이 써요.',
+ easy:'책상 아래 서랍을 쓱 꺼내는 것과 같아요.',
+ good:'학생 이름을 누르면 아래에서 바텀 시트가 올라와 기록 입력 칸이 나오게 해 줘.'},
+{id:'swipe',ch:6,term:'스와이프해서 삭제',en:'Swipe to delete',demo:{k:'swp'},
+ mean:'목록의 한 줄을 옆으로 밀면 삭제 버튼이 나타나는 동작입니다.',
+ easy:'책상 위 종이를 옆으로 쓱 밀어 치우는 것과 같아요.',
+ good:'할 일 목록에서 한 줄을 왼쪽으로 밀면 삭제 버튼이 나오게 해 줘.'},
+{id:'dragdrop',ch:6,term:'드래그 앤 드롭',en:'Drag and drop',demo:{k:'dnd'},
+ mean:'항목을 꾹 눌러 끌어다가 원하는 자리에 놓는 동작입니다.',
+ easy:'포스트잇을 떼어 다른 칸에 옮겨 붙이는 것과 같아요.',
+ good:'학생 이름 카드를 끌어다 놓아서 모둠을 바꿀 수 있게 해 줘.'},
+{id:'snackbar',ch:6,term:'스낵바',en:'Snackbar',demo:{k:'snack'},
+ mean:'화면 아래에 잠깐 뜨는 알림인데, 토스트와 달리 ‘되돌리기’ 같은 버튼이 함께 있어요.',
+ easy:'“지웠어요, 다시 살릴까요?” 하고 물어봐 주는 친절한 직원 같아요.',
+ good:'학생 기록을 지우면 화면 아래에 “삭제했어요 · 되돌리기” 스낵바를 5초 동안 띄워 줘.',rel:['toast']},
+{id:'banner',ch:6,term:'배너',en:'Banner',demo:{k:'banner'},
+ mean:'화면 맨 위에 띠처럼 붙어서, 닫기 전까지 중요한 안내를 계속 보여 주는 알림입니다.',
+ easy:'학교 정문에 걸린 현수막과 같아요. 지나갈 때마다 눈에 들어오죠.',
+ good:'화면 맨 위에 “수행평가 마감이 3일 남았어요” 배너를 띄우고, ✕를 누르면 닫히게 해 줘.'},
+{id:'inline-error',ch:6,term:'인라인 오류',en:'Inline error',demo:{k:'ierr'},
+ mean:'입력 칸 바로 아래에 무엇이 잘못됐는지 빨간 글씨로 알려 주는 안내입니다.',
+ easy:'시험지 틀린 문제 바로 옆에 빨간 펜으로 적어 주는 선생님 메모 같아요.',
+ good:'학번을 4자리가 아니게 입력하면 입력 칸 아래에 “학번 4자리를 입력해 주세요”라고 빨간 글씨로 보여 줘.'},
+{id:'tooltip',ch:6,term:'툴팁',en:'Tooltip',demo:{k:'tip'},
+ mean:'아이콘이나 버튼에 마우스를 올리거나 누르면 작은 말풍선으로 짧은 설명을 보여 주는 것입니다.',
+ easy:'교과서 낱말 옆의 작은 각주 설명과 같아요.',
+ good:'점수 옆에 ? 아이콘을 넣고, 누르면 “패스 성공 1회당 1점” 툴팁이 뜨게 해 줘.'},
+{id:'coachmark',ch:6,term:'코치마크',en:'Coach mark',demo:{k:'coach'},
+ mean:'앱을 처음 열었을 때 화면을 어둡게 하고 중요한 버튼만 밝혀 사용법을 짚어 주는 안내입니다.',
+ easy:'처음 온 전학생에게 “여기가 급식실이야” 하고 손가락으로 짚어 주는 친구 같아요.',
+ good:'처음 접속하면 화면을 어둡게 하고 “여기서 기록을 시작해요” 코치마크로 시작 버튼을 짚어 줘.'},
+{id:'confetti',ch:6,term:'컨페티',en:'Confetti',demo:{k:'conf'},
+ mean:'완료나 축하 순간에 색종이 조각이 터지듯 흩날리는 효과입니다.',
+ easy:'체육대회 우승 때 터뜨리는 축포와 같아요.',
+ good:'경기가 끝나고 우승 반이 정해지면 화면에 컨페티가 터지게 해 줘.',
+ tip:'부록 A 용어를 섞어서 주문해 보세요. 예: “반응형으로 만들고, 반은 탭으로 나누고, 저장하면 토스트를 띄우고, 다 끝나면 컨페티를 터뜨려 줘.” 아티팩트나 클로드 코드로 바로 만들 수 있어요.',tipLabel:'🎯 실전: 용어를 섞어 주문하기',rel:['artifact','modes']},
+/* 6장 */
+{id:'pi-def',ch:5,term:'개인정보란?',en:'Personal information',
+ mean:'살아 있는 개인을 알아볼 수 있는 정보입니다. 그 정보만으로는 몰라도 다른 정보와 쉽게 합쳐서 알아볼 수 있으면 개인정보에 포함됩니다.',
+ law:'개인정보 보호법 제2조 제1호(정의)',
+ bad:'2학년 3반 반장이 오늘 수업 중에 다쳤어.',good:'한 학생이 오늘 수업 중에 다쳤어.',
+ tip:'이름이 없어도 학년·반·직책·특징을 합치면 누구인지 알 수 있어요.',src:[['국가법령정보센터 개인정보 보호법',LAW]]},
+{id:'no-input',ch:5,term:'절대 입력하면 안 되는 정보',en:'Never share',
+ mean:'주민등록번호, 여권번호, 계좌번호, 비밀번호, 인증번호, 학생의 건강·상담 정보는 AI에 입력하지 않습니다.',
+ law:'개인정보 보호법 제23조(민감정보의 처리 제한), 제24조(고유식별정보의 처리 제한), 제24조의2(주민등록번호 처리의 제한)',
+ tip:'개인정보위 가이드도 주민등록번호·여권번호·계좌번호, 비밀번호, 인증번호는 절대 입력하지 말라고 권고해요.',
+ src:[['국가법령정보센터 개인정보 보호법',LAW],['개인정보위 생성형 AI 이용자 가이드 보도','https://byline.network/2026/05/19-618/']],rel:['memory']},
+{id:'pseudo',ch:5,term:'가명 처리',en:'Pseudonymisation',
+ mean:'추가 정보를 쓰거나 결합하지 않으면 특정 개인을 알아볼 수 없도록 이름 같은 식별 정보를 바꾸는 일입니다.',
+ law:'개인정보 보호법 제2조 제1호 다목(가명정보), 제1호의2(가명처리), 제28조의2(가명정보의 처리). 가명 처리한 정보도 법적으로는 여전히 개인정보입니다.',
+ bad:'김○○(2학년 3반 반장, 축구부)이 수업 중 발표를 잘했어.',good:'학생 A가 수업 중 발표를 잘했어.',
+ tip:'이름만 바꾸고 반, 직책, 동아리를 함께 적으면 누구인지 다시 알 수 있어요. 특징 정보도 함께 지워 주세요.',src:[['국가법령정보센터 개인정보 보호법',LAW]],rel:['attach']},
+{id:'minimum',ch:5,term:'최소한만 주기',en:'Data minimisation',
+ mean:'일에 꼭 필요한 정보만 입력합니다. 필요 없는 정보는 처음부터 넣지 않는 것이 가장 안전합니다.',
+ law:'개인정보 보호법 제3조(개인정보 보호 원칙), 제16조(개인정보의 수집 제한)',
+ bad:'우리 반 학생 27명 이름, 연락처, 주소 목록이야. 체육대회 조 편성해 줘.',good:'학생 27명을 번호 1~27로 할게. 남녀 비율을 맞춰 4개 조로 나눠 줘.',src:[['국가법령정보센터 개인정보 보호법',LAW]]},
+{id:'under14',ch:5,term:'14세 미만은 보호자 동의',en:'Children under 14',
+ mean:'만 14세 미만 아동의 개인정보를 처리하려고 동의를 받아야 할 때는 법정대리인(보호자)의 동의를 받아야 합니다.',
+ law:'개인정보 보호법 제22조의2(아동의 개인정보 보호)',
+ tip:'학생이 직접 AI 서비스에 가입하거나 사용할 때는 서비스 약관의 이용 가능 연령과 보호자 동의 필요 여부를 먼저 확인하세요. 중학교 1학년 일부 학생이 해당할 수 있어요.',
+ src:[['국가법령정보센터 개인정보 보호법',LAW]]},
+{id:'where',ch:5,term:'입력한 내용은 어디로?',en:'Where your data goes',
+ mean:'개인정보위가 2026년 5월 발간한 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」는 이용자가 알아 둘 점을 이렇게 안내합니다.',
+ list:{h:'📌 가이드의 핵심',items:['학습 활용: 입력한 글·파일·사진·음성이 모델 개선에 쓰일 수 있고, 설정으로 바꿀 수 있어요. 시작 전에 확인하세요.','삭제의 한계: 지운 대화도 보안·법적 이유로 일정 기간 서버나 백업에 남을 수 있어요.','해외 이전: 해외 서버에서 처리하는 서비스라면 대화 내용과 파일이 국외로 전송될 수 있어요.','개인정보 처리방침에서 보관 기간과 국외 이전 내용을 확인하세요.']},
+ src:[['개인정보위 생성형 AI 이용자 가이드 보도','https://byline.network/2026/05/19-618/']]},
+{id:'conn-perm',ch:5,term:'커넥터 권한',en:'Connector permissions',
+ mean:'메일, 캘린더, 드라이브를 연결하면 AI가 그 안의 자료를 읽고 다른 서비스로 전달할 수 있습니다. 특히 일을 맡기는 에이전트 방식에서 범위가 넓어집니다.',
+ law:'개인정보위 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」(2026. 5.)',
+ tip:'꼭 필요한 앱만 연결하고, 쓰지 않는 드라이브나 메일 연결은 해제하세요.',
+ src:[['개인정보위 생성형 AI 이용자 가이드 보도','https://byline.network/2026/05/19-618/']],rel:['connector']},
+{id:'others-info',ch:5,term:'AI 답변 속 남의 정보',en:'Third-party data',
+ mean:'AI 답변에 다른 사람의 개인정보가 들어 있다면 그대로 보내거나 게시하지 않습니다.',
+ law:'개인정보위 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」(2026. 5.)',
+ tip:'내 정보가 AI 답변에 노출됐다면 서비스의 신고 기능을 이용하고, 화면을 캡처해 두고, 삭제를 요청하세요.',
+ src:[['개인정보위 생성형 AI 이용자 가이드 보도','https://byline.network/2026/05/19-618/']]},
+{id:'guideline',ch:5,term:'업무 사용과 기관 지침',en:'School & office rules',
+ mean:'업무 자료를 AI에 넣기 전에 소속 교육청과 학교의 AI 활용 지침, 그리고 승인된 도구인지 확인합니다.',
+ law:'교육부는 학생부 작성에 생성형 AI 활용을 허용하되, 허위·과장 기재가 밝혀지면 최종 책임은 교사에게 있다는 방향을 밝혔습니다(2025년 8월 보도).',
+ tip:'AI가 쓴 초안은 출발점일 뿐이에요. 학생부·공문처럼 책임이 따르는 문서는 반드시 직접 읽고 고쳐서 마무리하세요.'},
+{id:'ai-act',ch:5,term:'AI 기본법',en:'AI Basic Act',
+ mean:'「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」이 2026년 1월 22일부터 시행되었습니다.',
+ list:{h:'📌 핵심 내용',items:['생성형 AI 서비스를 제공하는 사업자는 AI 기반 서비스라는 사실을 이용자에게 미리 알려야 해요.','AI 결과물이 외부로 유통될 때는 AI로 만들었다는 사실을 알 수 있게 표시해야 해요.','이 표시 의무는 이용자가 아니라 AI 사업자에게 있어요. 그래도 수업 자료 등에 “AI 도움을 받아 작성”이라고 밝혀 두면 신뢰를 지킬 수 있어요.']},
+ law:'인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 제31조(투명성 확보 의무)'},
+{id:'factcheck',ch:5,term:'사실 확인',en:'Fact-check',
+ mean:'AI 답변 속 날짜, 숫자, 법 조항, 인용문은 원문과 대조합니다. 출처가 없는 정보는 쓰지 않습니다.',
+ bad:'AI가 알려 준 법 조항 번호를 그대로 공문에 옮겨 적기',good:'방금 알려 준 법 조항의 국가법령정보센터 링크를 알려 줘. 내가 원문과 비교해 볼게.',
+ rel:['halluc','search']},
+{id:'copyright',ch:5,term:'저작권',en:'Copyright',
+ mean:'AI가 만든 결과물 자체는 저작권으로 보호받기 어렵고, 사람이 창작에 기여한 부분만 보호받을 수 있다는 것이 정부 안내서의 입장입니다.',
+ list:{h:'📌 이렇게 지켜요',items:['남의 글·그림·음악을 그대로 넣고 비슷하게 만들어 달라고 하지 않아요.','AI 결과물에 내 생각과 수정을 더하면 그 부분이 내 창작이 돼요.','수업 목적으로 남의 저작물을 쓸 때는 저작권법의 학교 교육 목적 이용 규정(제25조)의 범위 안에서 써요.']},
+ law:'문화체육관광부·한국저작권위원회 「생성형 AI 저작권 안내서」(2023. 12.), 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」(2025. 6.)',
+ src:[['한국저작권위원회 생성형 AI 저작권 등록 안내서','https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253']]}
+];
+const T1=`<div class="tbox"><h3>표 1. 한눈에 비교</h3><p class="note">2026년 11월 기준 · 가격은 미국 달러이며 한국 원화 가격과 앱 안 결제 가격은 다를 수 있어요.</p>
+<div class="scroll"><table class="t1"><thead><tr><th>구분</th><th>클로드</th><th>챗GPT</th><th>제미나이</th></tr></thead><tbody>
+<tr><th>만든 회사</th><td>Anthropic</td><td>OpenAI</td><td>Google</td></tr>
+<tr><th>특징·이럴 때 좋아요</th><td>글쓰기·긴 문서·일 맡기기에 강한 업무 파트너예요. 공문·통신문을 다듬거나 자료로 문서·웹페이지를 만들 때 좋아요.</td><td>무엇이든 두루 잘하는 만능 비서예요. 이것저것 한곳에서 해결하고 싶을 때 좋아요.</td><td>구글 서비스와 한 몸인 비서예요. 구글 드라이브·지메일을 많이 쓸 때 좋아요.</td></tr>
+<tr><th>무료로 할 수 있는 것</th><td>웹·휴대폰·데스크탑 대화, 글쓰기, 사진·문서 분석, 웹 검색</td><td>GPT-6 계열 모델 제한적 사용(광고 포함)</td><td>Flash 모델, Pro 모델 일부, 캔버스, 심층 리서치</td></tr>
+<tr><th>유료 요금제</th><td>Pro $20 · Max $100~ · Ultra</td><td>Go $8 · Plus $20 · Pro $100~</td><td>AI Plus · AI Pro $19.99 · AI Ultra</td></tr>
+<tr><th>개인정보 학습 여부</th><td>설정에서 내 대화를 학습에 쓸지 선택</td><td>설정에서 선택</td><td>앱 활동 설정에서 선택</td></tr>
+</tbody></table></div></div>
+<div class="tbox"><h3>표 2. 선생님 업무별, 무엇을 쓸까?</h3><p class="note">‘이걸로 시작하면 편해요’라는 뜻이에요. 세 서비스 모두 대부분의 일을 할 수 있어요.</p>
+<div class="scroll"><table><thead><tr><th>이런 일이면</th><th>추천</th></tr></thead><tbody>
+<tr><th>가정통신문·기안문 초안</th><td>클로드 (격식과 따뜻한 문체 조절이 쉬움)</td></tr>
+<tr><th>긴 공문·연수 자료 요약</th><td>클로드 또는 제미나이</td></tr>
+<tr><th>수업 자료용 이미지 만들기</th><td>챗GPT 또는 제미나이</td></tr>
+<tr><th>최신 교육 정책·뉴스 찾기</th><td>셋 다 가능. 반드시 출처 확인</td></tr>
+<tr><th>수업용 웹페이지·간단한 앱</th><td>클로드 (아티팩트로 바로 공유)</td></tr>
+<tr><th>구글 드라이브·지메일 자료 정리</th><td>제미나이 또는 커넥터를 연결한 클로드</td></tr>
+</tbody></table></div></div>`;
+const lab=ch=>ch.apx?'부록 '+ch.apx:ch.n+'장';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId={};const no={};
+CH.forEach(ch=>{ch.cards=C.filter(c=>c.ch===ch.n);ch.cards.forEach((c,i)=>{no[c.id]=(ch.apx||ch.n)+'-'+(i+1);byId[c.id]=c})});
+const order=C.slice().sort((a,b)=>a.ch-b.ch||CH[a.ch].cards.indexOf(a)-CH[b.ch].cards.indexOf(b));
+const lk=(id,arrow)=>byId[id]?`<a href="#${id}" data-to="${id}">${arrow} ${no[id]} ${esc(byId[id].term)}</a>`:'';
+const it=(d,k,cls,txt)=>`<div class="${cls}${d.hl===k?' t':''}">${txt}</div>`;
+const app=d=>`<div class="mock" style="--x:${d.x};--y:${d.y}" aria-hidden="true">
+<div class="m-side">${it(d,'new','m-it','＋ 새 채팅')}${it(d,'chats','m-it','💬 채팅')}${it(d,'project','m-it','📁 프로젝트')}${it(d,'arts','m-it','🗂 아티팩트')}<div class="m-sp"></div>${it(d,'me','m-it','⚙ 설정')}</div>
+<div class="m-main">${d.tabs?`<div class="m-tabs${d.hl==='tabs'?' t':''}"><span class="on">채팅</span><span>코드</span></div>`:''}
+<div class="m-body"><div class="b u"></div><div class="b a"></div><div class="b a s"></div></div>
+<div class="m-input${d.hl==='input'?' t':''}"><span class="m-plus${d.hl==='plus'?' t':''}">＋</span><span class="m-web${d.hl==='web'?' t':''}">🌐</span><span class="m-ph">무엇을 도와드릴까요?</span><span class="m-model${d.hl==='model'?' t':''}">Opus 5.5 ▾</span></div></div>
+<div class="m-pop" style="${d.pp}">${d.pop}</div>
+<svg class="m-cur" viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z" fill="#1d1b18" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></div>`;
+const DEMO={
+ sk:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="sk av"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:45%"></div><div class="sk" style="clear:both"></div><div class="sk" style="width:85%"></div></div></div>`,
+ toast:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:80%"></div><div class="ui-line" style="width:60%"></div><div class="ui-line" style="width:70%"></div><div class="toast">✓ 저장했어요</div></div></div>`,
+ spin:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:50%"></div><div class="spin"></div></div></div>`,
+ uiux:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:60%"></div><div class="bigbtn">출석 체크</div><span class="okmark">✓ 완료!</span></div></div>`,
+ resp:()=>`<div class="demo" aria-hidden="true"><div class="respwrap"><div class="resp"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>`,
+ modal:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:80%"></div><div class="ui-line" style="width:60%"></div><div class="ui-line" style="width:70%"></div><div class="modal-bg"></div><div class="modal">정말 삭제할까요?<b><i>취소</i><i>삭제</i></b></div></div></div>`,
+ pull:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="pullspin"></div><div class="pull"><div class="ui-line" style="width:85%"></div><div class="ui-line" style="width:60%"></div><div class="ui-line" style="width:75%"></div><div class="ui-line" style="width:50%"></div><div class="ui-line" style="width:80%"></div></div></div></div>`,
+ typing:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:55%;margin-left:auto"></div><div class="bubble"><i></i><i></i><i></i></div></div></div>`,
+ switch:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:55%"></div><div class="sw"></div></div></div>`,
+ progress:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:55%"></div><div class="pbar"><i></i></div><div class="ptxt">입력 완료</div></div></div>`,
+ tab:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="tabs"><span>1반</span><span>2반</span><span>3반</span><b></b></div><div class="ui-line" style="width:80%;margin-top:14px"></div><div class="ui-line" style="width:60%"></div></div></div>`,
+ acc:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="acc-h">준비물은 뭐예요? <i>▾</i></div><div class="acc-p">체육복, 물병, 운동화</div><div class="acc-h2">집합 장소는요? ▸</div></div></div>`,
+ dd:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="dd-b">2학년 1반 ▾</div><div class="dd-l"><span>2학년 1반</span><span>2학년 2반</span><span>2학년 3반</span></div></div></div>`,
+ car:()=>`<div class="demo" aria-hidden="true"><div class="phone" style="padding:12px 0"><div class="crl"><div class="car-t"><i style="background:#f4cdb8">1</i><i style="background:#e8a585">2</i><i style="background:#d97757">3</i></div></div><div class="car-d"><b></b><b></b><b></b></div></div></div>`,
+ badge:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="bell">🔔<span class="bd">3</span></div></div></div>`,
+ bs:()=>`<div class="demo" aria-hidden="true"><div class="phone" style="padding:0"><div style="padding:12px"><div class="ui-line" style="width:80%"></div><div class="ui-line" style="width:60%"></div></div><div class="modal-bg"></div><div class="sheet"><b></b>기록 입력</div></div></div>`,
+ swp:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="swp"><span class="del">삭제</span><div class="swp-row">체육관 예약하기</div></div><div class="swp2">준비물 확인</div></div></div>`,
+ dnd:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="dnd"><div class="zone">1모둠</div><div class="zone">2모둠</div><span class="chip">학생 A</span></div></div></div>`,
+ conf:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="conf-t">🏆 우승!</div>${[...Array(16)].map((_,i)=>`<i class="cf" style="--x:${Math.round(Math.cos(i*0.4)*70)}px;--y:${50+(i%4)*14}px;--r:${i*47}deg;background:${['#d97757','#f2c35b','#5aa9e6','#7ac27a'][i%4]};animation-delay:${(i%3)*0.06}s"></i>`).join('')}</div></div>`,
+ snack:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:80%"></div><div class="ui-line" style="width:60%"></div><div class="toast snk">일정을 삭제했어요 <b>되돌리기</b></div></div></div>`,
+ banner:()=>`<div class="demo" aria-hidden="true"><div class="phone" style="padding:0"><div class="bnr">📢 마감이 3일 남았어요 <i>✕</i></div><div style="padding:40px 12px 0"><div class="ui-line" style="width:80%"></div><div class="ui-line" style="width:60%"></div></div></div></div>`,
+ ierr:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ie-l">학번</div><div class="ie-in">21</div><div class="ie-m">학번 4자리를 입력해 주세요</div></div></div>`,
+ tip:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="tt-row">점수 25 <span class="tt-q">?</span><span class="tt-b">패스 1회당 1점</span></div><div class="ui-line" style="width:70%;margin-top:30px"></div></div></div>`,
+ coach:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="ui-line" style="width:70%"></div><div class="co-btn">시작</div><div class="co-dim"></div><div class="co-msg">여기서 시작해요 <b>알겠어요</b></div></div></div>`,
+ heart:()=>`<div class="demo" aria-hidden="true"><div class="phone"><div class="photo"><span class="heart">♥</span></div></div></div>`
+};
+const goodLab=c=>c.ch===4?'좋은 예':c.ch===6?'AI에게 이렇게 주문해요':c.ch===5?'이렇게 바꿔서 입력해요':'이렇게 말해 보세요';
+const PBOX=()=>{const mine=C.filter(c=>c.good&&c.ch===4),other=C.filter(c=>c.good&&c.ch!==4).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+ const row=c=>`<li><div class="p-h"><span>${no[c.id]} ${esc(c.term)}</span><button class="copy" type="button" data-copy="${esc(c.good)}">복사</button></div><pre>${esc(c.good)}</pre></li>`;
+ const all=mine.concat(other).map(c=>`[${no[c.id]} ${c.term}]\n${c.good}`).join('\n\n');
+ return `<div class="tables"><div class="tbox pbox"><div class="p-top"><p class="note" style="margin:0">총 ${mine.length+other.length}개 · 각 프롬프트의 복사 버튼이나 전체 복사를 눌러 쓰세요.</p><button class="copy all" type="button" data-copy="${esc(all)}">전체 복사</button></div>
+ <h4>4장 잘 부탁하는 법 배우기</h4><ol class="plist">${mine.map(row).join('')}</ol>
+ <h4>다른 장에 나온 프롬프트</h4><ol class="plist">${other.map(row).join('')}</ol></div></div>`};
+const card=c=>{const ch=CH[c.ch];const i=order.indexOf(c);const prev=order[i-1],next=order[i+1];
+ const demo=c.demo?(c.demo.k==='app'?app(c.demo):DEMO[c.demo.k]()):'';
+ return `<article class="card" id="${c.id}">
+ <div class="c-l"><div class="tag"><em>${lab(ch)} ${esc(ch.t)}</em><small>카드 ${no[c.id]}</small></div>
+ <h3>${esc(c.term)}<span>${esc(c.en)}</span></h3>
+ ${demo}
+ <p class="mean">${esc(c.mean)}</p>
+ ${c.law?`<div class="box law"><b class="h">📜 관련 법·지침</b><p>${esc(c.law)}</p></div>`:''}</div><div class="c-r">
+ ${c.easy?`<div class="box easy"><b class="h">🌱 쉬운 설명</b><p>${esc(c.easy)}</p></div>`:''}
+ ${c.list?`<div class="box"><b class="h">${esc(c.list.h)}</b><ul>${c.list.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${c.claude?`<div class="box"><b class="h">💬 클로드에서는</b><p>${esc(c.claude)}</p></div>`:''}
+ ${c.good?`<div class="ex">${c.bad?`<div class="lab">❌ 아쉬운 예</div><pre class="bad">${esc(c.bad)}</pre>`:''}<div class="lab"><span>✅ ${goodLab(c)}</span><button class="copy" type="button" data-copy="${esc(c.good)}">복사</button></div><pre>${esc(c.good)}</pre></div>`:''}
+ ${c.tip?`<div class="box tip"><b class="h">${esc(c.tipLabel||(c.ch===5?'🔐 주의':'💡 꿀팁'))}</b><p>${esc(c.tip)}</p></div>`:''}
+ ${c.src?`<div class="src">${c.src.map(s=>`<a href="${esc(s[1])}">출처: ${esc(s[0])} ↗</a>`).join('')}</div>`:''}</div>
+</article>`};
+document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length}개 장 + 부록 2개 · 카드 ${C.length}장</span><span>정독 약 50분</span><span>2026년 11월 기준</span>`;
+const nav=document.getElementById('nav');
+nav.innerHTML=CH.map(ch=>`<li data-n="${ch.n}"${ch.n===5?' class="six"':''}${ch.apx?' class="apxg"':''}><button type="button" data-ch="${ch.n}"><b>${ch.apx||ch.n}</b>${esc(ch.t)}<small>${ch.cards.length}</small><span class="car">▶</span></button><ul class="sub"><li><a href="#ch${ch.n}" data-to="ch${ch.n}" class="all">📖 ${lab(ch)} 처음부터 보기</a></li>${ch.cards.map(c=>`<li><a href="#${c.id}" data-to="${c.id}" data-id="${c.id}"><span>${no[c.id]}</span>${esc(c.term)}</a></li>`).join('')}</ul></li>`).join('')+`<li class="apx" data-n="p"><button type="button" data-to="prompts"><b>B</b>프롬프트 모음</button></li>`;
+const setH=()=>nav.querySelectorAll('.sub').forEach(u=>u.style.setProperty('--h',u.scrollHeight+'px'));setH();window.addEventListener('resize',setH);
+document.getElementById('route').innerHTML=CH.filter(c=>!c.apx).map(ch=>`<button class="stop" type="button" data-to="ch${ch.n}"><div class="dot">${ch.n}</div><strong>${esc(ch.t)}</strong><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
+const main=document.getElementById('main'),cover=document.getElementById('cover'),qi=document.getElementById('q');
+let view='home',io;
+const section=(ch,cs)=>`<section class="ch" id="ch${ch.n}" data-n="${ch.n}"><div class="chapter"><span class="no">${lab(ch)}</span><h2>${esc(ch.t)}</h2><span class="cnt">${esc(ch.s)} · 카드 ${ch.cards.length}장</span><p class="desc">${esc(ch.d)}</p></div><div class="grid">${cs.map(card).join('')}</div>${ch.n===0&&cs.length===ch.cards.length?`<div class="tables">${T1}</div>`:''}</section>`;
+const render=()=>{const q=qi.value.trim().toLowerCase();
+ if(q){cover.classList.add('hide');let shown=0;
+  main.innerHTML=`<div class="crumb"><button type="button" data-clear="1">✕ 검색 닫기</button></div>`+CH.map(ch=>{const cs=ch.cards.filter(c=>(c.term+c.en+c.mean+(c.easy||'')).toLowerCase().includes(q));shown+=cs.length;return cs.length?section(ch,cs):''}).join('');
+  document.getElementById('empty').style.display=shown?'none':'block';watch();return}
+ document.getElementById('empty').style.display='none';
+ if(view==='home'){cover.classList.remove('hide');main.innerHTML=`<p class="hint view-in">번호나 목록에서 배우고 싶은 장을 눌러 보세요. 한 번에 한 장씩 차근차근 볼 수 있어요.</p>`;mark(-1,null);return}
+ if(view==='prompts'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div><div class="chapter"><span class="no">부록 B</span><h2>프롬프트 모음</h2><span class="cnt">복사해서 바로 쓰기</span><p class="desc">이 페이지에 예시로 나온 좋은 프롬프트를 한곳에 모았어요. 복사한 뒤 학년, 날짜, 종목만 바꿔서 써 보세요.</p></div>${PBOX()}<div class="chnav"><button type="button" data-to="ch6">← 부록 A ${esc(CH[6].t)}</button><button class="next" type="button" data-to="home">처음 화면으로 →</button></div></div>`;mark('p',null);return}
+ cover.classList.add('hide');const ch=CH[view];const p=CH[view-1],n=CH[view+1];
+ main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${section(ch,ch.cards)}<div class="chnav">${p?`<button type="button" data-to="ch${p.n}">← ${lab(p)} ${esc(p.t)}</button>`:''}${n?`<button class="next" type="button" data-to="ch${n.n}">${lab(n)} ${esc(n.t)} →</button>`:`<button class="next" type="button" data-to="prompts">부록 B 프롬프트 모음 →</button>`}</div></div>`;
+ ensureOpen(view);mark(view,null);watch()};
+const ensureOpen=n=>{const li=nav.querySelector(`:scope>li[data-n="${n}"]`);if(li)li.classList.add('open')};
+const mark=(n,id)=>{nav.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('on',li.dataset.n===String(n)));nav.querySelectorAll('.sub a').forEach(a=>a.classList.toggle('on',!!id&&a.dataset.id===id));
+ const on=nav.querySelector(':scope>li.on>button');if(on&&window.innerWidth<=900)on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
+const watch=()=>{if(io)io.disconnect();if(!('IntersectionObserver' in window))return;
+ io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(!v)return;const c=byId[v.target.id];if(c&&!qi.value)mark(c.ch,c.id)},{rootMargin:'-15% 0px -70% 0px'});
+ main.querySelectorAll('.card').forEach(el=>io.observe(el))};
+const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollTo=t=>{const off=window.innerWidth<=900?(document.querySelector('aside').offsetHeight+12):20;window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-off),behavior:reduce()?'auto':'smooth'})};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));qi.value='';
+ if(h==='prompts'){view='prompts';render();window.scrollTo({top:0,behavior:'auto'});return}
+ if(/^ch[0-6]$/.test(h)){view=+h.slice(2);render();window.scrollTo({top:0,behavior:'auto'});return}
+ if(byId[h]){const c=byId[h];const changed=view!==c.ch;view=c.ch;render();if(changed)window.scrollTo({top:0,behavior:'auto'});const t=document.getElementById(h);if(t){requestAnimationFrame(()=>{scrollTo(t);t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)})}return}
+ view='home';render();window.scrollTo({top:0,behavior:'auto'})};
+const go=to=>{const h='#'+to;if(location.hash===h)route();else location.hash=h};
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const cp=e.target.closest('.copy');
+ if(cp){const t=cp.dataset.copy;const o=cp.dataset.o||(cp.dataset.o=cp.textContent);Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>{cp.textContent='복사됨'},()=>{cp.textContent='길게 눌러 복사'}).finally(()=>setTimeout(()=>cp.textContent=o,1500));return}
+ if(e.target.closest('[data-clear]')){qi.value='';render();return}
+ const cb=e.target.closest('button[data-ch]');if(cb){const n=+cb.dataset.ch;const li=cb.parentElement;
+  if(window.innerWidth<=900){go('ch'+n);return}li.classList.toggle('open');return}
+ const el=e.target.closest('[data-to]');if(!el)return;e.preventDefault();go(el.dataset.to)});
+qi.addEventListener('input',render);
+const APPS=[
+ {t:'갱갱중학교 가상 체육관',c:'체육 수업',s:'아바타로 체육관을 돌아다니며 종목별 경기장을 체험하는 3D 공간',m:'gym-metaverse'},
+ {t:'얼티미트 학급 대항 리그전',c:'체육 수업',s:'대진·일정·점수·개인 기록부터 학년게시판 게시물까지 한 화면에서 운영해요',m:'ultimate-league'},
+ {t:'플래그풋볼 수행평가',c:'평가·기록',s:'패스·전략 점수를 기록하고 모둠을 짜는 수행평가 도우미',m:'flagfootball'},
+ {t:'급식지도 알리미',c:'학교 업무',s:'내 급식지도 당번 차례를 휴대폰 알림으로 받아요',m:'lunch-duty'},
+ {t:'보건실 침상 알리미',c:'학교 업무',s:'보건실 빈 침상을 함께 보고, 침상 안정 요청과 수락을 알림으로 주고받아요',m:'health-bed'},
+ {t:'체육대회 원앱',c:'학교 업무',s:'대회 설정·대진표·점수부터 전광판까지 체육대회를 한 앱으로 운영해요',m:'sports-day'},
+ {t:'AI 지시 코칭 프롬프트',c:'AI 활용',s:'AI에게 일 시키는 방식을 진단받는 맞춤 피드백 페이지',m:'ai-coach'}
+];
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+if(track){
+ track.innerHTML=APPS.map(a=>`<div class="slide"><div class="sl-bar"><i></i><i></i><i></i><span>${esc(a.t)}</span></div><div class="sl-media"><video data-src="apps/${a.m}.mp4" poster="apps/${a.m}.jpg" muted loop playsinline preload="none" aria-label="${esc(a.t)} 기능 소개 영상"></video></div><div class="sl-cap"><em>${esc(a.c)}</em><b>${esc(a.t)}</b><p>${esc(a.s)}</p></div></div>`).join('');
+ dots.innerHTML=APPS.map((a,i)=>`<button type="button" aria-label="${i+1}번째 도구"></button>`).join('');
+ let cur=0,timer;
+ const show=i=>{cur=(i+APPS.length)%APPS.length;track.scrollTo({left:track.clientWidth*cur,behavior:reduce()?'auto':'smooth'})};
+ const sync=()=>{const i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));cur=i;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));playCur()};
+ track.addEventListener('scroll',()=>{clearTimeout(track._t);track._t=setTimeout(sync,80)});
+ const vids=[...track.querySelectorAll('video')];
+ const playCur=()=>vids.forEach((v,k)=>{if(k===cur&&!cover.classList.contains('hide')){if(!v.src)v.src=v.dataset.src;if(!reduce()){const p=v.play();if(p)p.catch(()=>{})}}else if(!v.paused)v.pause()});
+ const auto=()=>{};
+ document.getElementById('slPrev').addEventListener('click',()=>{show(cur-1);auto()});
+ document.getElementById('slNext').addEventListener('click',()=>{show(cur+1);auto()});
+ dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show([...dots.children].indexOf(b));auto()}});
+ track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1);auto()}if(e.key==='ArrowLeft'){show(cur-1);auto()}});
+ track.tabIndex=0;sync();window.addEventListener('hashchange',()=>setTimeout(playCur,50));
+}
+
+/* ===== 질문 게시판 ===== */
+const SB='https://ltcvvyucdvbigqqycthy.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0Y3Z2eXVjZHZiaWdxcXljdGh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5OTQyMjMsImV4cCI6MjExMTU3MDIyM30.g97rseZpwgvAes-3xGVgZQt_-j-5ssLv1YOGBEY_cLg';
+const ONLINE=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const KIND={'질문':'❓ 질문','요청':'💡 요청','오류':'🐞 오류 제보'};
+const fmt=d=>{try{const t=new Date(d);return t.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}};
+const ERR={too_fast:'조금 전에 글을 남기셨어요. 30초 뒤에 다시 시도해 주세요.',too_many:'오늘은 글을 많이 남기셨어요. 내일 다시 남겨 주세요.',busy:'지금 글이 많이 올라오고 있어요. 잠시 뒤 다시 시도해 주세요.'};
+const bdList=document.getElementById('bdList'),bdMore=document.getElementById('bdMore');
+let posts=[],shownN=10,adminPw=null;
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const drawPosts=()=>{bdList.textContent='';
+ if(!posts.length){bdList.appendChild(el('p','bd-empty','아직 글이 없어요. 첫 질문을 남겨 주세요!'));bdMore.hidden=true;return}
+ posts.slice(0,shownN).forEach(p=>{const box=el('article','post'+(p.hidden?' hid':''));
+  const m=el('div','p-meta');m.appendChild(el('span','p-kind',KIND[p.kind]||p.kind));m.appendChild(el('span','p-who',p.author||'익명'));m.appendChild(el('span','',fmt(p.created_at)));if(p.hidden)m.appendChild(el('span','','· 숨김'));box.appendChild(m);
+  box.appendChild(el('p','p-body',p.body));
+  if(p.reply){const r=el('div','p-reply');r.appendChild(el('b','','기엽쌤 답변'+(p.replied_at?' · '+fmt(p.replied_at):'')));r.appendChild(document.createTextNode(p.reply));box.appendChild(r)}
+  else box.appendChild(el('p','p-wait','답변 준비 중이에요.'));
+  if(adminPw){const a=el('div','p-adm');const ta=el('textarea');ta.rows=3;ta.maxLength=1500;ta.placeholder='답변을 적어 주세요';ta.value=p.reply||'';a.appendChild(ta);
+   const row=el('div','row');const sv=el('button','pri','답변 저장');sv.type='button';const hd=el('button','',p.hidden?'다시 보이기':'숨기기');hd.type='button';const dl=el('button','dan','삭제');dl.type='button';row.append(sv,hd,dl);a.appendChild(row);box.appendChild(a);
+   sv.onclick=()=>adm('qna_admin_reply',{pw:adminPw,post_id:p.id,reply_text:ta.value});
+   hd.onclick=()=>adm('qna_admin_hide',{pw:adminPw,post_id:p.id,hide:!p.hidden});
+   dl.onclick=()=>{if(dl.dataset.sure){adm('qna_admin_delete',{pw:adminPw,post_id:p.id})}else{dl.dataset.sure='1';dl.textContent='정말 삭제할까요? 한 번 더 누르기'}}}
+  bdList.appendChild(box)});
+ bdMore.hidden=posts.length<=shownN};
+bdMore.onclick=()=>{shownN+=10;drawPosts()};
+const loadPosts=async()=>{if(!ONLINE){bdList.textContent='';bdList.appendChild(el('p','bd-empty','질문 게시판은 새 주소(기엽쌤의 업무도구)에서 쓸 수 있어요.'));document.querySelectorAll('.bd-new').forEach(b=>b.hidden=true);return}
+ try{if(adminPw){const r=await fetch(SB+'/rest/v1/rpc/qna_admin_list',{method:'POST',headers:H,body:JSON.stringify({pw:adminPw})});const j=await r.json();if(j.status!=='ok'){adminOut(j.status==='locked'?'잠시 잠겼어요. 10분 뒤 다시 시도해 주세요.':'비밀번호가 바뀌었거나 틀렸어요.');return}posts=j.posts||[]}
+  else{const r=await fetch(SB+'/rest/v1/qna_posts?select=id,created_at,kind,author,body,reply,replied_at&order=created_at.desc&limit=200',{headers:H});if(!r.ok)throw 0;posts=await r.json()}
+  drawPosts()}catch(e){bdList.textContent='';bdList.appendChild(el('p','bd-empty','게시판을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'))}};
+const adm=async(fn,body)=>{try{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:H,body:JSON.stringify(body)});const j=await r.json();if(j!=='ok'){adminOut(j==='locked'?'잠시 잠겼어요. 10분 뒤 다시 시도해 주세요.':'비밀번호를 다시 확인해 주세요.');return}loadPosts()}catch(e){alertMsg('처리하지 못했어요. 다시 시도해 주세요.')}};
+const admBtn=document.getElementById('admBtn'),admForm=document.getElementById('admForm'),admMsg=document.getElementById('admMsg'),admBar=document.getElementById('admBar');
+const alertMsg=t=>{admMsg.textContent=t};
+admBtn.onclick=()=>{admForm.hidden=!admForm.hidden;if(!admForm.hidden)document.getElementById('admPw').focus()};
+admForm.onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('admPw').value;if(!pw)return;admMsg.textContent='확인 중…';
+ try{const r=await fetch(SB+'/rest/v1/rpc/qna_admin_list',{method:'POST',headers:H,body:JSON.stringify({pw})});const j=await r.json();
+  if(j.status==='ok'){adminPw=pw;posts=j.posts||[];admForm.hidden=true;admBtn.hidden=true;admBar.hidden=false;admMsg.textContent='';document.getElementById('admPw').value='';drawPosts()}
+  else admMsg.textContent=j.status==='locked'?'여러 번 틀려서 10분 동안 잠겼어요.':'비밀번호가 맞지 않아요.'}catch(err){admMsg.textContent='연결하지 못했어요.'}};
+const adminOut=msg=>{adminPw=null;admBar.hidden=true;admBtn.hidden=false;admMsg.textContent=msg||'';if(msg)admForm.hidden=false;loadPosts()};
+document.getElementById('admOut').onclick=()=>adminOut();
+document.getElementById('admPwChange').onclick=async()=>{const np=window.prompt?prompt('새 비밀번호 (8자 이상)'):null;if(!np)return;
+ const r=await fetch(SB+'/rest/v1/rpc/qna_admin_change_pw',{method:'POST',headers:H,body:JSON.stringify({pw:adminPw,new_pw:np})});const j=await r.json();
+ if(j==='ok'){adminPw=np;admMsg.textContent='비밀번호를 바꿨어요.'}else admMsg.textContent=j==='short'?'8자 이상으로 정해 주세요.':'바꾸지 못했어요.'};
+/* 글쓰기 창 */
+const askBg=document.getElementById('askBg'),askForm=document.getElementById('askForm'),askBody=document.getElementById('askBody'),askMsg=document.getElementById('askMsg'),askSend=document.getElementById('askSend');
+let lastFocus=null;
+const openAsk=()=>{if(!ONLINE){document.getElementById('moveBar').hidden=false;return}lastFocus=document.activeElement;askBg.hidden=false;askMsg.textContent='';askMsg.className='ask-msg';askBody.focus()};
+const closeAsk=()=>{askBg.hidden=true;if(lastFocus)lastFocus.focus()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ask]')){e.preventDefault();openAsk()}});
+document.getElementById('askClose').onclick=closeAsk;
+askBg.addEventListener('click',e=>{if(e.target===askBg)closeAsk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!askBg.hidden)closeAsk()});
+askForm.addEventListener('change',()=>{const named=askForm.who.value==='name';document.getElementById('nameWrap').hidden=!named});
+askBody.addEventListener('input',()=>{document.getElementById('askCnt').textContent=askBody.value.length+'/500'});
+askForm.onsubmit=async e=>{e.preventDefault();
+ if(document.getElementById('askHp').value){closeAsk();return}
+ const body=askBody.value.trim();if(body.length<2){askMsg.className='ask-msg err';askMsg.textContent='내용을 2자 이상 적어 주세요.';return}
+ const named=askForm.who.value==='name';const name=document.getElementById('askName').value.trim();
+ if(named&&!name){askMsg.className='ask-msg err';askMsg.textContent='이름을 적거나 익명을 골라 주세요.';return}
+ let last=0;try{last=+localStorage.getItem('qnaLast')||0}catch(_){}
+ if(Date.now()-last<30000){askMsg.className='ask-msg err';askMsg.textContent=ERR.too_fast;return}
+ askSend.disabled=true;askMsg.className='ask-msg';askMsg.textContent='보내는 중…';
+ try{const r=await fetch(SB+'/rest/v1/qna_posts',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({kind:askForm.kind.value,author:named?name:null,body})});
+  if(!r.ok){let m='보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';try{const j=await r.json();const k=Object.keys(ERR).find(x=>(j.message||'').includes(x));if(k)m=ERR[k]}catch(_){}throw new Error(m)}
+  try{localStorage.setItem('qnaLast',String(Date.now()))}catch(_){}
+  askMsg.className='ask-msg ok';askMsg.textContent='등록했어요! 아래 질문 게시판에서 확인할 수 있어요.';askBody.value='';document.getElementById('askCnt').textContent='0/500';
+  loadPosts();setTimeout(()=>{closeAsk();document.getElementById('board').scrollIntoView({behavior:reduce()?'auto':'smooth'})},1200)}
+ catch(err){askMsg.className='ask-msg err';askMsg.textContent=err.message}
+ finally{askSend.disabled=false}};
+if(!ONLINE)document.getElementById('moveBar').hidden=false;
+loadPosts();
+route();
+}
+</script>
+</body>
+</html>
