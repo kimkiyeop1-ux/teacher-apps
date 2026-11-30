@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 모음 | 기엽쌤의 업무도구 | [열기](https://kimkiyeop1-ux.github.io/teacher-apps/) | [teacher-apps](https://github.com/kimkiyeop1-ux/teacher-apps) |
 | 체육 수업 | 갱갱중학교 가상 체육관 | [열기](https://kimkiyeop1-ux.github.io/gym-metaverse/) | [gym-metaverse](https://github.com/kimkiyeop1-ux/gym-metaverse) |
-| 체육 수업 | 2학년 얼티미트 리그전 | [열기](https://claude.ai/artifact/UjDQ1DHgdFGQM1iUNrcWQv) | Claude 아티팩트 |
+| 체육 수업 | 2학년 얼티미트 리그전 (비공개) | [열기](https://claude.ai/artifact/UjDQ1DHgdFGQM1iUNrcWQv) | Claude 아티팩트 |
 | 평가·기록 | 플래그풋볼 수행평가 | [열기](https://kimkiyeop1-ux.github.io/flagfootball/) | [flagfootball](https://github.com/kimkiyeop1-ux/flagfootball) |
 | 학교 업무 | 체육대회 원앱 | [열기](https://kimkiyeop1-ux.github.io/sports-day-app/dev/) | [sports-day-app](https://github.com/kimkiyeop1-ux/sports-day-app) |
 | 학교 업무 | 급식지도 알리미 | [열기](https://lunch-duty-alimi.web.app) · [사용 예시](https://lunch-duty-alimi.web.app/demo.html) | lunch-duty-alimi (비공개) |
