@@ -19,6 +19,7 @@
 --bg:light-dark(#faf9f5,#1a1917);--ink:light-dark(#2b2722,#f1ece4);--sub:light-dark(#6f675d,#b0a798);--line:light-dark(#ebe3d7,#38332c);--card:light-dark(#ffffff,#24221f);--code:light-dark(#2b2722,#121110)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
@@ -288,19 +289,23 @@ tbody th{font-weight:700;white-space:nowrap;color:var(--ink);background:var(--gl
 .bd-head h2{margin:0;font-size:22px;font-weight:900}
 .bd-head p{margin:4px 0 0;color:var(--sub);font-size:15px}
 .bd-new{height:42px;padding:0 18px;border-radius:12px;border:0;background:var(--g);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
-.bd-list{display:grid;gap:12px;margin-top:16px}
-.bd-empty{color:var(--sub);font-size:15px;margin:6px 0}
-.post{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--gll)}
+.bd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px;align-items:start}
+.bd-empty{color:var(--sub);font-size:15px;margin:6px 0;grid-column:1/-1}
+.post{--note:light-dark(#fff3b8,#4a4320);position:relative;background:var(--note);color:light-dark(#3a3326,#f3ecd9);border-radius:4px 4px 14px 4px;padding:16px 14px 14px;box-shadow:0 1px 1px rgba(0,0,0,.06),0 8px 16px -6px rgba(90,60,10,.28);transform:rotate(var(--rot,0deg));transition:transform .2s;min-height:150px;display:flex;flex-direction:column}
+.post::before{content:"";position:absolute;left:50%;top:-8px;width:56px;height:16px;margin-left:-28px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:rotate(-2deg)}
+.post:hover{transform:rotate(0) translateY(-2px)}
+.post.k-요청{--note:light-dark(#ffe0d2,#4a2c22)}
+.post.k-오류{--note:light-dark(#dcefff,#1f3344)}
 .post.hid{opacity:.55;border-style:dashed}
-.p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
-.p-kind{font-weight:700;color:var(--gd);background:var(--gl);border-radius:999px;padding:2px 10px}
-.p-who{font-weight:700;color:var(--ink)}
-.p-body{margin:8px 0 0;font-size:15.5px;white-space:pre-line;overflow-wrap:anywhere}
-.p-reply{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:0;border-radius:12px;padding:10px 12px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;position:relative}
-.p-reply b{display:block;font-size:13px;color:var(--gd);margin-bottom:2px}
-.p-wait{margin-top:8px;font-size:13px;color:var(--sub)}
+.p-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;opacity:.8}
+.p-kind{font-weight:700;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 8px}
+.p-who{font-weight:700}
+.p-body{margin:8px 0 0;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;flex:1}
+.p-reply{margin-top:10px;background:rgba(255,255,255,.7);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;color:#3a3326}
+.p-reply b{display:block;font-size:12px;color:#b4532f;margin-bottom:2px}
+.p-wait{margin-top:8px;font-size:12px;opacity:.7}
 .p-adm{margin-top:10px;display:grid;gap:8px}
-.p-adm textarea{width:100%;font:15px "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
+.p-adm textarea{width:100%;font-size:14px!important;font:15px "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--ink)}
 .p-adm .row{display:flex;gap:6px;flex-wrap:wrap}
 .p-adm button,.adm-bar button,.adm-form button{height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 13.5px "Noto Sans KR",sans-serif;cursor:pointer}
 .p-adm button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
@@ -336,7 +341,7 @@ tbody th{font-weight:700;white-space:nowrap;color:var(--ink);background:var(--gl
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .movebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:#2b2722;color:#fff;font-size:14px;border-radius:12px;padding:10px 14px;box-shadow:0 10px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px)}
 .movebar a{color:#f2c35b;font-weight:700;margin-left:6px}
-@media (max-width:640px){.askbtn{position:static;margin-bottom:14px}}
+@media (max-width:640px){.askbtn{position:static;margin-bottom:14px}.bd-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.post{padding:14px 10px 10px;min-height:120px}.p-body{font-size:13.5px}.p-meta{font-size:11px;gap:4px}.p-reply{font-size:12.5px;padding:6px 8px}.p-wait{font-size:11px}}
 .mock{position:relative;height:178px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(90,50,20,.1);display:grid;grid-template-columns:28% 1fr;overflow:hidden;font-size:11.5px}
 .m-side{background:var(--gll);border-right:1px solid var(--line);padding:8px 6px;display:flex;flex-direction:column;gap:3px}
 .m-it{padding:4px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -373,7 +378,7 @@ aside::-webkit-scrollbar{display:none}
 .apxlink{display:block;margin-top:10px;background:none;border:0;color:#fff;opacity:.9;font:500 14px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
 .sub{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0!important;margin-bottom:0!important;transition:max-height .35s ease,opacity .25s ease,margin .35s ease}
 .nav>li.open .sub{max-height:var(--h,900px);opacity:1;margin-top:4px!important;margin-bottom:8px!important}
-@media (prefers-reduced-motion:reduce){.sub{transition:none}}
+@media (prefers-reduced-motion:reduce){.sub{transition:none}.post{transform:none}}
 .nav>li>button .car{margin-left:6px;font-size:11px;color:var(--sub);transition:transform .2s}
 .nav>li.open>button .car{transform:rotate(90deg)}
 .nav>li.on>button .car{color:#fff}
@@ -1004,11 +1009,11 @@ const KIND={'질문':'❓ 질문','요청':'💡 요청','오류':'🐞 오류 �
 const fmt=d=>{try{const t=new Date(d);return t.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}};
 const ERR={too_fast:'조금 전에 글을 남기셨어요. 30초 뒤에 다시 시도해 주세요.',too_many:'오늘은 글을 많이 남기셨어요. 내일 다시 남겨 주세요.',busy:'지금 글이 많이 올라오고 있어요. 잠시 뒤 다시 시도해 주세요.'};
 const bdList=document.getElementById('bdList'),bdMore=document.getElementById('bdMore');
-let posts=[],shownN=10,adminPw=null;
+let posts=[],shownN=12,adminPw=null;
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const drawPosts=()=>{bdList.textContent='';
  if(!posts.length){bdList.appendChild(el('p','bd-empty','아직 글이 없어요. 첫 질문을 남겨 주세요!'));bdMore.hidden=true;return}
- posts.slice(0,shownN).forEach(p=>{const box=el('article','post'+(p.hidden?' hid':''));
+ posts.slice(0,shownN).forEach((p,i)=>{const box=el('article','post k-'+p.kind+(p.hidden?' hid':''));box.style.setProperty('--rot',[-1.2,.8,-.4,1.1,-.8,.5][i%6]+'deg');
   const m=el('div','p-meta');m.appendChild(el('span','p-kind',KIND[p.kind]||p.kind));m.appendChild(el('span','p-who',p.author||'익명'));m.appendChild(el('span','',fmt(p.created_at)));if(p.hidden)m.appendChild(el('span','','· 숨김'));box.appendChild(m);
   box.appendChild(el('p','p-body',p.body));
   if(p.reply){const r=el('div','p-reply');r.appendChild(el('b','','기엽쌤 답변'+(p.replied_at?' · '+fmt(p.replied_at):'')));r.appendChild(document.createTextNode(p.reply));box.appendChild(r)}
@@ -1020,7 +1025,7 @@ const drawPosts=()=>{bdList.textContent='';
    dl.onclick=()=>{if(dl.dataset.sure){adm('qna_admin_delete',{pw:adminPw,post_id:p.id})}else{dl.dataset.sure='1';dl.textContent='정말 삭제할까요? 한 번 더 누르기'}}}
   bdList.appendChild(box)});
  bdMore.hidden=posts.length<=shownN};
-bdMore.onclick=()=>{shownN+=10;drawPosts()};
+bdMore.onclick=()=>{shownN+=12;drawPosts()};
 const loadPosts=async()=>{if(!ONLINE){bdList.textContent='';bdList.appendChild(el('p','bd-empty','질문 게시판은 새 주소(기엽쌤의 업무도구)에서 쓸 수 있어요.'));document.querySelectorAll('.bd-new').forEach(b=>b.hidden=true);return}
  try{if(adminPw){const r=await fetch(SB+'/rest/v1/rpc/qna_admin_list',{method:'POST',headers:H,body:JSON.stringify({pw:adminPw})});const j=await r.json();if(j.status!=='ok'){adminOut(j.status==='locked'?'잠시 잠겼어요. 10분 뒤 다시 시도해 주세요.':'비밀번호가 바뀌었거나 틀렸어요.');return}posts=j.posts||[]}
   else{const r=await fetch(SB+'/rest/v1/qna_posts?select=id,created_at,kind,author,body,reply,replied_at&order=created_at.desc&limit=200',{headers:H});if(!r.ok)throw 0;posts=await r.json()}
