@@ -520,7 +520,7 @@ details.box.fold .neutral{font-size:13px;color:var(--sub);margin:8px 0 4px}
     <div id="main"></div>
     <p class="empty" id="empty">찾는 용어가 없어요. 다른 낱말로 검색해 보세요.</p>
     <section class="board" id="board" aria-labelledby="boardTitle">
-      <div class="bd-head"><div><h2 id="boardTitle">💬 질문 게시판</h2><p>궁금한 점, 있었으면 하는 카드, 오류를 남겨 주세요. 기엽쌤이 답글로 알려 드려요.</p><p class="bd-rule">📌 모든 글은 관리자가 확인한 뒤 공개돼요. 비방·광고·개인정보(학생·교사 실명 등)가 담긴 글은 공개하지 않거나 삭제해요.</p></div><button class="bd-new" type="button" data-ask="1">등록하기</button></div>
+      <div class="bd-head"><div><h2 id="boardTitle">💬 질문 게시판</h2><p>궁금한 점, 있었으면 하는 카드, 오류를 남겨 주세요. 기엽쌤이 답글로 알려 드려요.</p><p class="bd-rule">📌 글은 바로 공개돼요. 비방·광고·개인정보(학생·교사 실명 등)가 담긴 글은 관리자가 숨기거나 삭제해요.</p></div><button class="bd-new" type="button" data-ask="1">등록하기</button></div>
       <div id="bdList" class="bd-list"><p class="bd-empty">불러오는 중…</p></div>
       <button class="bd-more" id="bdMore" type="button" hidden>더 보기</button>
       <div class="bd-admin"><button type="button" id="admBtn" class="adm-link">관리자</button><form id="admForm" class="adm-form" hidden><input id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호"><button type="submit">들어가기</button><span id="admMsg" class="adm-msg" role="status"></span></form><div id="admBar" class="adm-bar" hidden>관리자 모드 <button type="button" id="admPwChange">비밀번호 바꾸기</button><button type="button" id="admOut">나가기</button></div></div>
@@ -1224,12 +1224,12 @@ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt
 const drawPosts=()=>{bdList.textContent='';
  if(!posts.length){bdList.appendChild(el('p','bd-empty','아직 글이 없어요. 첫 질문을 남겨 주세요!'));bdMore.hidden=true;return}
  posts.slice(0,shownN).forEach((p,i)=>{const box=el('article','post k-'+p.kind+(p.hidden?' hid':''));box.style.setProperty('--rot',[-1.2,.8,-.4,1.1,-.8,.5][i%6]+'deg');
-  const m=el('div','p-meta');m.appendChild(el('span','p-kind',KIND[p.kind]||p.kind));m.appendChild(el('span','p-who',p.author||'익명'));m.appendChild(el('span','',fmt(p.created_at)));if(p.hidden)m.appendChild(el('span','','· 승인 대기/숨김'));box.appendChild(m);
+  const m=el('div','p-meta');m.appendChild(el('span','p-kind',KIND[p.kind]||p.kind));m.appendChild(el('span','p-who',p.author||'익명'));m.appendChild(el('span','',fmt(p.created_at)));if(p.hidden)m.appendChild(el('span','','· 숨김'));box.appendChild(m);
   box.appendChild(el('p','p-body',p.body));
   if(p.reply){const r=el('div','p-reply');r.appendChild(el('b','','기엽쌤 답변'+(p.replied_at?' · '+fmt(p.replied_at):'')));r.appendChild(document.createTextNode(p.reply));box.appendChild(r)}
   else box.appendChild(el('p','p-wait','답변 준비 중이에요.'));
   if(adminPw){const a=el('div','p-adm');const ta=el('textarea');ta.rows=3;ta.maxLength=1500;ta.placeholder='답변을 적어 주세요';ta.value=p.reply||'';a.appendChild(ta);
-   const row=el('div','row');const sv=el('button','pri','답변 저장');sv.type='button';const hd=el('button','',p.hidden?'공개하기':'숨기기');hd.type='button';const dl=el('button','dan','삭제');dl.type='button';row.append(sv,hd,dl);a.appendChild(row);box.appendChild(a);
+   const row=el('div','row');const sv=el('button','pri','답변 저장');sv.type='button';const hd=el('button','',p.hidden?'다시 보이기':'숨기기');hd.type='button';const dl=el('button','dan','삭제');dl.type='button';row.append(sv,hd,dl);a.appendChild(row);box.appendChild(a);
    sv.onclick=()=>adm('qna_admin_reply',{pw:adminPw,post_id:p.id,reply_text:ta.value});
    hd.onclick=()=>adm('qna_admin_hide',{pw:adminPw,post_id:p.id,hide:!p.hidden});
    dl.onclick=()=>{if(dl.dataset.sure){adm('qna_admin_delete',{pw:adminPw,post_id:p.id})}else{dl.dataset.sure='1';dl.textContent='정말 삭제할까요? 한 번 더 누르기'}}}
@@ -1275,7 +1275,7 @@ askForm.onsubmit=async e=>{e.preventDefault();
  try{const r=await fetch(SB+'/rest/v1/qna_posts',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({kind:askForm.kind.value,author:named?name:null,body})});
   if(!r.ok){let m='보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';try{const j=await r.json();const k=Object.keys(ERR).find(x=>(j.message||'').includes(x));if(k)m=ERR[k]}catch(_){}throw new Error(m)}
   try{localStorage.setItem('qnaLast',String(Date.now()))}catch(_){}
-  askMsg.className='ask-msg ok';askMsg.textContent='보냈어요! 관리자가 확인한 뒤 게시판에 공개돼요.';askBody.value='';document.getElementById('askCnt').textContent='0/500';
+  askMsg.className='ask-msg ok';askMsg.textContent='등록했어요! 아래 질문 게시판에서 확인할 수 있어요.';askBody.value='';document.getElementById('askCnt').textContent='0/500';
   loadPosts();setTimeout(()=>{closeAsk();document.getElementById('board').scrollIntoView({behavior:reduce()?'auto':'smooth'})},1200)}
  catch(err){askMsg.className='ask-msg err';askMsg.textContent=err.message}
  finally{askSend.disabled=false}};
