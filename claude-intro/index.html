@@ -383,6 +383,9 @@ aside::-webkit-scrollbar{display:none}
 .nav>li.open>button .car{transform:rotate(90deg)}
 .nav>li.on>button .car{color:#fff}
 .brand{cursor:pointer;background:none;border:0;font-family:inherit;padding:0;text-align:left}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.quick button{height:44px;padding:0 18px;border-radius:12px;border:0;background:#fff;color:#b4532f;font:800 15px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(110,35,10,.2)}
+.quick button+button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:none}
 .startbtn{margin-top:22px;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:14px;border:0;background:#fff;color:#b4532f;font:900 17px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(110,35,10,.25),inset 0 -3px 0 rgba(0,0,0,.08)}
 .startbtn:hover{transform:translateY(-2px)}
 .hint{margin:22px 0 0;color:var(--sub);font-size:15px;text-align:center}
@@ -453,8 +456,13 @@ footer ul{padding-left:18px;margin:6px 0 0}footer a{color:var(--sub)}
 .pxtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .pxtabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Noto Sans KR",sans-serif;border-radius:99px;padding:7px 14px;cursor:pointer;min-height:40px}
 .pxtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pxprep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin:14px 0 4px}
+.pxprep summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--gd)}
+.pxprep ul{margin:0 0 14px;padding-left:18px;display:grid;gap:8px;font-size:14.5px}
+.pxprep b{display:inline-block;margin-right:6px;color:var(--ink)}
 .pxnote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--sub);margin-top:8px}
 @media (max-width:900px){.pxbar{position:static}}
+@media (max-width:900px){.copy{height:40px}}
 @media (max-width:560px){.pxgo a{font-size:13px;padding:9px 4px;min-height:42px}.pxc{padding:18px}}
 </style>
 </head>
@@ -472,8 +480,9 @@ footer ul{padding-left:18px;margin:6px 0 0}footer a{color:var(--sub)}
     <button class="askbtn" type="button" data-ask="1">💬 질문·요청하기</button>
     <h1>클로드를 통해 쉽게 AI 입문하기</h1>
     <p class="byline">By 김기엽(기엽쌤)</p>
-    <p class="lead">클로드와 대화형 AI를 처음 쓰는 분을 위한 카드 코스입니다. 1장부터 순서대로 읽으면 우리 모두 클로드를 의미있게 사용할 수 있어요.</p>
+    <p class="lead">클로드와 대화형 AI를 처음 쓰는 분을 위한 카드 코스입니다. 0장부터 순서대로 읽으면 우리 모두 클로드를 의미있게 사용할 수 있어요.</p>
     <div class="meta" id="meta"></div>
+    <div class="quick"><button type="button" data-to="ch0">▶ 0장부터 시작하기</button><button type="button" data-to="practice">✋ 바로 실습해 보기</button></div>
     <div class="show">
       <div class="show-pic"><div class="slider" id="slider"><div class="sl-track" id="track"></div><div class="sl-ctrl"><button type="button" class="sl-btn" id="slPrev" aria-label="이전 도구">‹</button><div class="sl-dots" id="dots"></div><button type="button" class="sl-btn" id="slNext" aria-label="다음 도구">›</button></div></div></div>
       <div class="show-txt">
@@ -570,8 +579,8 @@ const C=[
 {id:'token',ch:1,term:'토큰',en:'Token',
  mean:'AI가 글을 읽고 쓸 때 잘게 나누는 작은 조각입니다. 주고받은 대화의 양과 사용량을 셀 때 이 단위를 씁니다.',
  easy:'휴대폰 데이터 요금과 비슷해요. 영상을 많이 볼수록 데이터가 빨리 닳듯, 긴 글이나 큰 파일을 주고받을수록 토큰이 많이 쓰여요.',
- list:{h:'📊 클로드 플랜별 한도 (2026년 11월, 짧은 대화 기준 대략)',items:['클로드에는 두 가지 한도가 있어요. 5시간마다 다시 채워지는 5시간 한도와, 일주일마다 다시 채워지는 주간 한도예요. 둘 중 하나라도 다 쓰면 다시 채워질 때까지 기다려야 해요.','무료: 그때그때 달라요.','Pro($20): 5시간에 메시지 약 45개 이상','Max($100): Pro의 5배, 5시간에 약 225개 이상','Ultra($200): 5시간 제한 없음, 주간 한도는 Pro의 10배']},
- tip:'🟢 짧은 질문, 가정통신문 한 장 쓰고 고치기: 거의 안 닳아요.\n🟡 한 대화에서 수십 번 주고받기: 오후 내내 쓰면 안내가 뜰 수 있어요.\n🔴 두꺼운 PDF로 계속 질문, 앱 만들기, 에이전트, 오푸스·페이블 모델: 몇 번 만에 한도에 닿을 수 있어요.\n(Pro 기준 대략적인 감각이며, 정확한 토큰 한도는 공개되지 않아요.)',tipLabel:'⏱ 어느 정도 쓰면 다 쓸까?',
+ list:{h:'📊 클로드 플랜별 한도 (2026년 11월, 짧은 대화 기준 대략)',items:['클로드에는 두 가지 한도가 있어요. 5시간마다 다시 채워지는 5시간 한도와, 일주일마다 다시 채워지는 주간 한도예요. 둘 중 하나라도 다 쓰면 다시 채워질 때까지 기다려야 해요.','무료: 그때그때 달라요.','Pro($20): 5시간에 메시지 약 45개','Max($100): Pro의 5배, 5시간에 약 225개','Ultra($200): (인증된 계정) 5시간 제한 없음, 주간 한도는 Pro의 10배']},
+ tip:'🟢 짧은 질문, 가정통신문 한 장 쓰고 고치기: 거의 안 닳아요.\n🟡 한 대화에서 수십 번 주고받기: 오후 내내 쓰면 안내가 뜰 수 있어요.\n🔴 두꺼운 PDF로 계속 질문, 앱 만들기, 에이전트, 오푸스 모델: 몇 번 만에 한도에 닿을 수 있어요.\n💳 페이블 모델은 Pro에서 한도가 아니라 처음부터 추가 요금(사용량 크레딧)이 나가요.\n(Pro 기준 대략적인 감각이며, 정확한 토큰 한도는 공개되지 않아요.)',tipLabel:'⏱ 어느 정도 쓰면 다 쓸까?',
  src:[['Claude 요금 안내','https://claude.com/pricing'],['Claude 고객센터: Pro 플랜 사용량','https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage']],rel:['usage','agent-token']},
 {id:'context',ch:1,term:'컨텍스트 창',en:'Context window',
  mean:'AI가 한 번에 기억하고 참고할 수 있는 대화와 자료의 양입니다.',
@@ -611,13 +620,13 @@ const C=[
  mean:'일정 시간 동안 쓸 수 있는 클로드 사용량의 상한선입니다. 시간이 지나면 다시 채워집니다.',
  easy:'일 잘하는 직원일수록 급여가 높듯, 강한 모델과 긴 작업은 사용량을 더 많이 써요.',
  claude:'한도에 가까워지면 안내가 떠요. 5시간마다 다시 채워지는 한도와 일주일마다 채워지는 주간 한도가 있고, 웹·데스크탑·클로드 코드에서 쓴 양이 모두 합쳐져요.',
- list:{h:'❓ 왜 빨리 닳을까요?',items:['긴 대화: 답할 때마다 대화 전체를 다시 읽어서, 길어질수록 더 많이 써요.','큰 파일: 첨부 파일도 매번 함께 읽혀요.','강한 모델: 오푸스·페이블은 같은 일에도 더 많이 써요.','에이전트: 스스로 여러 번 찾고 고치느라 많이 써요.']},
+ list:{h:'❓ 왜 빨리 닳을까요?',items:['긴 대화: 답할 때마다 대화 전체를 다시 읽어서, 길어질수록 더 많이 써요.','큰 파일: 첨부 파일도 매번 함께 읽혀요.','강한 모델: 오푸스·페이블은 같은 일에도 더 많이 써요. (Pro에서 페이블은 한도 대신 추가 요금이 나가요.)','에이전트: 스스로 여러 번 찾고 고치느라 많이 써요.']},
  tip:'주제가 바뀌면 새 채팅을 열고, 자주 쓰는 자료는 프로젝트에 넣어 두세요(다시 참고할 때 덜 계산돼요). 간단한 일은 하이쿠·소넷처럼 가벼운 모델로 하세요.',tipLabel:'💡 아껴 쓰는 법',rel:['token','agent-token']},
 {id:'attach',ch:2,term:'파일 첨부',en:'Attach files',
  demo:{k:'app',hl:'plus',x:'34%',y:'84%',pp:'left:32%;bottom:26%',pop:'📄 <b>체육대회계획.pdf</b> 첨부됨'},
- mean:'PDF, 한글이나 워드 문서, 엑셀, 사진 등을 대화에 올려 함께 보게 하는 기능입니다.',
+ mean:'PDF, 워드 문서, 엑셀, 사진 등을 대화에 올려 함께 보게 하는 기능입니다. 한글(HWP) 파일은 올릴 수 없어서 PDF나 워드로 저장한 뒤 올려야 합니다.',
  easy:'상담할 때 서류를 같이 내밀며 “이거 좀 봐 주세요” 하는 것과 같아요.',
- claude:'입력창의 + 버튼이나 끌어다 놓기로 올려요. 학생 개인정보가 담긴 파일은 먼저 가려 주세요.',rel:['multimodal','pseudo']},
+ claude:'입력창의 + 버튼이나 끌어다 놓기로 올려요. 엑셀 파일은 설정에서 ‘코드 실행 및 파일 생성’을 켜야 읽을 수 있어요. 학생 개인정보가 담긴 파일은 먼저 가려 주세요.',src:[['Claude 고객센터: 파일 업로드','https://support.claude.com/ko/articles/8241126']],rel:['multimodal','pseudo']},
 {id:'search',ch:2,term:'웹 검색',en:'Web search',
  demo:{k:'app',hl:'web',x:'42%',y:'84%',pp:'left:32%;bottom:26%',pop:'🌐 <b>웹 검색 켜짐</b> · 출처 3개 확인'},
  mean:'클로드가 인터넷에서 최신 정보를 찾아 출처와 함께 답하는 기능입니다.',
@@ -836,13 +845,13 @@ const C=[
  bad:'2학년 3반 반장이 오늘 수업 중에 다쳤어.',good:'한 학생이 오늘 수업 중에 다쳤어.',
  tip:'이름이 없어도 학년·반·직책·특징을 합치면 누구인지 알 수 있어요.',src:[['국가법령정보센터 개인정보 보호법',LAW]]},
 {id:'no-input',ch:5,term:'절대 입력하면 안 되는 정보',en:'Never share',
- mean:'주민등록번호, 여권번호, 계좌번호, 비밀번호, 인증번호, 학생의 건강·상담 정보는 AI에 입력하지 않습니다.',
- law:'개인정보 보호법 제23조(민감정보의 처리 제한), 제24조(고유식별정보의 처리 제한), 제24조의2(주민등록번호 처리의 제한)',
- tip:'개인정보위 가이드도 주민등록번호·여권번호·계좌번호, 비밀번호, 인증번호는 절대 입력하지 말라고 권고해요.',
- src:[['국가법령정보센터 개인정보 보호법',LAW],['개인정보위 생성형 AI 이용자 가이드 보도','https://byline.network/2026/05/19-618/']],rel:['memory']},
+ mean:'주민등록번호·여권번호 같은 고유식별번호, 계좌번호, 비밀번호, 인증코드, 학생의 건강·상담 정보는 AI에 입력하지 않습니다.',
+ list:{h:'📂 근거가 조금씩 달라요',items:['법이 정한 고유식별정보: 주민등록번호, 여권번호, 운전면허번호, 외국인등록번호 4가지 (제24조, 시행령 제19조, 주민등록번호는 제24조의2)','법이 정한 민감정보: 건강 정보 등 (제23조)','정부 가이드 권고: 계좌번호, 비밀번호, 인증코드 (개인정보위 생성형 AI 이용자 가이드, 2026년 5월)','상담 내용: 법의 민감정보 목록에 그대로 있지는 않지만, 매우 사적인 정보라 넣지 않는 게 안전해요.']},
+ law:'개인정보 보호법 제23조(민감정보의 처리 제한), 제24조(고유식별정보의 처리 제한), 제24조의2(주민등록번호 처리의 제한), 같은 법 시행령 제19조(고유식별정보의 범위)',
+ src:[['국가법령정보센터 개인정보 보호법',LAW],['개인정보보호위원회 생성형 AI 이용자 가이드 안내','https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12084']],rel:['memory']},
 {id:'pseudo',ch:5,term:'가명 처리',en:'Pseudonymisation',
  mean:'추가 정보를 쓰거나 결합하지 않으면 특정 개인을 알아볼 수 없도록 이름 같은 식별 정보를 바꾸는 일입니다.',
- law:'개인정보 보호법 제2조 제1호 다목(가명정보), 제1호의2(가명처리), 제28조의2(가명정보의 처리). 가명 처리한 정보도 법적으로는 여전히 개인정보입니다.',
+ law:'개인정보 보호법 제2조 제1호 다목(가명정보), 제1호의2(가명처리), 제28조의2(가명정보의 처리 등, 통계·연구 목적 등에 한정). 가명 처리한 정보도 법적으로는 여전히 개인정보입니다.',
  bad:'김○○(2학년 3반 반장, 축구부)이 수업 중 발표를 잘했어.',good:'학생 A가 수업 중 발표를 잘했어.',
  tip:'이름만 바꾸고 반, 직책, 동아리를 함께 적으면 누구인지 다시 알 수 있어요. 특징 정보도 함께 지워 주세요.',src:[['국가법령정보센터 개인정보 보호법',LAW]],rel:['attach']},
 {id:'minimum',ch:5,term:'최소한만 주기',en:'Data minimisation',
@@ -852,8 +861,8 @@ const C=[
 {id:'under14',ch:5,term:'14세 미만은 보호자 동의',en:'Children under 14',
  mean:'만 14세 미만 아동의 개인정보를 처리하려고 동의를 받아야 할 때는 법정대리인(보호자)의 동의를 받아야 합니다.',
  law:'개인정보 보호법 제22조의2(아동의 개인정보 보호)',
- tip:'학생이 직접 AI 서비스에 가입하거나 사용할 때는 서비스 약관의 이용 가능 연령과 보호자 동의 필요 여부를 먼저 확인하세요. 중학교 1학년 일부 학생이 해당할 수 있어요.',
- src:[['국가법령정보센터 개인정보 보호법',LAW]]},
+ tip:'2026학년도 중학교 1학년은 거의 모두, 2학년도 생일 전이면 만 14세 미만이에요. 또 클로드는 약관상 만 18세 이상만 쓸 수 있어요. 학생에게 개인 AI 서비스에 직접 가입하거나 쓰게 하지 말고, 학생 활동은 교육청·학교가 정한 도구로 하세요.',tipLabel:'⚠ 학생 사용은 이렇게',
+ src:[['국가법령정보센터 개인정보 보호법',LAW],['Anthropic 이용약관(이용 가능 연령)','https://www.anthropic.com/legal/consumer-terms']]},
 {id:'where',ch:5,term:'입력한 내용은 어디로?',en:'Where your data goes',
  mean:'개인정보위가 2026년 5월 발간한 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」는 이용자가 알아 둘 점을 이렇게 안내합니다.',
  list:{h:'📌 가이드의 핵심',items:['학습 활용: 입력한 글·파일·사진·음성이 모델 개선에 쓰일 수 있고, 설정으로 바꿀 수 있어요. 시작 전에 확인하세요.','삭제의 한계: 지운 대화도 보안·법적 이유로 일정 기간 서버나 백업에 남을 수 있어요.','해외 이전: 해외 서버에서 처리하는 서비스라면 대화 내용과 파일이 국외로 전송될 수 있어요.','개인정보 처리방침에서 보관 기간과 국외 이전 내용을 확인하세요.']},
@@ -890,8 +899,8 @@ const T1=`<div class="tbox"><h3>표 1. 한눈에 비교</h3><p class="note">2026
 <div class="scroll"><table class="t1"><thead><tr><th>구분</th><th>클로드</th><th>챗GPT</th><th>제미나이</th></tr></thead><tbody>
 <tr><th>만든 회사</th><td>Anthropic</td><td>OpenAI</td><td>Google</td></tr>
 <tr><th>특징·이럴 때 좋아요</th><td>글쓰기·긴 문서·일 맡기기에 강한 업무 파트너예요. 공문·통신문을 다듬거나 자료로 문서·웹페이지를 만들 때 좋아요.</td><td>무엇이든 두루 잘하는 만능 비서예요. 이것저것 한곳에서 해결하고 싶을 때 좋아요.</td><td>구글 서비스와 한 몸인 비서예요. 구글 드라이브·지메일을 많이 쓸 때 좋아요.</td></tr>
-<tr><th>무료로 할 수 있는 것</th><td>웹·휴대폰·데스크탑 대화, 글쓰기, 사진·문서 분석, 웹 검색</td><td>GPT-6 계열 모델 제한적 사용(광고 포함)</td><td>Flash 모델, Pro 모델 일부, 캔버스, 심층 리서치</td></tr>
-<tr><th>유료 요금제</th><td>Pro $20 · Max $100~ · Ultra</td><td>Go $8 · Plus $20 · Pro $100~</td><td>AI Plus · AI Pro $19.99 · AI Ultra</td></tr>
+<tr><th>무료로 할 수 있는 것</th><td>웹·휴대폰·데스크탑 대화, 글쓰기, 사진·문서 분석, 웹 검색</td><td>GPT-6 계열 모델 제한적 사용(일부 지역 광고 포함)</td><td>기본 모델(자동 선택), 이미지 생성, 캔버스, 심층 리서치</td></tr>
+<tr><th>유료 요금제</th><td>Pro $20 · Max $100 · Ultra $200</td><td>Go $8 · Plus $20 · Pro $100~</td><td>AI Plus $4.99 · AI Pro $19.99 · AI Ultra</td></tr>
 <tr><th>개인정보 학습 여부</th><td>설정에서 내 대화를 학습에 쓸지 선택</td><td>설정에서 선택</td><td>앱 활동 설정에서 선택</td></tr>
 </tbody></table></div></div>
 <div class="tbox"><h3>표 2. 선생님 업무별, 무엇을 쓸까?</h3><p class="note">‘이걸로 시작하면 편해요’라는 뜻이에요. 세 서비스 모두 대부분의 일을 할 수 있어요.</p>
@@ -970,7 +979,7 @@ const PXC=[
 {no:'6-1',t:'가정통신문 초안 받기',lv:'⭐ 쉬움 · 3분',goal:'조건(역할·날짜·준비물·분량·말투)을 자세히 줄수록 결과가 좋아지는 걸 확인해요.',
 p:`너는 중학교 담임교사야. 학부모님께 보낼 가정통신문을 써 줘.
 
-- 내용: 12월 15일(월) 학년 체육대회 안내
+- 내용: 12월 14일(월) 학년 체육대회 안내
 - 장소: 학교 운동장 (비가 오면 체육관)
 - 준비물: 운동화, 물
 - 말투: 따뜻하고 정중하게
@@ -985,9 +994,9 @@ p:`아래 공문을 3줄로 요약하고, 담임교사가 할 일을 마감일 �
 제목: 2026학년도 겨울방학 학생 안전교육 실시 및 결과 제출 안내
 1. 겨울방학을 앞두고 학생 안전사고 예방을 위해 학급별 안전교육을 실시하고자 합니다.
 2. 교육 내용: 빙판길 안전, 화재 예방, 사이버 폭력 예방 (각 15분 이상)
-3. 교육 기간: 12월 22일(월) ~ 12월 26일(금) 창의적 체험활동 시간
-4. 담임교사는 교육 후 학급별 실시 결과(사진 1장 포함)를 12월 29일(월)까지 생활안전부에 제출합니다.
-5. 학생 안전 서약서는 12월 24일(수)까지 회수하여 담임이 보관합니다.`,
+3. 교육 기간: 12월 21일(월) ~ 12월 24일(목) 창의적 체험활동 시간
+4. 담임교사는 교육 후 학급별 실시 결과(사진 1장 포함)를 12월 28일(월)까지 생활안전부에 제출합니다.
+5. 학생 안전 서약서는 12월 23일(수)까지 회수하여 담임이 보관합니다.`,
 res:'공문 내용이 3줄로 요약되고, \'할 일 · 마감일 · 제출처\' 칸이 있는 표가 나와요.',
 chk:['마감일이 공문과 똑같은가요?','빠진 할 일은 없나요? (서약서 회수!)'],
 more:'"이 할 일을 학급 단톡방에 올릴 공지문으로 바꿔 줘"'},
@@ -1002,15 +1011,15 @@ more:'"조금 더 짧게, 문자 한 화면에 들어가게 줄여 줘"'}
 ];
 
 const PXS=[
-{s:'국어',t:'같은 내용을 다른 갈래로 바꾸기',goal:'글의 갈래(일기·기사)에 따라 형식이 어떻게 달라지는지 비교해요.',
+{s:'국어',lv:'⭐ 쉬움 · 3분',t:'같은 내용을 다른 갈래로 바꾸기',goal:'글의 갈래(일기·기사)에 따라 형식이 어떻게 달라지는지 비교해요.',
 p:`아래 일기를 중학생 신문 기사로 바꿔 줘. 제목, 핵심을 담은 첫 문장(리드문), 본문 순서로 써 주고, 일기와 기사의 차이점도 3가지로 정리해 줘.
 
 [일기]
 오늘 우리 반이 학교 텃밭에서 처음으로 상추를 수확했다. 3월에 씨를 뿌릴 때는 정말 자랄까 싶었는데, 매일 물을 준 보람이 있었다. 수확한 상추는 급식실에 전달했고, 점심에 우리가 키운 상추가 나와서 모두 신이 났다.`,
 res:'제목·리드문·본문을 갖춘 짧은 신문 기사와, 일기와 기사의 차이점(시점·문체·구성) 3가지가 나와요.',
-chk:['일기에 없던 내용을 지어내지 않았나요?','기사는 1인칭(나)이 아닌가요?'],
+chk:['일기에 없던 내용을 지어내지 않았나요?','기사가 ‘나’가 아닌 제3자의 눈으로 쓰였나요?'],
 more:'"같은 내용을 짧은 시로도 바꿔 줘"'},
-{s:'영어',t:'수준별 읽기 지문 만들기',goal:'한 주제로 난이도가 다른 자료를 빠르게 만드는 법을 익혀요.',
+{s:'영어',lv:'⭐ 쉬움 · 5분',t:'수준별 읽기 지문 만들기',goal:'한 주제로 난이도가 다른 자료를 빠르게 만드는 법을 익혀요.',
 p:`중학교 2학년 영어 수업용으로 "학교 축제(School Festival)"를 주제로 한 읽기 지문을 만들어 줘.
 
 1. 쉬운 버전: 80단어 정도, 짧은 문장
@@ -1019,17 +1028,17 @@ p:`중학교 2학년 영어 수업용으로 "학교 축제(School Festival)"를 
 res:'같은 주제의 쉬운 지문과 어려운 지문, 그리고 단어 8개 표가 나와요.',
 chk:['쉬운 버전이 정말 쉬운가요?','단어 뜻이 맞나요?'],
 more:'"쉬운 지문으로 O/X 문제 5개 만들어 줘"'},
-{s:'수학',t:'문제와 풀이 만들고 검산하기',goal:'AI도 계산 실수를 할 수 있으니, 직접 확인하는 습관을 길러요.',
+{s:'수학',lv:'⭐⭐ 보통 · 10분',t:'문제와 풀이 만들고 검산하기',goal:'AI도 계산 실수를 할 수 있으니, 직접 확인하는 습관을 길러요.',
 p:`중학교 1학년 일차방정식 문제 5개를 만들어 줘. 쉬운 것부터 어려운 순서로, 마지막 2개는 생활 속 문장제로 해 줘. 각 문제 아래에 단계별 풀이와 정답을 써 줘.`,
 res:'문제 5개와 단계별 풀이·정답이 나와요. 가끔 계산 실수가 섞일 수 있어요.',
 chk:['정답을 식에 다시 넣어 직접 검산했나요?','문장제 상황이 현실적인가요?'],
 more:'"3번 문제와 비슷한 유형으로 숫자만 바꾼 문제 3개 더 만들어 줘"'},
-{s:'사회',t:'토론용 찬반 근거 표 만들기',goal:'한쪽으로 치우치지 않게 양쪽 입장을 정리해 달라고 부탁해요.',
+{s:'사회',lv:'⭐ 쉬움 · 3분',t:'토론용 찬반 근거 표 만들기',goal:'한쪽으로 치우치지 않게 양쪽 입장을 정리해 달라고 부탁해요.',
 p:`중학생 토론 수업용으로 "학교 주변 도로를 차 없는 거리로 만들어야 한다"는 주제의 찬성 근거와 반대 근거를 각각 4개씩 표로 정리해 줘. 각 근거에 학생들이 떠올릴 수 있는 예시도 한 줄씩 붙여 줘.`,
 res:'찬성 4개·반대 4개 근거가 예시와 함께 표로 나와요.',
 chk:['찬성과 반대가 균형 있게 정리됐나요?','통계나 숫자가 나왔다면 출처를 확인했나요?'],
 more:'"이 주제로 토론 진행 순서와 시간 배분표를 만들어 줘"'},
-{s:'역사',t:'역사 인물 가상 인터뷰 질문지',goal:'학생 활동지를 만들고, 역사적 사실은 꼭 확인해요.',
+{s:'역사',lv:'⭐ 쉬움 · 5분',t:'역사 인물 가상 인터뷰 질문지',goal:'학생 활동지를 만들고, 역사적 사실은 꼭 확인해요.',
 p:`중학생이 세종대왕을 인터뷰하는 활동지를 만들어 줘.
 - 인물 소개 3줄
 - 인터뷰 질문 8개 (업적, 고민, 백성에 대한 생각 등)
@@ -1037,7 +1046,7 @@ p:`중학생이 세종대왕을 인터뷰하는 활동지를 만들어 줘.
 res:'인물 소개와 인터뷰 질문 8개, 답 쓰는 칸이 있는 활동지가 나와요.',
 chk:['연도·업적 같은 역사적 사실이 맞나요?','중학생이 이해할 수 있는 말인가요?'],
 more:'"모범 답안도 따로 정리해 줘. 근거가 된 사실도 함께"'},
-{s:'과학',t:'실험 보고서 틀 만들기',goal:'수업에 바로 쓸 양식을 만들어 달라고 부탁해요.',
+{s:'과학',lv:'⭐ 쉬움 · 3분',t:'실험 보고서 틀 만들기',goal:'수업에 바로 쓸 양식을 만들어 달라고 부탁해요.',
 p:`중학교 1학년 "물질의 상태 변화 - 얼음이 녹는 시간 측정" 실험 보고서 틀을 만들어 줘.
 - 칸: 실험 목적, 가설, 준비물, 실험 과정, 결과(표), 결론
 - 결과 표는 시간(분)별 온도를 적을 수 있게
@@ -1045,26 +1054,26 @@ p:`중학교 1학년 "물질의 상태 변화 - 얼음이 녹는 시간 측정" 
 res:'제목과 칸이 나뉜 보고서 양식, 시간별 기록 표, 안전 수칙 5가지가 나와요.',
 chk:['실험 과정 순서가 자연스러운가요?','안전 수칙이 이 실험에 맞나요?'],
 more:'"이 보고서를 채점할 평가 기준표(상·중·하)도 만들어 줘"'},
-{s:'도덕',t:'토론용 딜레마 상황 만들기',goal:'학생들이 생각해 볼 만한 이야기 자료를 만들어요.',
+{s:'도덕',lv:'⭐ 쉬움 · 3분',t:'토론용 딜레마 상황 만들기',goal:'학생들이 생각해 볼 만한 이야기 자료를 만들어요.',
 p:`중학생 도덕 수업용 딜레마 상황 3개를 만들어 줘. 학교생활에서 일어날 만한 일로, 정답이 하나로 정해지지 않는 상황이면 좋겠어. 각 상황마다 토론 질문 2개씩 붙여 줘.`,
 res:'친구 관계·정직·약속 등을 다룬 짧은 이야기 3개와 토론 질문이 나와요.',
 chk:['학생들이 공감할 만한 상황인가요?','한쪽 답을 강요하지 않나요?'],
 more:'"1번 상황을 역할극 대본으로 바꿔 줘"'},
-{s:'기술·가정',t:'영양 균형 식단표 만들기',goal:'표 형식으로 결과를 받는 법을 익혀요.',
+{s:'기술·가정',lv:'⭐ 쉬움 · 3분',t:'영양 균형 식단표 만들기',goal:'표 형식으로 결과를 받는 법을 익혀요.',
 p:`중학생을 위한 일주일(월~금) 점심 식단표를 표로 만들어 줘. 매일 밥·국·반찬 2가지·과일로 구성하고, 표 아래에 5대 영양소가 골고루 들어갔는지 짧게 설명해 줘.`,
 res:'요일별 메뉴가 정리된 식단표와 영양소 설명이 나와요.',
 chk:['같은 메뉴가 너무 자주 나오지 않나요?','영양소 설명이 맞나요?'],
 more:'"알레르기가 있는 학생을 위한 대체 메뉴 칸도 넣어 줘"'},
-{s:'정보',t:'퀴즈 웹페이지 만들기',goal:'말로 설명만 해도 작동하는 웹페이지를 만들 수 있다는 걸 경험해요.',rec:'c',
+{s:'정보',lv:'⭐⭐⭐ 어려움 · 15분',t:'퀴즈 웹페이지 만들기',goal:'말로 설명만 해도 작동하는 웹페이지를 만들 수 있다는 걸 경험해요.',rec:'c',
 p:`중학생용 "컴퓨터 기초 상식" 퀴즈 웹페이지를 만들어 줘.
 - 문제 5개, 보기 4개 중 하나 고르기
 - 보기를 누르면 바로 정답/오답과 짧은 해설 표시
 - 마지막에 점수 보여 주기
 - 밝고 깔끔한 디자인`,
-res:'눌러서 풀 수 있는 퀴즈 화면이 나와요. 클로드는 대화 화면 옆에서 바로 눌러 볼 수 있고, 다른 AI는 코드만 보여 주거나 미리보기를 따로 열어야 할 수 있어요.',
+res:'눌러서 풀 수 있는 퀴즈 화면이 나와요. 클로드는 대화 옆 화면에서, 제미나이·챗GPT는 캔버스 기능에서 바로 눌러 볼 수 있어요. 코드만 먼저 보이면 “미리보기로 보여 줘”라고 부탁하세요.',
 chk:['보기를 누르면 정답 표시가 되나요?','점수가 맞게 계산되나요?'],
 more:'"문제를 10개로 늘리고, 다시 풀기 버튼을 넣어 줘"'},
-{s:'음악',t:'시대별 음악 감상 활동지',goal:'비교표와 질문으로 감상 수업 자료를 만들어요.',
+{s:'음악',lv:'⭐⭐ 보통 · 7분',t:'시대별 음악 감상 활동지',goal:'비교표와 질문으로 감상 수업 자료를 만들어요.',
 p:`중학교 음악 감상 수업용 활동지를 만들어 줘.
 - 바로크·고전·낭만 시대 음악의 특징 비교표 (대표 작곡가, 악기 편성, 분위기)
 - 시대별로 들어 볼 만한 대표곡 1곡씩
@@ -1072,12 +1081,12 @@ p:`중학교 음악 감상 수업용 활동지를 만들어 줘.
 res:'세 시대 비교표, 대표곡 목록, 감상 질문 5개가 들어간 활동지가 나와요.',
 chk:['작곡가와 곡의 시대가 맞나요?','곡 이름이 실제로 있는 곡인가요?'],
 more:'"감상 질문을 모둠 활동용으로 바꿔 줘"'},
-{s:'미술',t:'포스터 아이디어와 이미지 만들기',goal:'AI마다 할 수 있는 일이 다르다는 걸 비교해 봐요.',
+{s:'미술',lv:'⭐⭐⭐ 어려움 · 15분',t:'포스터 아이디어와 이미지 만들기',goal:'AI마다 할 수 있는 일이 다르다는 걸 비교해 봐요.',
 p:`학교 환경 캠페인 "일회용품 줄이기" 포스터 아이디어 3가지를 알려 줘. 각각 문구, 색감, 그림 구성을 설명해 줘. 그다음 가장 좋은 아이디어 하나로 포스터 이미지를 만들어 줘.`,
 res:'포스터 아이디어 3가지가 나와요. 제미나이·챗GPT는 실제 그림을 그려 주고, 클로드는 디자인 설명이나 간단한 도형 그림으로 보여 줘요.',
 chk:['세 AI의 결과가 어떻게 달랐나요?','그림 속 글자가 바르게 쓰였나요?'],
 more:'"색감을 더 밝게 바꾸고, 문구를 더 짧게 해서 다시 만들어 줘"'},
-{s:'체육',t:'학급 대항 리그전 대진표',goal:'규칙을 알려 주고 표로 정리해 달라고 부탁해요.',
+{s:'체육',lv:'⭐⭐ 보통 · 10분',t:'학급 대항 리그전 대진표',goal:'규칙을 알려 주고 표로 정리해 달라고 부탁해요.',
 p:`중학교 2학년 6개 반 피구 리그전 대진표를 만들어 줘.
 - 모든 반이 서로 한 번씩 경기 (풀리그)
 - 하루에 3경기, 같은 반이 하루에 두 번 경기하지 않게
@@ -1098,8 +1107,13 @@ const pxCard=(d,no)=>`<div class="pxc"><div class="pxtop"><span class="pxnum">${
 <div class="pxpriv">🔒 실제 학생 이름이나 개인정보는 넣지 마세요.</div></div>`;
 const PXA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PXV=()=>`<div class="chapter"><span class="no">6장</span><h2>${PXT.t}</h2><span class="cnt">${PXT.s} · 실습 ${PXC.length+PXS.length}개</span><p class="desc">${PXT.d}</p></div>
-<div class="pxbar"><p>① 카드에서 프롬프트 복사 → ② AI 열기 → ③ 붙여 넣기(Ctrl+V)</p><div class="pxgo"><a class="c" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 ${PXA}</a><a class="m" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 ${PXA}</a><a class="o" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT ${PXA}</a></div></div>
-<h3 class="pxsec">📂 모든 선생님 공통 업무</h3>${PXC.map(d=>pxCard(d,d.no)).join('')}
+<div class="pxbar"><p>① 카드에서 프롬프트 복사 → ② AI 열기 → ③ 입력창에 붙여 넣기</p><div class="pxgo"><a class="c" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 ${PXA}</a><a class="m" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 ${PXA}</a><a class="o" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT ${PXA}</a></div></div>
+<details class="pxprep"><summary>🧰 처음이라면, 시작 전 준비 (1분)</summary><ul>
+<li><b>가입·로그인</b> 세 AI 모두 처음에는 가입이 필요해요. 이메일이나 구글 계정으로 가입할 수 있고, 제미나이는 구글 계정으로 로그인해요. 클로드는 만 18세 이상만 쓸 수 있어요.</li>
+<li><b>붙여 넣기</b> 컴퓨터는 입력창을 누르고 Ctrl+V(또는 마우스 오른쪽 → 붙여넣기), 휴대폰은 입력창을 길게 누른 뒤 ‘붙여넣기’를 눌러요.</li>
+<li><b>결과 저장</b> 답변 아래 복사 버튼을 눌러 한글·워드 문서에 붙여 넣으면 돼요.</li>
+<li><b>잘 안 될 때</b> ‘다시 생성’을 누르거나, 원하는 조건을 한 줄 더 적어 보내요. 대화가 꼬이면 새 채팅에서 다시 시작해요.</li>
+<li><b>무료 계정</b> 대부분의 실습은 무료로 할 수 있어요. 그림 그리기(미술)는 제미나이·챗GPT만 되고 무료는 횟수 제한이 있어요.</li></ul></details><h3 class="pxsec">📂 모든 선생님 공통 업무</h3>${PXC.map(d=>pxCard(d,d.no)).join('')}
 <h3 class="pxsec">📚 6-4 내 과목으로 해 보기</h3><div class="pxtabs">${PXS.map((d,i)=>`<button type="button" data-px="${i}"${i?'':' class="on"'}>${d.s}</button>`).join('')}</div><div id="pxsub">${pxCard(PXS[0],'6-4 · '+PXS[0].s)}</div>
 <div class="pxnote">💡 AI는 같은 프롬프트에도 매번 조금씩 다른 답을 줘요. '이런 결과가 나와요'는 대략적인 모양이에요.</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('.pxtabs button');if(!b)return;const i=+b.dataset.px;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j));document.getElementById('pxsub').innerHTML=pxCard(PXS[i],'6-4 · '+PXS[i].s)});
