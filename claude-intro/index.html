@@ -425,6 +425,37 @@ footer ul{padding-left:18px;margin:6px 0 0}footer a{color:var(--sub)}
  .stop .go{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);line-height:0;padding:0}
  .stop .go svg{display:block}
 }
+
+/* 6장 직접 해 보기 */
+.pxbar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.pxbar p{font-size:13.5px;color:var(--sub);margin:0 2px 8px}
+.pxgo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pxgo a{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;font:700 15px "Noto Sans KR",sans-serif;border-radius:12px;padding:10px 8px;min-height:46px;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);transition:transform .15s}
+.pxgo a:hover{transform:translateY(-2px)}
+.pxgo .c{background:#d97757}.pxgo .m{background:linear-gradient(120deg,#4285f4,#9b72cb 70%,#d96570)}.pxgo .o{background:#10a37f}
+.pxgo svg{width:16px;height:16px;flex:none}
+.pxsec{font-size:15px;color:var(--sub);margin:26px 4px 12px}
+.pxc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 22px rgba(0,0,0,.05)}
+.pxtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pxnum{background:var(--g);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 9px}
+.pxc h3{margin:0;font-size:20px;flex:1}
+.pxmeta{font-size:12px;color:var(--sub);background:var(--gll);border-radius:99px;padding:3px 10px}
+.pxgoal{margin:10px 0 4px;color:var(--sub);font-size:14.5px}
+.pxlab{font-weight:700;font-size:14px;margin:16px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pxp{background:var(--gll);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:14.5px;line-height:1.7}
+.pxres{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pxchk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pxchk label{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.pxchk input{margin-top:5px;accent-color:var(--g);width:16px;height:16px}
+.pxmore{margin-top:14px;font-size:14px;background:var(--gl);border-radius:12px;padding:10px 14px}
+.pxmore b{color:var(--gd)}
+.pxpriv{margin-top:12px;font-size:12.5px;color:var(--sub)}
+.pxtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.pxtabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Noto Sans KR",sans-serif;border-radius:99px;padding:7px 14px;cursor:pointer;min-height:40px}
+.pxtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pxnote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--sub);margin-top:8px}
+@media (max-width:900px){.pxbar{position:static}}
+@media (max-width:560px){.pxgo a{font-size:13px;padding:9px 4px;min-height:42px}.pxc{padding:18px}}
 </style>
 </head>
 <body>
@@ -935,11 +966,148 @@ const card=c=>{const ch=CH[c.ch];const i=order.indexOf(c);const prev=order[i-1],
  ${c.tip?`<div class="box tip"><b class="h">${esc(c.tipLabel||(c.ch===5?'🔐 주의':'💡 꿀팁'))}</b><p>${esc(c.tip)}</p></div>`:''}
  ${c.src?`<div class="src">${c.src.map(s=>`<a href="${esc(s[1])}">출처: ${esc(s[0])} ↗</a>`).join('')}</div>`:''}</div>
 </article>`};
-document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length}개 장 + 부록 2개 · 카드 ${C.length}장</span><span>정독 약 50분</span><span>2026년 11월 기준</span>`;
+const PXC=[
+{no:'6-1',t:'가정통신문 초안 받기',lv:'⭐ 쉬움 · 3분',goal:'조건(역할·날짜·준비물·분량·말투)을 자세히 줄수록 결과가 좋아지는 걸 확인해요.',
+p:`너는 중학교 담임교사야. 학부모님께 보낼 가정통신문을 써 줘.
+
+- 내용: 12월 15일(월) 학년 체육대회 안내
+- 장소: 학교 운동장 (비가 오면 체육관)
+- 준비물: 운동화, 물
+- 말투: 따뜻하고 정중하게
+- 분량: 400자 이내`,
+res:'인사말 → 행사 일시·장소 → 준비물 → 협조 부탁 → 맺음말 순서의 통신문 한 장이 나와요. 학교 이름이나 연락처는 [ ]로 비워 두는 경우가 많아요.',
+chk:['날짜·장소·준비물이 정확히 들어갔나요?','학부모님께 쓰는 존댓말인가요?','400자 안쪽인가요?'],
+more:'"학생 안전 유의사항을 한 줄 더 넣고, 조금 더 짧게 줄여 줘"'},
+{no:'6-2',t:'긴 공문 요약하고 할 일 뽑기',lv:'⭐ 쉬움 · 5분',goal:'자료를 함께 주면 AI가 그 자료를 바탕으로 정리해 준다는 걸 익혀요.',
+p:`아래 공문을 3줄로 요약하고, 담임교사가 할 일을 마감일 순서대로 표로 정리해 줘.
+
+[공문]
+제목: 2026학년도 겨울방학 학생 안전교육 실시 및 결과 제출 안내
+1. 겨울방학을 앞두고 학생 안전사고 예방을 위해 학급별 안전교육을 실시하고자 합니다.
+2. 교육 내용: 빙판길 안전, 화재 예방, 사이버 폭력 예방 (각 15분 이상)
+3. 교육 기간: 12월 22일(월) ~ 12월 26일(금) 창의적 체험활동 시간
+4. 담임교사는 교육 후 학급별 실시 결과(사진 1장 포함)를 12월 29일(월)까지 생활안전부에 제출합니다.
+5. 학생 안전 서약서는 12월 24일(수)까지 회수하여 담임이 보관합니다.`,
+res:'공문 내용이 3줄로 요약되고, \'할 일 · 마감일 · 제출처\' 칸이 있는 표가 나와요.',
+chk:['마감일이 공문과 똑같은가요?','빠진 할 일은 없나요? (서약서 회수!)'],
+more:'"이 할 일을 학급 단톡방에 올릴 공지문으로 바꿔 줘"'},
+{no:'6-3',t:'학부모 문자 답장 다듬기',lv:'⭐ 쉬움 · 3분',goal:'내가 쓴 글을 맡기고 "이런 느낌으로 고쳐 줘"라고 부탁하는 법을 익혀요.',
+p:`다음 문자 초안을 학부모님께 보내기 좋게 정중하고 따뜻하게 고쳐 줘. 2~3문장으로, 말투가 다른 버전 2개를 보여 줘.
+
+[초안]
+내일까지 동의서 꼭 내주세요. 계속 안 내셔서 곤란합니다.`,
+res:'재촉하는 느낌은 줄이고 감사 표현을 넣은 2~3문장 문자가 2가지 버전으로 나와요.',
+chk:['마감일(내일)은 그대로 남아 있나요?','받는 분이 불편하지 않을 말투인가요?'],
+more:'"조금 더 짧게, 문자 한 화면에 들어가게 줄여 줘"'}
+];
+
+const PXS=[
+{s:'국어',t:'같은 내용을 다른 갈래로 바꾸기',goal:'글의 갈래(일기·기사)에 따라 형식이 어떻게 달라지는지 비교해요.',
+p:`아래 일기를 중학생 신문 기사로 바꿔 줘. 제목, 핵심을 담은 첫 문장(리드문), 본문 순서로 써 주고, 일기와 기사의 차이점도 3가지로 정리해 줘.
+
+[일기]
+오늘 우리 반이 학교 텃밭에서 처음으로 상추를 수확했다. 3월에 씨를 뿌릴 때는 정말 자랄까 싶었는데, 매일 물을 준 보람이 있었다. 수확한 상추는 급식실에 전달했고, 점심에 우리가 키운 상추가 나와서 모두 신이 났다.`,
+res:'제목·리드문·본문을 갖춘 짧은 신문 기사와, 일기와 기사의 차이점(시점·문체·구성) 3가지가 나와요.',
+chk:['일기에 없던 내용을 지어내지 않았나요?','기사는 1인칭(나)이 아닌가요?'],
+more:'"같은 내용을 짧은 시로도 바꿔 줘"'},
+{s:'영어',t:'수준별 읽기 지문 만들기',goal:'한 주제로 난이도가 다른 자료를 빠르게 만드는 법을 익혀요.',
+p:`중학교 2학년 영어 수업용으로 "학교 축제(School Festival)"를 주제로 한 읽기 지문을 만들어 줘.
+
+1. 쉬운 버전: 80단어 정도, 짧은 문장
+2. 어려운 버전: 150단어 정도, 접속사와 관계대명사 포함
+3. 두 지문에 나온 핵심 단어 8개를 '영어 | 뜻 | 예문' 표로 정리`,
+res:'같은 주제의 쉬운 지문과 어려운 지문, 그리고 단어 8개 표가 나와요.',
+chk:['쉬운 버전이 정말 쉬운가요?','단어 뜻이 맞나요?'],
+more:'"쉬운 지문으로 O/X 문제 5개 만들어 줘"'},
+{s:'수학',t:'문제와 풀이 만들고 검산하기',goal:'AI도 계산 실수를 할 수 있으니, 직접 확인하는 습관을 길러요.',
+p:`중학교 1학년 일차방정식 문제 5개를 만들어 줘. 쉬운 것부터 어려운 순서로, 마지막 2개는 생활 속 문장제로 해 줘. 각 문제 아래에 단계별 풀이와 정답을 써 줘.`,
+res:'문제 5개와 단계별 풀이·정답이 나와요. 가끔 계산 실수가 섞일 수 있어요.',
+chk:['정답을 식에 다시 넣어 직접 검산했나요?','문장제 상황이 현실적인가요?'],
+more:'"3번 문제와 비슷한 유형으로 숫자만 바꾼 문제 3개 더 만들어 줘"'},
+{s:'사회',t:'토론용 찬반 근거 표 만들기',goal:'한쪽으로 치우치지 않게 양쪽 입장을 정리해 달라고 부탁해요.',
+p:`중학생 토론 수업용으로 "학교 주변 도로를 차 없는 거리로 만들어야 한다"는 주제의 찬성 근거와 반대 근거를 각각 4개씩 표로 정리해 줘. 각 근거에 학생들이 떠올릴 수 있는 예시도 한 줄씩 붙여 줘.`,
+res:'찬성 4개·반대 4개 근거가 예시와 함께 표로 나와요.',
+chk:['찬성과 반대가 균형 있게 정리됐나요?','통계나 숫자가 나왔다면 출처를 확인했나요?'],
+more:'"이 주제로 토론 진행 순서와 시간 배분표를 만들어 줘"'},
+{s:'역사',t:'역사 인물 가상 인터뷰 질문지',goal:'학생 활동지를 만들고, 역사적 사실은 꼭 확인해요.',
+p:`중학생이 세종대왕을 인터뷰하는 활동지를 만들어 줘.
+- 인물 소개 3줄
+- 인터뷰 질문 8개 (업적, 고민, 백성에 대한 생각 등)
+- 각 질문 아래에 학생이 답을 쓸 빈칸`,
+res:'인물 소개와 인터뷰 질문 8개, 답 쓰는 칸이 있는 활동지가 나와요.',
+chk:['연도·업적 같은 역사적 사실이 맞나요?','중학생이 이해할 수 있는 말인가요?'],
+more:'"모범 답안도 따로 정리해 줘. 근거가 된 사실도 함께"'},
+{s:'과학',t:'실험 보고서 틀 만들기',goal:'수업에 바로 쓸 양식을 만들어 달라고 부탁해요.',
+p:`중학교 1학년 "물질의 상태 변화 - 얼음이 녹는 시간 측정" 실험 보고서 틀을 만들어 줘.
+- 칸: 실험 목적, 가설, 준비물, 실험 과정, 결과(표), 결론
+- 결과 표는 시간(분)별 온도를 적을 수 있게
+- 마지막에 실험 안전 수칙 5가지`,
+res:'제목과 칸이 나뉜 보고서 양식, 시간별 기록 표, 안전 수칙 5가지가 나와요.',
+chk:['실험 과정 순서가 자연스러운가요?','안전 수칙이 이 실험에 맞나요?'],
+more:'"이 보고서를 채점할 평가 기준표(상·중·하)도 만들어 줘"'},
+{s:'도덕',t:'토론용 딜레마 상황 만들기',goal:'학생들이 생각해 볼 만한 이야기 자료를 만들어요.',
+p:`중학생 도덕 수업용 딜레마 상황 3개를 만들어 줘. 학교생활에서 일어날 만한 일로, 정답이 하나로 정해지지 않는 상황이면 좋겠어. 각 상황마다 토론 질문 2개씩 붙여 줘.`,
+res:'친구 관계·정직·약속 등을 다룬 짧은 이야기 3개와 토론 질문이 나와요.',
+chk:['학생들이 공감할 만한 상황인가요?','한쪽 답을 강요하지 않나요?'],
+more:'"1번 상황을 역할극 대본으로 바꿔 줘"'},
+{s:'기술·가정',t:'영양 균형 식단표 만들기',goal:'표 형식으로 결과를 받는 법을 익혀요.',
+p:`중학생을 위한 일주일(월~금) 점심 식단표를 표로 만들어 줘. 매일 밥·국·반찬 2가지·과일로 구성하고, 표 아래에 5대 영양소가 골고루 들어갔는지 짧게 설명해 줘.`,
+res:'요일별 메뉴가 정리된 식단표와 영양소 설명이 나와요.',
+chk:['같은 메뉴가 너무 자주 나오지 않나요?','영양소 설명이 맞나요?'],
+more:'"알레르기가 있는 학생을 위한 대체 메뉴 칸도 넣어 줘"'},
+{s:'정보',t:'퀴즈 웹페이지 만들기',goal:'말로 설명만 해도 작동하는 웹페이지를 만들 수 있다는 걸 경험해요.',rec:'c',
+p:`중학생용 "컴퓨터 기초 상식" 퀴즈 웹페이지를 만들어 줘.
+- 문제 5개, 보기 4개 중 하나 고르기
+- 보기를 누르면 바로 정답/오답과 짧은 해설 표시
+- 마지막에 점수 보여 주기
+- 밝고 깔끔한 디자인`,
+res:'눌러서 풀 수 있는 퀴즈 화면이 나와요. 클로드는 대화 화면 옆에서 바로 눌러 볼 수 있고, 다른 AI는 코드만 보여 주거나 미리보기를 따로 열어야 할 수 있어요.',
+chk:['보기를 누르면 정답 표시가 되나요?','점수가 맞게 계산되나요?'],
+more:'"문제를 10개로 늘리고, 다시 풀기 버튼을 넣어 줘"'},
+{s:'음악',t:'시대별 음악 감상 활동지',goal:'비교표와 질문으로 감상 수업 자료를 만들어요.',
+p:`중학교 음악 감상 수업용 활동지를 만들어 줘.
+- 바로크·고전·낭만 시대 음악의 특징 비교표 (대표 작곡가, 악기 편성, 분위기)
+- 시대별로 들어 볼 만한 대표곡 1곡씩
+- 감상 후 학생이 답할 질문 5개`,
+res:'세 시대 비교표, 대표곡 목록, 감상 질문 5개가 들어간 활동지가 나와요.',
+chk:['작곡가와 곡의 시대가 맞나요?','곡 이름이 실제로 있는 곡인가요?'],
+more:'"감상 질문을 모둠 활동용으로 바꿔 줘"'},
+{s:'미술',t:'포스터 아이디어와 이미지 만들기',goal:'AI마다 할 수 있는 일이 다르다는 걸 비교해 봐요.',
+p:`학교 환경 캠페인 "일회용품 줄이기" 포스터 아이디어 3가지를 알려 줘. 각각 문구, 색감, 그림 구성을 설명해 줘. 그다음 가장 좋은 아이디어 하나로 포스터 이미지를 만들어 줘.`,
+res:'포스터 아이디어 3가지가 나와요. 제미나이·챗GPT는 실제 그림을 그려 주고, 클로드는 디자인 설명이나 간단한 도형 그림으로 보여 줘요.',
+chk:['세 AI의 결과가 어떻게 달랐나요?','그림 속 글자가 바르게 쓰였나요?'],
+more:'"색감을 더 밝게 바꾸고, 문구를 더 짧게 해서 다시 만들어 줘"'},
+{s:'체육',t:'학급 대항 리그전 대진표',goal:'규칙을 알려 주고 표로 정리해 달라고 부탁해요.',
+p:`중학교 2학년 6개 반 피구 리그전 대진표를 만들어 줘.
+- 모든 반이 서로 한 번씩 경기 (풀리그)
+- 하루에 3경기, 같은 반이 하루에 두 번 경기하지 않게
+- '날짜 | 경기 | 대진' 표로 정리
+- 마지막에 승점 계산 방법(승 3점, 무 1점) 안내`,
+res:'5일 동안 15경기가 나뉜 대진표와 승점 안내가 나와요.',
+chk:['모든 반이 5경기씩 하나요?','하루에 두 번 경기하는 반은 없나요?'],
+more:'"경기 결과를 입력하면 순위가 자동으로 나오는 표로 바꿔 줘"'}
+];
+
+const PXT={t:'직접 해 보기',s:'세 AI로 실습하기',d:'배운 내용을 실제로 써 볼 차례예요. 프롬프트를 복사해 원하는 AI에 붙여 넣고, 결과물을 확인해 보세요. 같은 프롬프트를 세 AI에 넣어 비교해 보는 것도 좋아요.'};
+const pxCard=(d,no)=>`<div class="pxc"><div class="pxtop"><span class="pxnum">${no}</span><h3>${esc(d.t)}</h3><span class="pxmeta">${d.lv||'⭐⭐ 보통 · 5분'}${d.rec==='c'?' · 클로드 추천':''}</span></div>
+<p class="pxgoal">🎯 ${esc(d.goal)}</p>
+<div class="pxlab">📋 프롬프트 <button class="copy" type="button" data-copy="${esc(d.p)}">복사하기</button></div><div class="pxp">${esc(d.p)}</div>
+<div class="pxlab">👀 이런 결과가 나와요</div><div class="pxres">${esc(d.res)}</div>
+<div class="pxlab">✅ 결과물 확인하기</div><ul class="pxchk">${d.chk.map(c=>`<li><label><input type="checkbox">${esc(c)}</label></li>`).join('')}</ul>
+<div class="pxmore"><b>➕ 한 단계 더</b> 이어서 이렇게 부탁해 보세요: ${esc(d.more)}</div>
+<div class="pxpriv">🔒 실제 학생 이름이나 개인정보는 넣지 마세요.</div></div>`;
+const PXA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PXV=()=>`<div class="chapter"><span class="no">6장</span><h2>${PXT.t}</h2><span class="cnt">${PXT.s} · 실습 ${PXC.length+PXS.length}개</span><p class="desc">${PXT.d}</p></div>
+<div class="pxbar"><p>① 카드에서 프롬프트 복사 → ② AI 열기 → ③ 붙여 넣기(Ctrl+V)</p><div class="pxgo"><a class="c" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 ${PXA}</a><a class="m" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 ${PXA}</a><a class="o" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT ${PXA}</a></div></div>
+<h3 class="pxsec">📂 모든 선생님 공통 업무</h3>${PXC.map(d=>pxCard(d,d.no)).join('')}
+<h3 class="pxsec">📚 6-4 내 과목으로 해 보기</h3><div class="pxtabs">${PXS.map((d,i)=>`<button type="button" data-px="${i}"${i?'':' class="on"'}>${d.s}</button>`).join('')}</div><div id="pxsub">${pxCard(PXS[0],'6-4 · '+PXS[0].s)}</div>
+<div class="pxnote">💡 AI는 같은 프롬프트에도 매번 조금씩 다른 답을 줘요. '이런 결과가 나와요'는 대략적인 모양이에요.</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.pxtabs button');if(!b)return;const i=+b.dataset.px;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j));document.getElementById('pxsub').innerHTML=pxCard(PXS[i],'6-4 · '+PXS[i].s)});
+document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length+1}개 장 + 부록 2개 · 카드 ${C.length}장 · 실습 ${PXC.length+PXS.length}개</span><span>정독 약 50분</span><span>2026년 11월 기준</span>`;
 const nav=document.getElementById('nav');
-nav.innerHTML=CH.map(ch=>`<li data-n="${ch.n}"${ch.n===5?' class="six"':''}${ch.apx?' class="apxg"':''}><button type="button" data-ch="${ch.n}"><b>${ch.apx||ch.n}</b>${esc(ch.t)}<small>${ch.cards.length}</small><span class="car">▶</span></button><ul class="sub"><li><a href="#ch${ch.n}" data-to="ch${ch.n}" class="all">📖 ${lab(ch)} 처음부터 보기</a></li>${ch.cards.map(c=>`<li><a href="#${c.id}" data-to="${c.id}" data-id="${c.id}"><span>${no[c.id]}</span>${esc(c.term)}</a></li>`).join('')}</ul></li>`).join('')+`<li class="apx" data-n="p"><button type="button" data-to="prompts"><b>B</b>프롬프트 모음</button></li>`;
+nav.innerHTML=CH.map(ch=>(ch.n===6?`<li data-n="x" class="pxli"><button type="button" data-to="practice"><b>6</b>${PXT.t}<small>${PXC.length+PXS.length}</small></button></li>`:'')+`<li data-n="${ch.n}"${ch.n===5?' class="six"':''}${ch.apx?' class="apxg"':''}><button type="button" data-ch="${ch.n}"><b>${ch.apx||ch.n}</b>${esc(ch.t)}<small>${ch.cards.length}</small><span class="car">▶</span></button><ul class="sub"><li><a href="#ch${ch.n}" data-to="ch${ch.n}" class="all">📖 ${lab(ch)} 처음부터 보기</a></li>${ch.cards.map(c=>`<li><a href="#${c.id}" data-to="${c.id}" data-id="${c.id}"><span>${no[c.id]}</span>${esc(c.term)}</a></li>`).join('')}</ul></li>`).join('')+`<li class="apx" data-n="p"><button type="button" data-to="prompts"><b>B</b>프롬프트 모음</button></li>`;
 const setH=()=>nav.querySelectorAll('.sub').forEach(u=>u.style.setProperty('--h',u.scrollHeight+'px'));setH();window.addEventListener('resize',setH);
-document.getElementById('route').innerHTML=CH.filter(c=>!c.apx).map(ch=>`<button class="stop" type="button" data-to="ch${ch.n}"><div class="dot">${ch.n}</div><strong>${esc(ch.t)}</strong><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
+document.getElementById('route').innerHTML=[...CH.filter(c=>!c.apx).map(ch=>({to:'ch'+ch.n,n:ch.n,t:ch.t})),{to:'practice',n:6,t:PXT.t}].map(ch=>`<button class="stop" type="button" data-to="${ch.to}"><div class="dot">${ch.n}</div><strong>${esc(ch.t)}</strong><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9.5 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`).join('');
 const main=document.getElementById('main'),cover=document.getElementById('cover'),qi=document.getElementById('q');
 let view='home',io;
 const section=(ch,cs)=>`<section class="ch" id="ch${ch.n}" data-n="${ch.n}"><div class="chapter"><span class="no">${lab(ch)}</span><h2>${esc(ch.t)}</h2><span class="cnt">${esc(ch.s)} · 카드 ${ch.cards.length}장</span><p class="desc">${esc(ch.d)}</p></div><div class="grid">${cs.map(card).join('')}</div>${ch.n===0&&cs.length===ch.cards.length?`<div class="tables">${T1}</div>`:''}</section>`;
@@ -949,9 +1117,10 @@ const render=()=>{const q=qi.value.trim().toLowerCase();
   document.getElementById('empty').style.display=shown?'none':'block';watch();return}
  document.getElementById('empty').style.display='none';
  if(view==='home'){cover.classList.remove('hide');main.innerHTML=`<p class="hint view-in">번호나 목록에서 배우고 싶은 장을 눌러 보세요. 한 번에 한 장씩 차근차근 볼 수 있어요.</p>`;mark(-1,null);return}
+ if(view==='practice'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${PXV()}<div class="chnav"><button type="button" data-to="ch5">← 5장 ${esc(CH[5].t)}</button><button class="next" type="button" data-to="ch6">부록 A ${esc(CH[6].t)} →</button></div></div>`;mark('x',null);return}
  if(view==='prompts'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div><div class="chapter"><span class="no">부록 B</span><h2>프롬프트 모음</h2><span class="cnt">복사해서 바로 쓰기</span><p class="desc">이 페이지에 예시로 나온 좋은 프롬프트를 한곳에 모았어요. 복사한 뒤 학년, 날짜, 종목만 바꿔서 써 보세요.</p></div>${PBOX()}<div class="chnav"><button type="button" data-to="ch6">← 부록 A ${esc(CH[6].t)}</button><button class="next" type="button" data-to="home">처음 화면으로 →</button></div></div>`;mark('p',null);return}
  cover.classList.add('hide');const ch=CH[view];const p=CH[view-1],n=CH[view+1];
- main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${section(ch,ch.cards)}<div class="chnav">${p?`<button type="button" data-to="ch${p.n}">← ${lab(p)} ${esc(p.t)}</button>`:''}${n?`<button class="next" type="button" data-to="ch${n.n}">${lab(n)} ${esc(n.t)} →</button>`:`<button class="next" type="button" data-to="prompts">부록 B 프롬프트 모음 →</button>`}</div></div>`;
+ main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${section(ch,ch.cards)}<div class="chnav">${view===6?`<button type="button" data-to="practice">← 6장 ${PXT.t}</button>`:p?`<button type="button" data-to="ch${p.n}">← ${lab(p)} ${esc(p.t)}</button>`:''}${view===5?`<button class="next" type="button" data-to="practice">6장 ${PXT.t} →</button>`:n?`<button class="next" type="button" data-to="ch${n.n}">${lab(n)} ${esc(n.t)} →</button>`:`<button class="next" type="button" data-to="prompts">부록 B 프롬프트 모음 →</button>`}</div></div>`;
  ensureOpen(view);mark(view,null);watch()};
 const ensureOpen=n=>{const li=nav.querySelector(`:scope>li[data-n="${n}"]`);if(li)li.classList.add('open')};
 const mark=(n,id)=>{nav.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('on',li.dataset.n===String(n)));nav.querySelectorAll('.sub a').forEach(a=>a.classList.toggle('on',!!id&&a.dataset.id===id));
@@ -962,6 +1131,7 @@ const watch=()=>{if(io)io.disconnect();if(!('IntersectionObserver' in window))re
 const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scrollTo=t=>{const off=window.innerWidth<=900?(document.querySelector('aside').offsetHeight+12):20;window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-off),behavior:reduce()?'auto':'smooth'})};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));qi.value='';
+ if(h==='practice'){view='practice';render();window.scrollTo({top:0,behavior:'auto'});return}
  if(h==='prompts'){view='prompts';render();window.scrollTo({top:0,behavior:'auto'});return}
  if(/^ch[0-6]$/.test(h)){view=+h.slice(2);render();window.scrollTo({top:0,behavior:'auto'});return}
  if(byId[h]){const c=byId[h];const changed=view!==c.ch;view=c.ch;render();if(changed)window.scrollTo({top:0,behavior:'auto'});const t=document.getElementById(h);if(t){requestAnimationFrame(()=>{scrollTo(t);t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)})}return}
