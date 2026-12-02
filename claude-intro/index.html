@@ -467,7 +467,7 @@ footer ul{padding-left:18px;margin:6px 0 0}footer a{color:var(--sub)}
 .card.deep:not(.open) .c-r,.card.deep:not(.open) .c-l>.demo,.card.deep:not(.open) .c-l>.mock,.card.deep:not(.open) .c-l>.box{display:none}
 .deepnote{margin:-4px 0 6px;font-size:13px;color:var(--sub)}
 .deepbtn{align-self:flex-start;border:1px solid var(--line);background:var(--gll);color:var(--gd);font:700 14px "Noto Sans KR",sans-serif;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;margin-top:4px}
-.card.deep.open .deepbtn{display:none}
+.deepbtn::before{content:"더 알아보기 ▾"}.card.deep.open .deepbtn::before{content:"접기 ▴"}
 details.box.fold>summary{cursor:pointer;list-style:none}
 details.box.fold>summary::-webkit-details-marker{display:none}
 details.box.fold>summary::after{content:" ▾ 펼쳐 보기";font-weight:600;color:var(--sub);font-size:13px}
@@ -988,7 +988,7 @@ const card=c=>{const ch=CH[c.ch];const i=order.indexOf(c);const prev=order[i-1],
  <h3>${esc(c.term)}<span>${esc(c.en)}</span></h3>
  ${c.deep?'<p class="deepnote">🔎 심화 카드예요. 몰라도 괜찮아요.</p>':''}
  <p class="mean">${esc(c.mean)}</p>
- ${c.deep?'<button class="deepbtn" type="button">더 알아보기 ▾</button>':''}
+ ${c.deep?'<button class="deepbtn" type="button" aria-label="자세한 내용 펼치기·접기"></button>':''}
  ${demo}
  ${c.law?`<div class="box law"><b class="h">📜 관련 법·지침</b><p>${esc(c.law)}</p></div>`:''}</div><div class="c-r">
  ${c.easy?`<div class="box easy"><b class="h">🌱 쉬운 설명</b><p>${esc(c.easy)}</p></div>`:''}
@@ -1140,7 +1140,7 @@ const PXV=()=>`<div class="chapter"><span class="no">6장</span><h2>${PXT.t}</h2
 <li><b>무료 계정</b> 대부분의 실습은 무료로 할 수 있어요. 그림 그리기(미술)는 제미나이·챗GPT만 되고 무료는 횟수 제한이 있어요.</li></ul></details><h3 class="pxsec">📂 모든 선생님 공통 업무</h3>${PXC.map(d=>pxCard(d,d.no)).join('')}
 <h3 class="pxsec">📚 6-4 내 과목으로 해 보기</h3><div class="pxtabs">${PXS.map((d,i)=>`<button type="button" data-px="${i}"${i?'':' class="on"'}>${d.s}</button>`).join('')}</div><div id="pxsub">${pxCard(PXS[0],'6-4 · '+PXS[0].s)}</div>
 <div class="pxnote">💡 AI는 같은 프롬프트에도 매번 조금씩 다른 답을 줘요. '이런 결과가 나와요'는 대략적인 모양이에요.</div>`;
-document.addEventListener('click',e=>{const d=e.target.closest('.deepbtn');if(d)d.closest('.card').classList.add('open')});
+document.addEventListener('click',e=>{const d=e.target.closest('.deepbtn');if(d)d.closest('.card').classList.toggle('open')});
 document.addEventListener('click',e=>{const b=e.target.closest('.pxtabs button');if(!b)return;const i=+b.dataset.px;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j));document.getElementById('pxsub').innerHTML=pxCard(PXS[i],'6-4 · '+PXS[i].s)});
 document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length+1}개 장 + 부록 2개 · 카드 ${C.length}장 · 실습 ${PXC.length+PXS.length}개</span><span>정독 약 50분</span><span>2026년 11월 기준</span>`;
 const nav=document.getElementById('nav');
