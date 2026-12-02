@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>클로드로 AI 입문</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d97757">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="AI 입문">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -490,6 +494,17 @@ details.box.fold .neutral{font-size:13px;color:var(--sub);margin:8px 0 4px}
 .chips a{font-size:13px;text-decoration:none;color:var(--gd);background:var(--gll);border:1px solid var(--line);border-radius:99px;padding:6px 11px;min-height:34px;display:inline-flex;align-items:center}
 .chips a:hover{background:var(--gl)}
 details.box.fold.cl>summary::after{content:" ▾ 펼쳐 보기"}
+.topact{position:absolute;right:clamp(16px,3vw,36px);top:clamp(16px,2.4vw,26px);z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.topact .askbtn{position:static}
+.instbtn{height:42px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:#b4532f;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(110,35,10,.18)}
+.instbtn:hover{background:#fff6f1}
+.crumb .instmini{margin-left:auto;background:var(--card);color:var(--gd);border-color:var(--line);font-weight:700}
+.crumb .instmini:not([hidden])+.askmini{margin-left:0}
+.inst-lead{margin:4px 0 12px;color:var(--sub);font-size:15px}
+.inst-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15.5px}
+.inst-steps b{color:var(--gd)}
+@media (min-width:641px){.cover h1{margin-top:38px}}
+@media (max-width:640px){.topact{position:static;justify-content:flex-start;margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -503,7 +518,7 @@ details.box.fold.cl>summary::after{content:" ▾ 펼쳐 보기"}
 <div class="content">
   <section class="cover" id="cover">
     <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
-    <button class="askbtn" type="button" data-ask="1">💬 질문·요청하기</button>
+    <div class="topact"><button class="instbtn" type="button" data-install hidden>📲 앱으로 설치</button><button class="askbtn" type="button" data-ask="1">💬 질문·요청하기</button></div>
     <h1>클로드를 통해 쉽게 AI 입문하기</h1>
     <p class="byline">By 김기엽(기엽쌤)</p>
     <p class="lead">클로드와 대화형 AI를 처음 쓰는 분을 위한 카드 코스입니다. 0장부터 순서대로 읽으면 우리 모두 클로드를 의미있게 사용할 수 있어요.</p>
@@ -546,6 +561,13 @@ details.box.fold.cl>summary::after{content:" ▾ 펼쳐 보기"}
 </div>
 </div>
 
+<div class="ask-bg" id="instBg" hidden>
+  <div class="ask" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="ask-top"><h3 id="instTitle">📲 앱으로 설치하기</h3><button type="button" class="ask-x" id="instClose" aria-label="닫기">✕</button></div>
+    <p class="inst-lead">설치하면 휴대폰·컴퓨터 화면에 아이콘이 생겨서, 누르면 이 페이지가 바로 열려요.</p>
+    <ol class="inst-steps" id="instSteps"></ol>
+  </div>
+</div>
 <div class="ask-bg" id="askBg" hidden>
   <form class="ask" id="askForm" role="dialog" aria-modal="true" aria-labelledby="askTitle">
     <div class="ask-top"><h3 id="askTitle">질문·요청하기</h3><button type="button" class="ask-x" id="askClose" aria-label="닫기">✕</button></div>
@@ -1171,10 +1193,10 @@ const render=()=>{document.body.classList.toggle('inpx',view==='practice');const
   document.getElementById('empty').style.display=shown?'none':'block';main.querySelectorAll('.card.deep').forEach(c=>c.classList.add('open'));watch();return}
  document.getElementById('empty').style.display='none';
  if(view==='home'){cover.classList.remove('hide');main.innerHTML=`<p class="hint view-in">번호나 목록에서 배우고 싶은 장을 눌러 보세요. 한 번에 한 장씩 차근차근 볼 수 있어요.</p>`;mark(-1,null);return}
- if(view==='practice'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${PXV()}<div class="chnav"><button type="button" data-to="ch5">← 5장 ${esc(CH[5].t)}</button><button class="next" type="button" data-to="ch6">부록 A ${esc(CH[6].t)} →</button></div></div>`;mark('x',null);return}
- if(view==='prompts'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div><div class="chapter"><span class="no">부록 B</span><h2>프롬프트 모음</h2><span class="cnt">복사해서 바로 쓰기</span><p class="desc">이 페이지에 예시로 나온 좋은 프롬프트를 한곳에 모았어요. 복사한 뒤 학년, 날짜, 종목만 바꿔서 써 보세요.</p></div>${PBOX()}<div class="chnav"><button type="button" data-to="ch6">← 부록 A ${esc(CH[6].t)}</button><button class="next" type="button" data-to="home">처음 화면으로 →</button></div></div>`;mark('p',null);return}
+ if(view==='practice'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="instmini" data-install hidden>📲 앱으로 설치</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${PXV()}<div class="chnav"><button type="button" data-to="ch5">← 5장 ${esc(CH[5].t)}</button><button class="next" type="button" data-to="ch6">부록 A ${esc(CH[6].t)} →</button></div></div>`;mark('x',null);return}
+ if(view==='prompts'){cover.classList.add('hide');main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="instmini" data-install hidden>📲 앱으로 설치</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div><div class="chapter"><span class="no">부록 B</span><h2>프롬프트 모음</h2><span class="cnt">복사해서 바로 쓰기</span><p class="desc">이 페이지에 예시로 나온 좋은 프롬프트를 한곳에 모았어요. 복사한 뒤 학년, 날짜, 종목만 바꿔서 써 보세요.</p></div>${PBOX()}<div class="chnav"><button type="button" data-to="ch6">← 부록 A ${esc(CH[6].t)}</button><button class="next" type="button" data-to="home">처음 화면으로 →</button></div></div>`;mark('p',null);return}
  cover.classList.add('hide');const ch=CH[view];const p=CH[view-1],n=CH[view+1];
- main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${section(ch,ch.cards)}<div class="chnav">${view===6?`<button type="button" data-to="practice">← 6장 ${PXT.t}</button>`:p?`<button type="button" data-to="ch${p.n}">← ${lab(p)} ${esc(p.t)}</button>`:''}${view===5?`<button class="next" type="button" data-to="practice">6장 ${PXT.t} →</button>`:n?`<button class="next" type="button" data-to="ch${n.n}">${lab(n)} ${esc(n.t)} →</button>`:`<button class="next" type="button" data-to="prompts">부록 B 프롬프트 모음 →</button>`}</div></div>`;
+ main.innerHTML=`<div class="view-in"><div class="crumb"><button type="button" data-to="home">← 처음 화면</button><button type="button" class="instmini" data-install hidden>📲 앱으로 설치</button><button type="button" class="askmini" data-ask="1">💬 질문·요청하기</button></div>${section(ch,ch.cards)}<div class="chnav">${view===6?`<button type="button" data-to="practice">← 6장 ${PXT.t}</button>`:p?`<button type="button" data-to="ch${p.n}">← ${lab(p)} ${esc(p.t)}</button>`:''}${view===5?`<button class="next" type="button" data-to="practice">6장 ${PXT.t} →</button>`:n?`<button class="next" type="button" data-to="ch${n.n}">${lab(n)} ${esc(n.t)} →</button>`:`<button class="next" type="button" data-to="prompts">부록 B 프롬프트 모음 →</button>`}</div></div>`;
  ensureOpen(view);mark(view,null);watch()};
 const ensureOpen=n=>{const li=nav.querySelector(`:scope>li[data-n="${n}"]`);if(li)li.classList.add('open')};
 const mark=(n,id)=>{nav.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('on',li.dataset.n===String(n)));nav.querySelectorAll('.sub a').forEach(a=>a.classList.toggle('on',!!id&&a.dataset.id===id));
@@ -1298,6 +1320,30 @@ if(!ONLINE)document.getElementById('moveBar').hidden=false;
 loadPosts();
 route();
 }
+
+/* 앱으로 설치 */
+(()=>{const ONLINE=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);let deferred=null;const btns=()=>document.querySelectorAll('[data-install]');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const show=()=>{if(ONLINE&&!standalone)btns().forEach(b=>b.hidden=false)};
+ if(ONLINE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+ addEventListener('appinstalled',()=>{deferred=null;btns().forEach(b=>b.hidden=true)});
+ show();new MutationObserver(show).observe(document.getElementById('main'),{childList:true});
+ const bg=document.getElementById('instBg'),steps=document.getElementById('instSteps');
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),
+  android=/Android/.test(ua),samsung=/SamsungBrowser/.test(ua),mac=/Macintosh/.test(ua),safari=/Safari/.test(ua)&&!/Chrome|CriOS|Edg|FxiOS/.test(ua);
+ const guide=()=>ios?['화면 아래(아이패드는 위)의 <b>공유 버튼(□↑)</b>을 눌러요.','목록에서 <b>‘홈 화면에 추가’</b>를 눌러요.','오른쪽 위 <b>‘추가’</b>를 누르면 아이콘이 생겨요.']
+  :samsung?['화면 아래 <b>메뉴(☰)</b>를 눌러요.','<b>‘현재 페이지 추가’ → ‘홈 화면’</b>을 눌러요.']
+  :android?['오른쪽 위 <b>메뉴(⋮)</b>를 눌러요.','<b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 눌러요.']
+  :mac&&safari?['위쪽 메뉴에서 <b>파일 → ‘Dock에 추가’</b>를 눌러요.']
+  :['주소창 오른쪽의 <b>설치 아이콘(⊕ 또는 모니터 모양)</b>을 눌러요.','안 보이면 브라우저 <b>메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’</b>를 눌러요.'];
+ document.addEventListener('click',async e=>{if(!e.target.closest('[data-install]'))return;
+  if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;return}
+  steps.innerHTML=guide().map(x=>`<li>${x}</li>`).join('');bg.hidden=false;document.getElementById('instClose').focus()});
+ document.getElementById('instClose').onclick=()=>bg.hidden=true;
+ bg.addEventListener('click',e=>{if(e.target===bg)bg.hidden=true});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')bg.hidden=true});
+})();
 </script>
 </body>
 </html>
