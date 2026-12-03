@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1F252C">
+<title>학급 공부방</title>
+<style>
+  :root { --ink:#1B1F24; --panel:#F7F0DE; --edge:#8B6A3E; --gold:#FFC93C; --green:#5DBB63; --red:#E4572E; --blue:#3E8FE0; --wood1:#B07A45; --wood2:#9A6638; --white:#FFFBF0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { font-family:"Malgun Gothic", "Courier New", monospace; background:#14181D; color:var(--ink); display:flex; justify-content:center; }
+  #app { width:100%; max-width:420px; min-height:100vh; position:relative; overflow:hidden;
+    background:repeating-linear-gradient(90deg, var(--wood1) 0 22px, var(--wood2) 22px 24px);
+    display:flex; flex-direction:column; }
+  .header { background:#1F252C; color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid #000; }
+  .header .logo { font-size:15px; font-weight:700; color:var(--gold); }
+  .header .sub { font-size:12px; }
+  .stat-row { display:flex; gap:10px; padding:10px 12px; }
+  .stat { flex:1; background:var(--panel); border:3px solid var(--edge); border-radius:4px; padding:8px; text-align:center; box-shadow:0 4px 0 #5C4424; }
+  .stat small { display:block; font-size:10px; color:#6B5A3E; }
+  .stat b { font-size:18px; }
+  .panel { margin:0 12px 10px; background:var(--panel); border:3px solid var(--edge); border-radius:4px; padding:12px; box-shadow:0 5px 0 #5C4424; }
+  .panel h3 { font-size:14px; margin-bottom:8px; border-bottom:2px dashed var(--edge); padding-bottom:6px; }
+  .btn { display:block; width:100%; text-align:center; padding:12px; font-weight:700; font-size:15px; background:var(--green); color:#fff; border:3px solid #2E7D35; border-radius:4px; box-shadow:0 5px 0 #2E7D35; font-family:inherit; cursor:pointer; margin:0 0 10px; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.blue { background:var(--blue); border-color:#1F5FA8; box-shadow:0 5px 0 #1F5FA8; }
+  .btn.red { background:var(--red); border-color:#A53A1B; box-shadow:0 5px 0 #A53A1B; }
+  .btn.gold { background:var(--gold); color:var(--ink); border-color:#B8860B; box-shadow:0 5px 0 #B8860B; }
+  .btn.small { padding:8px; font-size:13px; width:auto; display:inline-block; margin:0; }
+  input, select, textarea { width:100%; padding:10px; border:3px solid var(--edge); border-radius:4px; font-family:inherit; font-size:15px; background:#fff; margin-bottom:10px; }
+  .timer { font-size:36px; font-weight:700; text-align:center; letter-spacing:2px; }
+  .tag { display:inline-block; background:var(--ink); color:#fff; font-size:11px; padding:3px 6px; border-radius:2px; }
+  .tag.rare { background:#3E8FE0; } .tag.epic { background:#9B59B6; }
+  .row-item { display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:2px dotted var(--edge); font-size:13px; }
+  .row-item:last-child { border:0; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:10; }
+  .modal-bg.show { display:flex; }
+  .modal { width:100%; max-width:360px; background:var(--white); border:4px solid var(--ink); padding:16px; box-shadow:6px 6px 0 #000; text-align:center; }
+  .frame { background:#E8DCC0; border:4px solid var(--edge); padding:6px; box-shadow:inset 0 0 0 3px #fff; display:inline-block; }
+  canvas.sprite { image-rendering:pixelated; display:block; }
+  .msg { font-size:12px; color:#7A1F0B; min-height:16px; margin-bottom:8px; }
+  .hidden { display:none !important; }
+  .footer { margin-top:auto; background:#1F252C; color:#fff; display:flex; justify-content:space-around; padding:10px 0; font-size:12px; border-top:4px solid #000; }
+  .footer button { background:none; border:0; color:#fff; font-family:inherit; font-size:12px; cursor:pointer; }
+  .footer button.on { color:var(--gold); }
+  .pad { padding:0 12px; }
+  .box-art { width:88px; height:88px; border:3px solid var(--ink); background:#FFE58A; box-shadow:4px 4px 0 #000; display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 입장 화면 -->
+  <section id="screen-join" class="hidden">
+    <div class="header"><span class="logo">★ 학급 공부방</span><span class="sub">입장</span></div>
+    <div class="panel" style="margin-top:14px;">
+      <h3>학급 코드와 닉네임을 입력하세요</h3>
+      <input id="join-code" placeholder="학급 코드" autocomplete="off">
+      <input id="join-nick" placeholder="닉네임 (최대 10자)" maxlength="10" autocomplete="off">
+      <div class="msg" id="join-msg"></div>
+      <button class="btn" id="join-btn">입장하기</button>
+    </div>
+  </section>
+
+  <!-- 홈 -->
+  <section id="screen-home" class="hidden">
+    <div class="header"><span class="logo">★ 학급 공부방</span><span class="sub" id="home-nick"></span></div>
+    <div class="stat-row">
+      <div class="stat"><small>오늘 공부</small><b id="home-today">0:00</b></div>
+      <div class="stat"><small>보유 토큰</small><b id="home-tokens">0</b></div>
+      <div class="stat"><small>오늘 토큰</small><b id="home-daytokens">0/30</b></div>
+    </div>
+    <div class="panel">
+      <h3>공부 규칙</h3>
+      <div style="font-size:12px;line-height:1.6;">
+        · 10분 공부하면 토큰 1개 · 하루 최대 30개<br>
+        · 밤 23시 이후 공부는 토큰이 오르지 않아요<br>
+        · 화면을 떠나면 공부 시간이 멈춰요
+      </div>
+    </div>
+    <div class="pad"><button class="btn" id="btn-start">▶ 공부 시작</button></div>
+    <div class="pad"><button class="btn gold" id="btn-goto-reward">🎁 보상 · 상점</button></div>
+    <div class="pad"><button class="btn blue" id="btn-goto-char">👤 내 캐릭터</button></div>
+    <div class="footer"><button class="on">홈</button><button id="nav-reward">보상</button><button id="nav-char">꾸미기</button></div>
+  </section>
+
+  <!-- 공부 중 -->
+  <section id="screen-study" class="hidden">
+    <div class="header"><span class="logo">★ 공부 중</span><span class="sub" id="study-state">측정 중</span></div>
+    <div class="panel" style="margin-top:14px;">
+      <div class="timer" id="study-timer">00:00:00</div>
+      <div style="text-align:center;font-size:12px;margin-top:4px;">화면을 떠나면 자동으로 멈춰요</div>
+    </div>
+    <div class="pad"><button class="btn red" id="btn-stop">공부 끝내기</button></div>
+  </section>
+
+  <!-- 보상 -->
+  <section id="screen-reward" class="hidden">
+    <div class="header"><span class="logo">★ 보상</span><span class="sub">토큰 <span id="rw-tokens">0</span></span></div>
+    <div class="panel" style="margin-top:14px;text-align:center;">
+      <div class="box-art">🎁</div>
+      <div style="font-weight:700;">랜덤박스 · 5토큰</div>
+      <div style="font-size:11px;margin:4px 0 10px;">일반 70% · 레어 25% · 에픽 5%</div>
+      <button class="btn gold" id="btn-box">열기</button>
+      <div class="msg" id="box-msg"></div>
+    </div>
+    <div class="panel">
+      <h3>교환 상점</h3>
+      <div id="shop-list"></div>
+    </div>
+    <div class="panel">
+      <h3>조각 (10개 = 같은 등급 아이템 1개)</h3>
+      <div id="shard-list" style="font-size:13px;"></div>
+    </div>
+    <div class="footer"><button id="nav-home">홈</button><button class="on">보상</button><button id="nav-char2">꾸미기</button></div>
+  </section>
+
+  <!-- 캐릭터 -->
+  <section id="screen-char" class="hidden">
+    <div class="header"><span class="logo">★ 내 캐릭터</span><span class="sub">꾸미기</span></div>
+    <div style="display:flex;justify-content:center;margin:16px 0 10px;">
+      <div class="frame" style="padding:14px;"><canvas class="sprite" id="char-sprite"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>보유 아이템 (누르면 착용)</h3>
+      <div id="owned-list"></div>
+      <div class="msg" id="char-msg"></div>
+    </div>
+    <div class="footer"><button id="nav-home2">홈</button><button id="nav-reward2">보상</button><button class="on">꾸미기</button></div>
+  </section>
+
+  <!-- 20분 확인 창 -->
+  <div class="modal-bg" id="modal-check">
+    <div class="modal">
+      <div style="font-size:17px;font-weight:800;">아직 공부 중인가요?</div>
+      <div style="font-size:12px;margin:6px 0 12px;">응답하지 않으면 <span id="check-sec">60</span>초 뒤 측정이 멈춰요</div>
+      <button class="btn blue" id="btn-still">네, 계속할게요</button>
+    </div>
+  </div>
+
+  <!-- 공부 기록 -->
+  <div class="modal-bg" id="modal-log">
+    <div class="modal">
+      <div style="font-size:16px;font-weight:800;margin-bottom:10px;">공부 내용을 남겨 주세요</div>
+      <select id="log-subject">
+        <option value="">과목 선택</option>
+        <option>국어</option><option>수학</option><option>영어</option><option>사회</option>
+        <option>과학</option><option>도덕</option><option>기술·가정</option><option>음악</option>
+        <option>미술</option><option>체육</option><option>한문</option><option>정보</option><option>기타</option>
+      </select>
+      <textarea id="log-memo" rows="3" placeholder="오늘 공부한 내용을 한 줄로 적어 주세요"></textarea>
+      <div class="msg" id="log-msg"></div>
+      <button class="btn" id="btn-log-save">저장하기</button>
+      <button class="btn ghost" id="btn-log-skip" style="background:#fff;color:var(--ink);border-color:var(--edge);box-shadow:0 5px 0 var(--edge);">나중에 적을게요</button>
+    </div>
+  </div>
+
+  <!-- 결과 알림 -->
+  <div class="modal-bg" id="modal-toast">
+    <div class="modal">
+      <div id="toast-text" style="font-size:15px;font-weight:700;margin-bottom:12px;"></div>
+      <button class="btn" id="btn-toast-ok">확인</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+// 1) 연결 정보: 학급공부방 프로젝트 (공개 키는 브라우저에 두어도 되는 키입니다)
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://pltoxrblgqhltqlihwuy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_kNvykTXQEW33rH9LWKplAA_KSoAoPlI';
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const CHECK_EVERY_MS = 20 * 60 * 1000; // 20분마다 확인
+const CHECK_WAIT_MS = 60 * 1000;       // 60초 안에 응답 없으면 멈춤
+const HEARTBEAT_MS = 30 * 1000;        // 30초마다 살아 있음 신호
+
+const $ = (id) => document.getElementById(id);
+const show = (name) => {
+  ['join','home','study','reward','char'].forEach(n => $('screen-' + n).classList.toggle('hidden', n !== name));
+};
+const toast = (text) => { $('toast-text').textContent = text; $('modal-toast').classList.add('show'); };
+$('btn-toast-ok').onclick = () => $('modal-toast').classList.remove('show');
+
+let me = null;            // 학생 정보
+let segmentId = null;     // 현재 공부 구간
+let lastSegmentId = null; // 방금 끝난 공부 구간 (기록 저장용)
+let studyStart = null;    // 화면에 보여 줄 시작 시각
+let timerId = null, heartbeatId = null, checkId = null, checkWaitId = null, countdownId = null;
+let studying = false;
+
+// 픽셀 캐릭터 (기본 프리셋, 파츠 그림은 6단계에서 교체)
+const PAL = { h:'#3b2a20', s:'#ffd7b5', k:'#222222', b:'#4f7cff', d:'#8b5a2b' };
+const SPRITE = ["...hhhhhh...","..hhhhhhhh..","..hssssssh..","..hskssksh..","..hssssssh..","...ssssss...","..bbbbbbbb..",".bbbbbbbbbb.",".bbbbbbbbbb.","bbbbbbbbbbbb","dddddddddddd","d..........d"];
+function drawSprite(canvas, scale) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = SPRITE[0].length; canvas.height = SPRITE.length;
+  canvas.style.width = canvas.width * scale + 'px'; canvas.style.height = canvas.height * scale + 'px';
+  ctx.imageSmoothingEnabled = false;
+  SPRITE.forEach((row, y) => [...row].forEach((ch, x) => { if (PAL[ch]) { ctx.fillStyle = PAL[ch]; ctx.fillRect(x, y, 1, 1); } }));
+}
+
+const fmt = (sec) => {
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = Math.floor(sec % 60);
+  return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+};
+const fmtShort = (sec) => `${Math.floor(sec / 3600)}:${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}`;
+const ERRORS = {
+  invalid_code: '학급 코드가 맞지 않아요.', not_started: '아직 시작 전이에요.', ended: '운영 기간이 끝났어요.',
+  bad_nickname: '닉네임은 1~10자로 입력해 주세요.', nickname_taken: '이미 쓰는 닉네임이에요. 다른 닉네임을 골라 주세요.',
+  not_enough_tokens: '토큰이 부족해요.', already_owned: '이미 가지고 있는 아이템이에요.', not_enough_shards: '조각이 10개 필요해요.',
+  rarity_mismatch: '같은 등급 아이템만 고를 수 있어요.', not_owned: '가지고 있는 아이템만 입을 수 있어요.',
+  not_student: '입장 후 이용할 수 있어요.', no_items_for_rarity: '이 등급 아이템이 아직 없어요.'
+};
+const errText = (e) => ERRORS[(e.message || '').trim()] || '문제가 생겼어요. 다시 시도해 주세요.';
+
+// 2) 시작: 익명 로그인 → 학생 기록 확인
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    const { error } = await sb.auth.signInAnonymously();
+    if (error) { toast('연결에 실패했어요. 잠시 후 다시 열어 주세요.'); return; }
+  }
+  await loadMe();
+}
+
+async function loadMe() {
+  const { data, error } = await sb.from('students').select('*').maybeSingle();
+  if (error || !data) { show('join'); return; }
+  me = data;
+  await refreshHome();
+  show('home');
+  // 공부 중이던 구간이 남아 있으면 이어서 기록하지 않고 정리
+  const { data: open } = await sb.from('study_segments').select('id').is('ended_at', null).limit(1);
+  if (open && open.length) { await sb.rpc('stop_study'); }
+}
+
+// 3) 입장
+$('join-btn').onclick = async () => {
+  const code = $('join-code').value.trim(), nick = $('join-nick').value.trim();
+  $('join-msg').textContent = '';
+  if (!code) { $('join-msg').textContent = '학급 코드를 입력해 주세요.'; return; }
+  const { data, error } = await sb.rpc('join_room', { p_code: code, p_nickname: nick });
+  if (error) { $('join-msg').textContent = errText(error); return; }
+  me = data;
+  await refreshHome();
+  show('home');
+};
+
+// 4) 홈 갱신
+async function refreshHome() {
+  const { data: s } = await sb.from('students').select('*').eq('id', me.id).single();
+  if (s) me = s;
+  $('home-nick').textContent = me.nickname;
+  $('home-tokens').textContent = me.tokens;
+  $('rw-tokens').textContent = me.tokens;
+  const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const { data: segs } = await sb.from('study_segments').select('started_at, ended_at, last_seen_at').gte('started_at', today + 'T00:00:00+09:00');
+  let sec = 0;
+  (segs || []).forEach(g => { sec += (new Date(g.ended_at || g.last_seen_at) - new Date(g.started_at)) / 1000; });
+  $('home-today').textContent = fmtShort(sec);
+  const { data: ledger } = await sb.from('token_ledger').select('delta').eq('reason', 'study').gte('created_at', today + 'T00:00:00+09:00');
+  $('home-daytokens').textContent = `${(ledger || []).reduce((a, b) => a + b.delta, 0)}/30`;
+}
+
+// 5) 공부 시작 / 종료
+$('btn-start').onclick = () => startStudy();
+
+async function startStudy() {
+  const { data, error } = await sb.rpc('start_study');
+  if (error) { toast(errText(error)); return; }
+  segmentId = data;
+  studying = true;
+  studyStart = Date.now();
+  show('study');
+  $('study-state').textContent = '측정 중';
+  timerId = setInterval(() => { $('study-timer').textContent = fmt((Date.now() - studyStart) / 1000); }, 1000);
+  heartbeatId = setInterval(() => { if (!document.hidden && segmentId) sb.rpc('heartbeat', { p_segment: segmentId }); }, HEARTBEAT_MS);
+  checkId = setInterval(askStillStudying, CHECK_EVERY_MS);
+}
+
+async function stopStudy(reason) {
+  if (!studying) return;
+  studying = false;
+  clearInterval(timerId); clearInterval(heartbeatId); clearInterval(checkId);
+  clearTimeout(checkWaitId); clearInterval(countdownId);
+  $('modal-check').classList.remove('show');
+  const { data: gained, error } = await sb.rpc('stop_study');
+  lastSegmentId = segmentId;
+  segmentId = null;
+  await refreshHome();
+  show('home');
+  const earned = error ? 0 : (gained || 0);
+  if (reason === 'away') toast(`화면을 떠나 공부 시간이 멈췄어요.${earned ? ` 토큰 +${earned}` : ''}`);
+  else if (reason === 'nores') toast(`응답이 없어서 측정을 멈췄어요.${earned ? ` 토큰 +${earned}` : ''}`);
+  else toast(`공부를 마쳤어요.${earned ? ` 토큰 +${earned}` : ''}`);
+  $('log-msg').textContent = '';
+  $('modal-log').classList.add('show');
+}
+
+$('btn-stop').onclick = () => stopStudy('manual');
+
+// 6) 20분 확인 창
+function askStillStudying() {
+  $('modal-check').classList.add('show');
+  let left = 60; $('check-sec').textContent = left;
+  countdownId = setInterval(() => { left -= 1; $('check-sec').textContent = left; }, 1000);
+  checkWaitId = setTimeout(() => stopStudy('nores'), CHECK_WAIT_MS);
+}
+$('btn-still').onclick = () => {
+  clearInterval(countdownId); clearTimeout(checkWaitId);
+  $('modal-check').classList.remove('show');
+};
+
+// 7) 화면을 떠나면 자동 정지 (다른 앱 사용, 화면 잠금 등)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && studying) stopStudy('away');
+});
+
+// 8) 공부 기록 저장
+$('btn-log-save').onclick = async () => {
+  const subject = $('log-subject').value, memo = $('log-memo').value.trim();
+  if (!subject) { $('log-msg').textContent = '과목을 골라 주세요.'; return; }
+  const { error } = await sb.from('study_logs').insert({ student_id: me.id, segment_id: lastSegmentId, subject, memo: memo || null });
+  if (error) { $('log-msg').textContent = '저장에 실패했어요. 다시 시도해 주세요.'; return; }
+  $('modal-log').classList.remove('show');
+};
+$('btn-log-skip').onclick = () => $('modal-log').classList.remove('show');
+
+// 9) 보상: 랜덤박스
+$('btn-box').onclick = async () => {
+  $('box-msg').textContent = '';
+  const { data, error } = await sb.rpc('open_box');
+  if (error) { $('box-msg').textContent = errText(error); return; }
+  const rarityName = { common: '일반', rare: '레어', epic: '에픽' }[data.rarity];
+  $('box-msg').textContent = data.duplicate ? `${rarityName} · ${data.name} (중복 → 조각 +1)` : `${rarityName} · ${data.name} 획득!`;
+  await refreshShop();
+};
+
+// 10) 보상: 교환 상점 · 조각
+async function refreshShop() {
+  await refreshHome();
+  const { data: items } = await sb.from('items').select('*').order('price');
+  const { data: owned } = await sb.from('student_items').select('item_id');
+  const ownedSet = new Set((owned || []).map(o => o.item_id));
+  const rName = { common: '일반', rare: '레어', epic: '에픽' };
+  $('shop-list').innerHTML = '';
+  (items || []).forEach(it => {
+    const row = document.createElement('div'); row.className = 'row-item';
+    row.innerHTML = `<span class="tag ${it.rarity}">${rName[it.rarity]}</span><span style="flex:1;">${it.name}</span>`;
+    if (ownedSet.has(it.id)) { row.insertAdjacentHTML('beforeend', '<span>보유</span>'); }
+    else {
+      const b = document.createElement('button'); b.className = 'btn small gold'; b.textContent = `${it.price}토큰`;
+      b.onclick = async () => { const { error } = await sb.rpc('exchange_item', { p_item: it.id }); if (error) toast(errText(error)); else { toast(`${it.name} 교환 완료!`); refreshShop(); } };
+      row.appendChild(b);
+    }
+    $('shop-list').appendChild(row);
+  });
+  const { data: shards } = await sb.from('shards').select('rarity, qty');
+  $('shard-list').innerHTML = '';
+  ['common','rare','epic'].forEach(r => {
+    const q = (shards || []).find(x => x.rarity === r)?.qty || 0;
+    const row = document.createElement('div'); row.className = 'row-item';
+    row.innerHTML = `<span class="tag ${r}">${rName[r]}</span><span style="flex:1;">조각 ${q} / 10</span>`;
+    if (q >= 10) {
+      const b = document.createElement('button'); b.className = 'btn small gold'; b.textContent = '교환';
+      b.onclick = async () => {
+        const cands = (items || []).filter(i => i.rarity === r && !ownedSet.has(i.id));
+        if (!cands.length) { toast('이 등급은 이미 다 모았어요.'); return; }
+        const { error } = await sb.rpc('redeem_shards', { p_rarity: r, p_item: cands[0].id });
+        if (error) toast(errText(error)); else { toast(`${cands[0].name} 획득!`); refreshShop(); }
+      };
+      row.appendChild(b);
+    }
+    $('shard-list').appendChild(row);
+  });
+}
+
+// 11) 캐릭터: 보유 아이템 착용
+async function refreshChar() {
+  const { data: owned } = await sb.from('student_items').select('item_id, items(name, kind, rarity)');
+  $('owned-list').innerHTML = '';
+  (owned || []).forEach(o => {
+    const row = document.createElement('div'); row.className = 'row-item';
+    row.innerHTML = `<span class="tag ${o.items.rarity}">${o.items.kind}</span><span style="flex:1;">${o.items.name}</span>`;
+    const b = document.createElement('button'); b.className = 'btn small blue'; b.textContent = '입기';
+    b.onclick = async () => { const { error } = await sb.rpc('equip_item', { p_item: o.item_id }); $('char-msg').textContent = error ? errText(error) : `${o.items.name} 착용!`; };
+    row.appendChild(b);
+    $('owned-list').appendChild(row);
+  });
+  if (!(owned || []).length) $('owned-list').textContent = '아직 아이템이 없어요. 랜덤박스나 상점을 이용해 보세요.';
+}
+
+// 화면 이동
+$('btn-goto-reward').onclick = $('nav-reward').onclick = $('nav-reward2').onclick = async () => { await refreshShop(); show('reward'); };
+$('btn-goto-char').onclick = $('nav-char').onclick = $('nav-char2').onclick = async () => { await refreshChar(); show('char'); };
+$('nav-home').onclick = $('nav-home2').onclick = async () => { await refreshHome(); show('home'); };
+
+drawSprite(document.getElementById('char-sprite'), 10);
+boot();
+</script>
+</body>
+</html>
