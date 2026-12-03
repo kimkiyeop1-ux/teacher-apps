@@ -589,7 +589,7 @@ h1 em,h1 b{color:#d97757}
     </section>
     <footer>
       <p class="made">제작: <b>김기엽(기엽쌤)</b> · 2026년 11월</p>
-      <p>이 페이지는 2026년 12월 3일 기준으로 작성했습니다. AI 서비스의 요금, 모델 이름, 화면은 자주 바뀌니 공식 페이지에서 최신 내용을 확인하세요. 5장 법률 내용은 이해를 돕기 위한 안내이며 법률 자문이 아닙니다.</p>
+      <p>이 페이지는 <span data-upd></span> 기준으로 작성했습니다. AI 서비스의 요금, 모델 이름, 화면은 자주 바뀌니 공식 페이지에서 최신 내용을 확인하세요. 5장 법률 내용은 이해를 돕기 위한 안내이며 법률 자문이 아닙니다.</p>
       <p>주요 출처</p>
       <ul>
         <li><a href="https://www.anthropic.com/pricing">Anthropic 요금 안내</a> · <a href="https://chatgpt.com/pricing">ChatGPT 요금 안내</a> · <a href="https://gemini.google/subscriptions/">Gemini 요금 안내</a></li>
@@ -631,6 +631,9 @@ h1 em,h1 b{color:#d97757}
 <nav id="pxdock" aria-label="AI 바로가기"><a class="c" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="m" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="o" href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 <div class="movebar" id="moveBar" hidden>📢 이 페이지가 새 주소로 옮겨졌어요. 질문 게시판도 새 주소에서 쓸 수 있어요. <a href="https://kimkiyeop1-ux.github.io/teacher-apps/claude-intro/" target="_blank" rel="noopener">새 주소로 가기 ↗</a></div>
 <script>
+/* 업데이트 일자: 페이지를 고칠 때마다 이 날짜만 바꾸면 모든 곳에 반영됨 */
+const UPDATED='2026-12-03';
+const upd=()=>{const [y,m,d]=UPDATED.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
 {
 const CH=[
  {n:0,t:'대화형 AI란?',s:'클로드·챗GPT·제미나이',d:'많이 쓰는 대화형 AI 세 가지가 무엇이 같고 무엇이 다른지 한눈에 비교해요. 1장부터는 그중 클로드를 중심으로 배워요.'},
@@ -992,7 +995,7 @@ const C=[
  law:'문화체육관광부·한국저작권위원회 「생성형 AI 저작권 안내서」(2023. 12.), 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」(2025. 6.)',
  src:[['한국저작권위원회 생성형 AI 저작권 등록 안내서','https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253']]}
 ];
-const T1=`<div class="tbox"><h3>표 1. 한눈에 비교</h3><p class="note">2026년 12월 3일 기준 · 가격은 미국 달러이며 한국 원화 가격과 앱 안 결제 가격은 다를 수 있어요. 이 페이지는 특정 서비스나 유료 요금제 가입을 권하지 않아요. 세 서비스 모두 이메일이나 구글 계정으로 가입해 쓰고, 클로드는 만 18세 이상만 쓸 수 있어요.</p>
+const T1=`<div class="tbox"><h3>표 1. 한눈에 비교</h3><p class="note">${upd()} 기준 · 가격은 미국 달러이며 한국 원화 가격과 앱 안 결제 가격은 다를 수 있어요. 이 페이지는 특정 서비스나 유료 요금제 가입을 권하지 않아요. 세 서비스 모두 이메일이나 구글 계정으로 가입해 쓰고, 클로드는 만 18세 이상만 쓸 수 있어요.</p>
 <div class="scroll"><table class="t1"><thead><tr><th>구분</th><th>클로드</th><th>챗GPT</th><th>제미나이</th></tr></thead><tbody>
 <tr><th>만든 회사</th><td>Anthropic</td><td>OpenAI</td><td>Google</td></tr>
 <tr><th>특징·이럴 때 좋아요</th><td>글쓰기·긴 문서·일 맡기기에 강한 업무 파트너예요. 공문·통신문을 다듬거나 자료로 문서·웹페이지를 만들 때 좋아요.</td><td>무엇이든 두루 잘하는 만능 비서예요. 이것저것 한곳에서 해결하고 싶을 때 좋아요.</td><td>구글 서비스와 한 몸인 비서예요. 구글 드라이브·지메일을 많이 쓸 때 좋아요.</td></tr>
@@ -1219,7 +1222,7 @@ const PXV=()=>`<div class="chapter"><span class="no">6장</span><h2>${PXT.t}</h2
 <div class="pxnote">💡 AI는 같은 프롬프트에도 매번 조금씩 다른 답을 줘요. '이런 결과가 나와요'는 대략적인 모양이에요.</div>`;
 document.addEventListener('click',e=>{const d=e.target.closest('.deepbtn');if(d)d.closest('.card').classList.toggle('open')});
 document.addEventListener('click',e=>{const b=e.target.closest('.pxtabs button');if(!b)return;const i=+b.dataset.px;b.parentElement.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',i===j));document.querySelectorAll('#pxsub>[data-pxs]').forEach((x,j)=>x.hidden=i!==j)});
-document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length+1}개 장 + 부록 2개 · 카드 ${C.length}장 · 실습 ${PXC.length+PXS.length}개</span><span>정독 약 50분</span><span>2026년 12월 3일 업데이트</span>`;
+document.getElementById('meta').innerHTML=`<span>${CH.filter(c=>!c.apx).length+1}개 장 + 부록 2개 · 카드 ${C.length}장 · 실습 ${PXC.length+PXS.length}개</span><span>정독 약 50분</span><span>${upd()} 업데이트</span>`;
 const nav=document.getElementById('nav');
 nav.innerHTML=CH.map(ch=>(ch.n===6?`<li data-n="x" class="pxli"><button type="button" data-to="practice"><b>6</b>${PXT.t}<small>${PXC.length+PXS.length}</small></button></li>`:'')+`<li data-n="${ch.n}"${ch.n===5?' class="six"':''}${ch.apx?' class="apxg"':''}><button type="button" data-ch="${ch.n}"><b>${ch.apx||ch.n}</b>${esc(ch.t)}<small>${ch.cards.length}</small><span class="car">▶</span></button><ul class="sub"><li><a href="#ch${ch.n}" data-to="ch${ch.n}" class="all">📖 ${lab(ch)} 처음부터 보기</a></li>${ch.cards.map(c=>`<li><a href="#${c.id}" data-to="${c.id}" data-id="${c.id}"><span>${no[c.id]}</span>${esc(c.term)}</a></li>`).join('')}</ul></li>`).join('')+`<li class="apx" data-n="p"><button type="button" data-to="prompts"><b>B</b>프롬프트 모음</button></li>`;
 const setH=()=>nav.querySelectorAll('.sub').forEach(u=>u.style.setProperty('--h',u.scrollHeight+'px'));setH();window.addEventListener('resize',setH);
@@ -1384,6 +1387,7 @@ route();
  bg.addEventListener('click',e=>{if(e.target===bg)bg.hidden=true});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')bg.hidden=true});
 })();
+document.querySelectorAll('[data-upd]').forEach(x=>x.textContent=upd());
 </script>
 </body>
 </html>
