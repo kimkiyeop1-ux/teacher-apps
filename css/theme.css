@@ -4,20 +4,20 @@
    ========================================================= */
 :root {
   /* 색 */
-  --color-bg: #E8EEE4;          /* 페이지 바탕 (연한 세이지) */
-  --color-surface: #F7F9F4;     /* 카드·검색창 바탕 */
-  --color-field: #3F6B52;       /* 머리말 운동장 초록 */
-  --color-ink: #1E3328;         /* 기본 글자 (짙은 솔잎색) */
-  --color-muted: #5B6D61;       /* 보조 글자 */
-  --color-on-field: #F4F7F1;    /* 초록 바탕 위 글자 */
-  --color-on-field-muted: #DDE8DF;
-  --color-accent: #D9A43A;      /* 강조 (경기장 라인 노랑) */
-  --color-border: #D5DED3;      /* 입력창 테두리 */
-  --color-chalk: #FFFFFF;       /* 코트 라인·썸네일 테두리 */
+  --color-bg: #FBFAFF;          /* 페이지 바탕 (아주 연한 라벤더 화이트) */
+  --color-surface: #FFFFFF;     /* 카드·검색창 바탕 */
+  --color-field: #2E3D7A;       /* 두더지 체육복 남색 (버튼·가이드 머리말) */
+  --color-ink: #24285A;         /* 기본 글자 (짙은 남보라) */
+  --color-muted: #5E6192;       /* 보조 글자 */
+  --color-on-field: #FFFFFF;    /* 남색 바탕 위 글자 */
+  --color-on-field-muted: #DCE0F7;
+  --color-accent: #FFE58A;      /* 강조 (두더지 노랑 하이라이트) */
+  --color-border: #D9D4F5;      /* 입력창 테두리 (연보라) */
+  --color-chalk: #FFFFFF;       /* 썸네일 테두리 */
 
   /* 글꼴 */
-  --font-title: 'Gaegu', 'Jua', sans-serif;       /* 큰 제목 (사이트 이름·가이드 제목): 손글씨 */
-  --font-display: 'Jua', 'Gowun Dodum', sans-serif; /* 카드 제목·섹션 제목: 둥근 글꼴 */
+  --font-title: 'Jua', 'Gowun Dodum', sans-serif;  /* 큰 제목 (사이트 이름·가이드 제목): 둥근 손글씨 */
+  --font-display: 'Jua', 'Gowun Dodum', sans-serif; /* 카드 제목·섹션 제목 */
   --font-body: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 본문 */
   /* 글꼴을 바꾸면 index.html·guide.html 위쪽의 Google Fonts 줄도 함께 바꾸세요 */
 

@@ -137,3 +137,79 @@ a { color: inherit; }
   .intro { font-size: 16.5px; }
   .tab { padding: 7px 12px; }
 }
+
+/* =========================================================
+   두더지 분위기 (메인 화면) — 픽셀풍 테두리와 캐릭터 머리말
+   색·글꼴 값은 theme.css에서 바꿉니다.
+   ========================================================= */
+.pix {
+  background: var(--color-surface);
+  border: 3px solid #24285A;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 #24285A;
+}
+.hero--home { background: none; color: var(--color-ink); padding: 22px 0 34px; overflow: visible; }
+.hero--home .hero-top { max-width: var(--page-width); margin: 0 auto; padding: 0 20px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff; border: 3px solid #8E88D6; border-radius: 999px;
+  padding: 6px 18px 6px 8px; box-shadow: 4px 4px 0 var(--color-border);
+}
+.brand img { width: 44px; height: 44px; object-fit: contain; }
+.brand b { font-family: var(--font-title); font-weight: 400; font-size: 22px; color: var(--color-ink); }
+.hero--home .hero-in {
+  max-width: var(--page-width); margin: 0 auto; padding: 26px 20px 30px;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+}
+.hero--home .eyebrow {
+  display: inline-block; background: #E6E1FB; color: var(--color-field); font-weight: 700; font-size: 15px;
+  border: 2px solid #8E88D6; border-radius: 10px; padding: 6px 12px;
+}
+.hero--home .site-name { font-size: clamp(40px, 6vw, 60px); line-height: 1.15; margin: 16px 0 12px; color: var(--color-ink); }
+.hero--home .intro { color: var(--color-muted); font-size: 18px; line-height: 1.7; max-width: 34em; white-space: normal; }
+.hero--home .byline { color: var(--color-field); font-weight: 700; }
+.hero--home .intro-link { color: var(--color-field); font-weight: 700; }
+.stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 280px; }
+.stage .bubble {
+  position: absolute; top: 6px; left: 0; background: #fff; border: 3px solid #24285A; border-radius: 18px;
+  padding: 12px 16px; font-weight: 700; font-size: 16px; white-space: nowrap; box-shadow: 4px 4px 0 #24285A;
+}
+.stage .bubble:after {
+  content: ""; position: absolute; bottom: -14px; left: 40px;
+  border: 8px solid transparent; border-top: 12px solid #24285A;
+}
+.stage .mole { width: 260px; filter: drop-shadow(6px 8px 0 rgba(36, 40, 90, 0.18)); }
+.hero--home .finder { margin-top: 0; padding: 14px 16px; }
+.hero--home .search input {
+  border: 0; border-radius: 0; background: transparent; padding: 8px 4px; font-size: 17px;
+}
+.hero--home .search input:focus { border-color: transparent; }
+.tab {
+  border: 3px solid #24285A; background: #fff; color: var(--color-muted);
+  border-radius: 999px; box-shadow: 3px 3px 0 #24285A; font-weight: 700;
+}
+.tab[aria-pressed="true"] { background: var(--color-field); color: #fff; }
+.card-link {
+  background: #fff; border: 3px solid #24285A; border-radius: 18px; box-shadow: 6px 6px 0 #24285A;
+}
+.card-link:hover { border-color: #24285A; }
+.card-link .thumb { border: 2px solid #24285A; }
+.card-title { color: var(--color-ink); }
+.card-cat {
+  background: #CDEFE0; border: 2px solid #24285A; border-radius: 999px; padding: 1px 10px; color: var(--color-ink);
+}
+.card-badge { background: #FFF0B3; border: 2px solid #24285A; border-radius: 999px; padding: 1px 10px; color: var(--color-ink); }
+.card-private { border: 2px solid #24285A; }
+.card-more { color: var(--color-field); }
+.card-more:after { content: " →"; }
+.foot { border-top: 3px dashed #8E88D6; color: var(--color-muted); }
+
+@media (max-width: 900px) {
+  .hero--home .hero-in { grid-template-columns: 1fr; }
+  .stage { min-height: 240px; }
+}
+@media (max-width: 560px) {
+  .hero--home .hero-in { padding: 20px 16px 26px; }
+  .stage .mole { width: 210px; }
+  .stage .bubble { white-space: normal; max-width: 220px; }
+}

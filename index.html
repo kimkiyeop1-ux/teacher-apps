@@ -7,33 +7,35 @@
   <meta name="description" content="수업과 학교 업무를 하다가 필요해서 직접 만든 도구 모음 · by 김기엽">
   <meta property="og:title" content="기엽쌤의 업무도구">
   <meta property="og:description" content="수업과 학교 업무에 바로 쓰는 도구 모음 · by 김기엽">
-  <meta name="theme-color" content="#3F6B52">
+  <meta name="theme-color" content="#2E3D7A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&family=Gowun+Dodum&display=swap">
-  <link rel="stylesheet" href="css/theme.css?v=20261129">
-  <link rel="stylesheet" href="css/layout.css?v=20261129">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+  <link rel="stylesheet" href="css/theme.css?v=20261215">
+  <link rel="stylesheet" href="css/layout.css?v=20261215">
 </head>
 <body>
-  <header class="hero">
-    <!-- 머리말 배경의 코트 라인. 진하기는 theme.css의 --court-opacity로 조절 -->
-    <svg class="court" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3">
-      <rect x="40" y="30" width="1120" height="340" rx="4"/>
-      <line x1="600" y1="30" x2="600" y2="370"/>
-      <circle cx="600" cy="200" r="70"/><circle cx="600" cy="200" r="5" fill="#fff"/>
-      <path d="M40 110h150v180H40"/><path d="M1160 110h-150v180h150"/>
-      <path d="M190 140a60 60 0 0 1 0 120"/><path d="M1010 140a60 60 0 0 0 0 120"/>
-    </svg>
+  <header class="hero hero--home">
+    <div class="hero-top">
+      <div class="brand"><img src="img/mole-wave.png" alt=""><b id="brandName">기엽쌤의 업무도구</b></div>
+    </div>
     <div class="hero-in">
-      <h1 class="site-name" id="siteName">기엽쌤의 업무도구</h1>
-      <p class="intro" id="intro"></p>
-      <p class="byline" id="byline"></p>
-      <a class="intro-link" href="intro.html">📺 이 도구들을 어떻게 만들었을까?</a>
+      <div class="hero-text">
+        <span class="eyebrow">묵묵히 앞으로 나아가는, 든든한 도구 모음</span>
+        <h1 class="site-name" id="siteName">기엽쌤의 업무도구</h1>
+        <p class="intro" id="intro"></p>
+        <p class="byline" id="byline"></p>
+        <a class="intro-link" href="intro.html">📺 이 도구들을 어떻게 만들었을까?</a>
+      </div>
+      <div class="stage">
+        <div class="bubble">오늘도 한 걸음씩! 골라 보세요</div>
+        <img class="mole" src="img/mole-ball.png" alt="농구공을 든 두더지 캐릭터">
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="finder">
+    <div class="finder pix">
       <label class="search">
         <span class="sr-only">프로그램 찾기</span>
         <input id="q" type="search" placeholder="프로그램 찾기 (예: 수행평가, 급식)" autocomplete="off">
@@ -45,6 +47,6 @@
   </main>
 
   <footer class="foot"><div class="wrap" id="footText"></div></footer>
-  <script src="js/main.js?v=20261129"></script>
+  <script src="js/main.js?v=20261215"></script>
 </body>
 </html>
