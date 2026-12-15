@@ -170,13 +170,6 @@ a { color: inherit; }
 .hero--home .byline { color: var(--color-field); font-weight: 700; }
 .hero--home .intro-link { color: var(--color-field); font-weight: 700; }
 .stage { position: relative; display: flex; justify-content: flex-start; align-items: center; }
-.mole-wrap { position: relative; padding-top: 70px; }
-.mole-label {
-  position: absolute; left: 0; top: 0; font-family: var(--font-title); font-size: 22px; color: var(--color-ink);
-  background: #fff; border: 3px solid #24285A; border-radius: 999px; padding: 4px 16px; box-shadow: 3px 3px 0 #24285A; white-space: nowrap;
-}
-.mole-label small { font-size: 15px; color: var(--color-muted); }
-.mole-arrow { position: absolute; left: 0; top: 40px; width: 170px; height: 80px; overflow: visible; }
 .stage .mole { display: block; width: 230px; image-rendering: pixelated; filter: drop-shadow(6px 8px 0 rgba(36, 40, 90, 0.18)); }
 .hero--home .finder { margin-top: 0; padding: 14px 16px; }
 .hero--home .search input {
@@ -211,5 +204,19 @@ a { color: inherit; }
 @media (max-width: 560px) {
   .hero--home .hero-in { padding: 20px 16px 26px; }
   .stage .mole { width: 200px; }
-  .mole-arrow { transform: scale(0.85); transform-origin: 0 0; }
-  }
+    }
+
+/* 메인 머리말: 캐릭터 · 문구 · 화살표를 한 상자(340x330)에 고정 */
+.mole-box { position: relative; width: 340px; height: 330px; flex: none; }
+.mole-box .mole { position: absolute; left: 90px; top: 80px; width: 230px; image-rendering: pixelated; filter: drop-shadow(6px 8px 0 rgba(36, 40, 90, 0.18)); }
+.mole-label {
+  position: absolute; left: 10px; top: 20px; font-family: var(--font-title); font-size: 22px; color: var(--color-ink);
+  background: #fff; border: 3px solid #24285A; border-radius: 999px; padding: 4px 16px; box-shadow: 3px 3px 0 #24285A; white-space: nowrap;
+}
+.mole-label small { font-size: 15px; color: var(--color-muted); }
+.mole-arrow { position: absolute; left: 0; top: 0; width: 340px; height: 330px; overflow: visible; }
+@media (max-width: 560px) {
+  .mole-box { transform: scale(0.72); transform-origin: top left; margin: 0 auto -92px; }
+  .hero--home .hero-in { justify-items: center; }
+  .stage { justify-content: center; }
+}
