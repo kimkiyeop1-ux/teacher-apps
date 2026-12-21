@@ -51,7 +51,7 @@ button.main:disabled{background:#9ca3af}
   </section>
 
   <section>
-    <h2>3. 촬영 (10장)</h2>
+    <h2>3. 촬영 (8장)</h2>
     <div id="stage">
       <video id="video" autoplay playsinline muted></video>
       <div id="cd"></div>
@@ -83,7 +83,7 @@ button.main:disabled{background:#9ca3af}
 
 <script>
 const W=600, H=1800, PW=480, PH=340, GAP=28, TOP=150;
-const SHOT_COUNT = 10, PICK_COUNT = 4;
+const SHOT_COUNT = 8, PICK_COUNT = 4;
 
 // 프레임 10종 (이름, 배경 색, 글자 색, 장식 종류)
 const FRAMES=[
@@ -323,7 +323,7 @@ async function shoot(){
 
   for (let i = 0; i < SHOT_COUNT; i++){
     $('progress').textContent = (i + 1) + ' / ' + SHOT_COUNT + ' 번째 촬영 준비';
-    for (let n = 3; n > 0; n--){
+    for (let n = 5; n > 0; n--){
       $('cd').textContent = n; $('cd').style.opacity = 1;
       await wait(1000);
     }
