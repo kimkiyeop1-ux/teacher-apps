@@ -6,13 +6,17 @@
 <title>축제 인생네컷</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Malgun Gothic',sans-serif;background:#f3f4f6;color:#111827;padding:16px;min-height:100vh}
-main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
-h1{font-size:20px;margin:8px 0 0}
-section{width:100%;background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-h2{font-size:16px;margin:0 0 10px}
+body{margin:0;font-family:'Malgun Gothic',sans-serif;background:#f3f4f6;color:#111827;min-height:100vh;padding:16px 16px 96px}
+header{max-width:760px;margin:0 auto;text-align:center}
+h1{font-size:20px;margin:8px 0 4px}
+#indicator{font-size:15px;color:#374151;margin-bottom:12px}
+#steps{max-width:760px;margin:0 auto}
+.step{display:none;background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.step.on{display:block}
+h2{font-size:18px;margin:0 0 12px}
+.hint{font-size:14px;color:#4b5563;margin:4px 0 12px}
 input[type=text]{font-size:18px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;max-width:340px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .thumb{background:#fff;border:3px solid transparent;border-radius:10px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 1px 4px rgba(0,0,0,.12);position:relative}
 .thumb.on{border-color:#2563eb}
 .thumb canvas{width:100%;height:auto;border-radius:6px}
@@ -25,65 +29,84 @@ input[type=text]{font-size:18px;padding:8px 10px;border:1px solid #cbd5e1;border
 #stage{position:relative;width:min(480px,92vw);aspect-ratio:4/3;background:#000;border-radius:12px;overflow:hidden;margin:0 auto}
 video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;color:#fff;font-weight:bold;text-shadow:0 0 12px #000;opacity:0;transition:opacity .2s}
-#progress{text-align:center;font-size:16px;margin:8px 0;color:#374151}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .15s;pointer-events:none}
 #flash.on{opacity:1}
-button.main{font-size:20px;padding:12px 26px;border:0;border-radius:10px;background:#2563eb;color:#fff;margin:6px}
-button.main:disabled{background:#9ca3af}
+#progress{text-align:center;font-size:16px;margin:10px 0;color:#374151;min-height:24px}
 #preview{display:block;height:58vh;max-width:92vw;margin:0 auto;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.center{display:flex;justify-content:center;flex-wrap:wrap;align-items:center}
-.hint{font-size:14px;color:#4b5563;margin:4px 0 10px}
-.hidden{display:none}
+.center{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+button.main{font-size:20px;padding:12px 26px;border:0;border-radius:10px;background:#2563eb;color:#fff}
+button.main:disabled{background:#9ca3af}
+button.sub{font-size:18px;padding:12px 22px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
+button.sub:disabled{color:#9ca3af;border-color:#e5e7eb}
+#nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;padding:10px 16px;gap:8px}
+#nav button{flex:1;max-width:260px;font-size:20px;padding:14px 0;border-radius:10px}
+#btnNext.main{background:#2563eb;color:#fff;border:0}
+#btnNext.main:disabled{background:#9ca3af}
+.hidden{display:none !important}
+#pickCount{font-size:16px}
 </style>
 </head>
 <body>
-<main>
+<header>
   <h1>축제 인생네컷</h1>
+  <div id="indicator"></div>
+</header>
 
-  <section>
-    <h2>1. 제목 입력</h2>
-    <input type="text" id="title" value="축제 인생네컷" maxlength="20">
-  </section>
+<div id="steps">
 
-  <section>
-    <h2>2. 프레임 고르기</h2>
+  <!-- 1단계: 프레임과 제목 -->
+  <section class="step" data-step="1">
+    <h2>1. 프레임과 제목 고르기</h2>
+    <p class="hint">제목을 쓰고 마음에 드는 프레임을 고르세요.</p>
+    <p><input type="text" id="title" value="축제 인생네컷" maxlength="20" placeholder="제목 입력"></p>
     <div id="grid" class="grid"></div>
   </section>
 
-  <section>
-    <h2>3. 촬영 (8장)</h2>
+  <!-- 2단계: 촬영 -->
+  <section class="step" data-step="2">
+    <h2>2. 촬영 (8장)</h2>
+    <p class="hint">카운트다운 5초 후 자동으로 찍힙니다. 8장을 모두 찍으면 다음 단계로 넘어갈 수 있습니다.</p>
     <div id="stage">
       <video id="video" autoplay playsinline muted></video>
       <div id="cd"></div>
       <div id="flash"></div>
     </div>
     <div id="progress"></div>
-    <div class="center"><button class="main" id="btnStart">촬영 시작</button></div>
-  </section>
-
-  <section id="pickSection" class="hidden">
-    <h2>4. 사진 4장 고르기</h2>
-    <p class="hint">고른 순서대로 위에서부터 들어갑니다. 4장을 고르면 "이 4장으로 만들기"를 누르세요.</p>
-    <div id="shots" class="grid"></div>
     <div class="center">
-      <span id="pickCount" style="font-size:16px;margin-right:12px">0 / 4 선택</span>
-      <button class="main" id="btnConfirm" disabled>이 4장으로 만들기</button>
+      <button class="main" id="btnShoot">촬영 시작</button>
     </div>
   </section>
 
-  <section>
-    <h2>5. 미리보기와 저장</h2>
+  <!-- 3단계: 사진 고르기 -->
+  <section class="step" data-step="3">
+    <h2>3. 사진 4장 고르기</h2>
+    <p class="hint">고른 순서대로 위에서부터 들어갑니다.</p>
+    <div id="shots" class="grid"></div>
+    <div class="center"><span id="pickCount">0 / 4 선택</span></div>
+  </section>
+
+  <!-- 4단계: 미리보기와 저장 -->
+  <section class="step" data-step="4">
+    <h2>4. 미리보기와 저장</h2>
+    <p class="hint">완성된 4컷입니다. 저장하거나 이전 단계로 돌아가 다시 고를 수 있습니다.</p>
     <img id="preview" alt="미리보기">
     <div class="center">
-      <button class="main" id="btnSave" disabled>이미지 저장</button>
-      <button class="main" id="btnAgain">다시 찍기</button>
+      <button class="main" id="btnSave">이미지 저장</button>
+      <button class="sub" id="btnRestart">처음부터 다시</button>
     </div>
   </section>
-</main>
+
+</div>
+
+<nav id="nav">
+  <button class="sub" id="btnPrev">이전</button>
+  <button class="main" id="btnNext">다음</button>
+</nav>
 
 <script>
 const W=600, H=1800, PW=480, PH=340, GAP=28, TOP=150;
-const SHOT_COUNT = 8, PICK_COUNT = 4;
+const SHOT_COUNT = 8, PICK_COUNT = 4, COUNTDOWN = 5;
+const STEP_NAMES = ['프레임과 제목', '촬영', '사진 고르기', '미리보기와 저장'];
 
 // 프레임 10종 (이름, 배경 색, 글자 색, 장식 종류)
 const FRAMES=[
@@ -101,10 +124,10 @@ const FRAMES=[
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
-let sel = 0, stream = null;
-let shots = [];    // 촬영한 10장 (캔버스)
-let chosen = [];   // 고른 사진의 번호(순서대로, 최대 4개)
-let photos = [];   // 최종 4장 (미리보기와 저장에 사용)
+let cur = 1, sel = 0, stream = null, busy = false;
+let shots = [];    // 촬영한 사진 (캔버스)
+let chosen = [];   // 고른 사진 번호 (순서대로, 최대 4개)
+let photos = [];   // 최종 4장
 let resultBlob = null;
 
 // 같은 장식이 항상 같은 위치에 나오도록 하는 난수
@@ -224,7 +247,7 @@ function compose(idx, pics, title){
 
 function toBlob(c){ return new Promise(r => c.toBlob(r, 'image/png')); }
 
-// 프레임 목록 (작은 미리보기 포함)
+// 1단계: 프레임 목록
 function buildGrid(){
   const grid = $('grid');
   grid.innerHTML = '';
@@ -238,25 +261,12 @@ function buildGrid(){
     const span = document.createElement('span');
     span.textContent = (i + 1) + '. ' + f.name;
     btn.append(cv, span);
-    btn.onclick = () => pick(i);
+    btn.onclick = () => { sel = i; buildGrid(); };
     grid.appendChild(btn);
   });
 }
 
-function pick(i){
-  sel = i;
-  document.querySelectorAll('.thumb').forEach((el, j) => el.classList.toggle('on', j === i));
-  renderPreview();
-}
-
-async function renderPreview(){
-  const blob = await toBlob(compose(sel, photos.length === PICK_COUNT ? photos : null, $('title').value.trim()));
-  resultBlob = blob;
-  $('preview').src = URL.createObjectURL(blob);
-  $('btnSave').disabled = photos.length !== PICK_COUNT;
-}
-
-// 촬영한 10장을 보여 주고 4장을 고르게 함
+// 3단계: 촬영한 사진 목록
 function renderShots(){
   const box = $('shots');
   box.innerHTML = '';
@@ -274,7 +284,6 @@ function renderShots(){
     box.appendChild(btn);
   });
   $('pickCount').textContent = chosen.length + ' / ' + PICK_COUNT + ' 선택';
-  $('btnConfirm').disabled = chosen.length !== PICK_COUNT;
 }
 
 function toggleChoose(i){
@@ -282,21 +291,35 @@ function toggleChoose(i){
   if (at >= 0) chosen.splice(at, 1);
   else if (chosen.length < PICK_COUNT) chosen.push(i);
   renderShots();
+  updateNav();
 }
 
-function confirmChoose(){
+// 4단계: 미리보기 만들기
+async function renderPreview(){
   photos = chosen.map(i => shots[i]);
-  renderPreview();
+  const blob = await toBlob(compose(sel, photos.length === PICK_COUNT ? photos : null, $('title').value.trim()));
+  resultBlob = blob;
+  $('preview').src = URL.createObjectURL(blob);
 }
 
 async function startCam(){
-  if (stream) return;
-  stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
-    audio: false
-  });
-  $('video').srcObject = stream;
-  await $('video').play();
+  if (stream) return true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    $('video').srcObject = stream;
+    await $('video').play();
+    return true;
+  } catch (e){
+    alert('카메라를 켤 수 없습니다. 카메라 권한을 허용했는지 확인해 주세요.\n\n오류: ' + e.message);
+    return false;
+  }
+}
+function stopCam(){
+  if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('video').srcObject = null;
 }
 
 // 화면에 보이는 모습(좌우 반전)과 같게 사진을 잘라 저장
@@ -312,18 +335,17 @@ function grab(){
   return c;
 }
 
+// 2단계: 촬영
 async function shoot(){
-  try { await startCam(); }
-  catch (e){ alert('카메라를 켤 수 없습니다. 카메라 권한을 허용했는지 확인해 주세요.\n\n오류: ' + e.message); return; }
-
-  $('btnStart').disabled = true; $('btnAgain').disabled = true;
-  $('pickSection').classList.add('hidden');
-  shots = []; chosen = []; photos = [];
-  renderPreview();
-
+  if (busy) return;
+  if (!(await startCam())) return;
+  busy = true;
+  updateNav();
+  $('btnShoot').disabled = true;
+  shots = []; chosen = [];
   for (let i = 0; i < SHOT_COUNT; i++){
     $('progress').textContent = (i + 1) + ' / ' + SHOT_COUNT + ' 번째 촬영 준비';
-    for (let n = 5; n > 0; n--){
+    for (let n = COUNTDOWN; n > 0; n--){
       $('cd').textContent = n; $('cd').style.opacity = 1;
       await wait(1000);
     }
@@ -335,26 +357,66 @@ async function shoot(){
     $('cd').style.opacity = 0;
     await wait(500);
   }
-  $('progress').textContent = '촬영이 끝났습니다. 아래에서 사진 4장을 고르세요.';
-  $('btnStart').disabled = false; $('btnAgain').disabled = false;
-  $('pickSection').classList.remove('hidden');
-  renderShots();
-  $('pickSection').scrollIntoView({ behavior: 'smooth' });
+  $('progress').textContent = shots.length + '장을 모두 찍었습니다. "다음"을 눌러 사진을 고르세요.';
+  $('btnShoot').disabled = false;
+  $('btnShoot').textContent = '다시 찍기';
+  busy = false;
+  updateNav();
 }
 
-$('title').onchange = () => { buildGrid(); renderPreview(); };
-$('btnStart').onclick = shoot;
-$('btnAgain').onclick = shoot;
-$('btnConfirm').onclick = confirmChoose;
+// 단계 이동
+function canGoNext(){
+  if (busy) return false;
+  if (cur === 2) return shots.length === SHOT_COUNT;
+  if (cur === 3) return chosen.length === PICK_COUNT;
+  return cur < 4;
+}
+
+function updateNav(){
+  $('indicator').textContent = cur + ' / 4 단계 · ' + STEP_NAMES[cur - 1];
+  $('btnPrev').disabled = cur === 1 || busy;
+  const next = $('btnNext');
+  next.classList.toggle('hidden', cur === 4);
+  next.disabled = !canGoNext();
+  next.textContent = cur === 3 ? '선택 완료' : '다음';
+}
+
+async function go(step){
+  if (busy) return;
+  // 촬영 단계를 떠날 때는 카메라를 끈다
+  if (cur === 2 && step !== 2) stopCam();
+  cur = step;
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', Number(s.dataset.step) === cur));
+  if (cur === 2){
+    $('progress').textContent = shots.length === SHOT_COUNT ? shots.length + '장을 찍었습니다. 다시 찍으려면 "다시 찍기"를 누르세요.' : '';
+    $('btnShoot').textContent = shots.length ? '다시 찍기' : '촬영 시작';
+    startCam();
+  }
+  if (cur === 3) renderShots();
+  if (cur === 4) await renderPreview();
+  updateNav();
+  window.scrollTo(0, 0);
+}
+
+$('btnNext').onclick = () => { if (canGoNext()) go(cur + 1); };
+$('btnPrev').onclick = () => go(cur - 1);
+$('btnShoot').onclick = shoot;
+$('title').onchange = () => { buildGrid(); };
 $('btnSave').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(resultBlob);
   a.download = '인생네컷_' + Date.now() + '.png';
   a.click();
 };
+$('btnRestart').onclick = () => {
+  shots = []; chosen = []; photos = [];
+  $('btnShoot').textContent = '촬영 시작';
+  $('progress').textContent = '';
+  go(1);
+};
 
 buildGrid();
-renderPreview();
+go(1);
 </script>
 </body>
 </html>
