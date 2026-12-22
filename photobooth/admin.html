@@ -26,6 +26,11 @@ button.done{background:#166534;color:#fff;border:0}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:#e5e7eb;color:#374151;margin-left:6px}
 .tag.ok{background:#dcfce7;color:#166534}
 #summary{font-size:16px;margin-bottom:6px}
+#notice{display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px;font-size:16px;line-height:1.6}
+#notice button{margin-top:8px}
+.danger{background:#dc2626;color:#fff;border:0}
+.danger:disabled{background:#9ca3af}
+.tools{display:flex;justify-content:flex-end;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -42,6 +47,8 @@ button.done{background:#166534;color:#fff;border:0}
 
   <!-- 기록 목록 -->
   <section id="panel" class="hidden">
+    <div id="notice"></div>
+    <div class="tools"><button class="danger" id="btnDeleteAll">전체 삭제</button></div>
     <div id="summary"></div>
     <div id="list"></div>
   </section>
@@ -118,6 +125,8 @@ async function render(){
   const list = await getAll();
   const sentCount = list.filter(r => r.sent).length;
   $('summary').textContent = `총 ${list.length}명 · 전송 완료 ${sentCount}명 · 남은 ${list.length - sentCount}명`;
+  showNotice(list.length);
+  $('btnDeleteAll').disabled = list.length === 0;
   const box = $('list');
   box.innerHTML = '';
   if (!list.length){
@@ -164,6 +173,49 @@ async function render(){
     box.appendChild(row);
   });
 }
+
+// ---------- 12월 31일 이후 삭제 안내 ----------
+const NOTICE_DATE = '2026-12-31';   // 이 날짜 이후 안내 표시
+const NOTICE_OFF_KEY = 'photobooth_notice_off';
+
+function todayStr(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function showNotice(count){
+  const box = $('notice');
+  const off = localStorage.getItem(NOTICE_OFF_KEY) === '1';
+  const due = todayStr() >= NOTICE_DATE && count > 0 && !off;
+  if (!due){ box.style.display = 'none'; return; }
+  box.innerHTML = '축제 사진 보관 기간이 지났습니다. 전송을 마쳤다면 사진과 번호를 삭제해 주세요.<br>' +
+    '<button class="sub" id="btnNoticeOff">삭제했어요 (안내 끄기)</button>';
+  box.style.display = 'block';
+  $('btnNoticeOff').onclick = () => { localStorage.setItem(NOTICE_OFF_KEY, '1'); render(); };
+}
+
+// ---------- 전체 삭제 ----------
+async function deleteAll(){
+  const list = await getAll();
+  const unsent = list.filter(r => !r.sent).length;
+  let msg = `저장된 ${list.length}건(사진과 번호)을 모두 삭제합니다.\n되돌릴 수 없습니다.`;
+  if (unsent > 0) msg += `\n\n※ 아직 전송 완료로 체크하지 않은 학생이 ${unsent}명 있습니다.`;
+  msg += '\n\n정말 삭제할까요?';
+  if (!confirm(msg)) return;
+
+  const db = await openDB();
+  await new Promise((res, rej) => {
+    const tx = db.transaction('records', 'readwrite');
+    tx.objectStore('records').clear();
+    tx.oncomplete = () => { db.close(); res(); };
+    tx.onerror = () => rej(tx.error);
+  });
+  localStorage.removeItem(NOTICE_OFF_KEY);
+  alert('모두 삭제했습니다.');
+  render();
+}
+$('btnDeleteAll').onclick = deleteAll;
 
 setupOrLogin();
 </script>
