@@ -129,7 +129,7 @@ const SHOT_COUNT = 8, PICK_COUNT = 4, COUNTDOWN = 5;
 const STEP_NAMES = ['프레임과 제목', '번호 입력', '촬영', '사진 고르기', '미리보기와 저장'];
 const LAST_STEP = 5;
 
-// 프레임 10종 (이름, 배경 색, 글자 색, 장식 종류)
+// 프레임 20종 (1~10번: 기본 시안, 11~20번: 추가 시안)
 const FRAMES=[
   {name:'기본 화이트', bg:['#ffffff','#f3f4f6'], ac:'#111827', deco:'none'},
   {name:'파스텔 핑크', bg:['#ffe4ec','#fff7fa'], ac:'#be185d', deco:'hearts'},
@@ -140,7 +140,45 @@ const FRAMES=[
   {name:'바다',       bg:['#bae6fd','#0284c7'], ac:'#ffffff', deco:'waves'},
   {name:'가을 단풍',  bg:['#fed7aa','#92400e'], ac:'#fff7ed', deco:'leaves'},
   {name:'칠판 분필',  bg:['#2f5d46','#1b3a2b'], ac:'#f5f5f4', deco:'chalk'},
-  {name:'무지개',     bg:['#fdf2f8','#eef2ff'], ac:'#7c3aed', deco:'rainbow'}
+  {name:'무지개',     bg:['#fdf2f8','#eef2ff'], ac:'#7c3aed', deco:'rainbow'},
+  {name:'로즈골드 우아', ac:'#7c4a57',
+    style:{font:'bold 56px Batang, Georgia, serif', title:'#7c4a57', date:'#a86b78', border:'#fffafa', pad:10, radius:6, shadow:true, slot:'#ecd3cf', slotText:'#a86b78'},
+    paint: c => { lin(c,'#fdf2f0','#f5d5cf'); c.save(); c.strokeStyle='#c08497'; c.lineWidth=3; c.strokeRect(24,24,W-48,H-48); c.restore(); }},
+  {name:'민트 카페', ac:'#115e59',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#115e59', date:'#0f766e', border:'#ffffff', pad:10, radius:22, shadow:true, slot:'#99f6e4', slotText:'#0f766e'},
+    paint: c => { lin(c,'#ccfbf1','#f0fdfa'); bokeh(c,51,['#5eead4'],30,10,45,0.3); }},
+  {name:'단풍 숲', ac:'#fff7ed',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#fff7ed', titleGlow:'#7c2d12', date:'#fed7aa', border:'#fff7ed', pad:8, radius:12, shadow:true, slot:'#9a3412', slotText:'#fed7aa'},
+    paint: c => { lin(c,'#7c2d12','#c2410c'); leavesColor(c,61,['#fbbf24','#f97316','#dc2626','#facc15'],50); }},
+  {name:'동화 구름', ac:'#1e3a8a',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#1e3a8a', date:'#1d4ed8', border:'#ffffff', pad:10, radius:24, shadow:true, slot:'#bfdbfe', slotText:'#1d4ed8'},
+    paint: c => { lin(c,'#93c5fd','#eff6ff'); clouds(c,71,12); }},
+  {name:'레트로 체크', ac:'#b91c1c',
+    style:{font:'bold 58px "Malgun Gothic", sans-serif', title:'#b91c1c', date:'#92400e', border:'#b91c1c', pad:10, radius:0, shadow:false, slot:'#fff7ed', slotText:'#b91c1c'},
+    paint: c => { c.fillStyle='#fef3c7'; c.fillRect(0,0,W,H); checker(c,60,'#fcd34d'); }},
+  {name:'우주 로켓', ac:'#e0e7ff',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#e0e7ff', titleGlow:'#818cf8', date:'#a5b4fc', border:'#c7d2fe', pad:8, radius:10, shadow:true, slot:'#1e1b4b', slotText:'#a5b4fc'},
+    paint: c => {
+      lin(c,'#0f0c29','#302b63'); stars(c,81,'#ffffff',160);
+      c.save(); c.fillStyle='#f59e0b'; c.globalAlpha=0.85; c.beginPath(); c.arc(90,260,70,0,7); c.fill();
+      c.strokeStyle='#fde68a'; c.lineWidth=6; c.beginPath(); c.ellipse(90,260,110,26,-0.3,0,7); c.stroke(); c.restore();
+    }},
+  {name:'종이 접기', ac:'#0f172a',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#0f172a', date:'#475569', border:'#ffffff', pad:8, radius:0, shadow:true, slot:'#e2e8f0', slotText:'#475569'},
+    paint: c => { c.fillStyle='#f8fafc'; c.fillRect(0,0,W,H); diamonds(c,91,['#93c5fd','#fca5a5','#86efac','#fde68a'],80); }},
+  {name:'수학 노트', ac:'#1d4ed8',
+    style:{font:'bold 56px "Malgun Gothic", sans-serif', title:'#1d4ed8', date:'#3b82f6', border:'#1d4ed8', pad:6, radius:0, shadow:false, slot:'#eff6ff', slotText:'#60a5fa'},
+    paint: c => { c.fillStyle='#ffffff'; c.fillRect(0,0,W,H); gridLines(c,40,'#bfdbfe'); }},
+  {name:'해변 여름', ac:'#0c4a6e',
+    style:{font:'bold 58px "Malgun Gothic", sans-serif', title:'#0c4a6e', date:'#075985', border:'#ffffff', pad:10, radius:14, shadow:true, slot:'#fef3c7', slotText:'#0369a1'},
+    paint: c => {
+      lin(c,'#fde68a','#38bdf8');
+      c.save(); c.fillStyle='#fff7ed'; c.globalAlpha=0.9; c.beginPath(); c.arc(W-110,180,60,0,7); c.fill(); c.restore();
+      waves(c,'#ffffff');
+    }},
+  {name:'파티 콘페티', ac:'#fef08a',
+    style:{font:'italic 900 60px "Malgun Gothic", sans-serif', title:'#fef08a', titleGlow:'#000000', date:'#fbcfe8', border:'#fef08a', pad:8, radius:12, shadow:true, slot:'#6d28d9', slotText:'#fbcfe8'},
+    paint: c => { lin(c,'#4c1d95','#be185d'); confetti(c,101,['#fde047','#34d399','#60a5fa','#f472b6','#ffffff'],150); }}
 ];
 
 const $ = id => document.getElementById(id);
@@ -258,9 +296,113 @@ function roundRect(ctx, x, y, w, h, r){
   ctx.closePath();
 }
 
+// ---------- 추가 시안(11~20번)에 쓰는 그림 도구 ----------
+function lin(ctx,c1,c2){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,c1); g.addColorStop(1,c2); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
+function bokeh(ctx,seed,cols,n,rmin,rmax,alpha){
+  const r=rng(seed); ctx.save(); ctx.globalAlpha=alpha;
+  for(let i=0;i<n;i++){ ctx.fillStyle=cols[i%cols.length]; ctx.beginPath(); ctx.arc(r()*W,r()*H,rmin+r()*(rmax-rmin),0,7); ctx.fill(); }
+  ctx.restore();
+}
+function stars(ctx,seed,col,n){
+  const r=rng(seed); ctx.save(); ctx.fillStyle=col;
+  for(let i=0;i<n;i++){
+    const x=r()*W, y=r()*H, s=3+r()*7;
+    ctx.beginPath();
+    for(let k=0;k<10;k++){ const a=Math.PI/5*k-Math.PI/2, rad=k%2?s/2.5:s; ctx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad); }
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+function clouds(ctx,seed,n){
+  const r=rng(seed); ctx.save(); ctx.fillStyle='#ffffff'; ctx.globalAlpha=0.8;
+  for(let i=0;i<n;i++){
+    const x=r()*W, y=r()*H;
+    ctx.beginPath(); ctx.arc(x,y,40,0,7); ctx.arc(x+40,y-15,50,0,7); ctx.arc(x+85,y,40,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+function leavesColor(ctx,seed,cols,n){
+  const r=rng(seed); ctx.save(); ctx.globalAlpha=0.5;
+  for(let i=0;i<n;i++){
+    ctx.fillStyle=cols[i%cols.length]; ctx.save(); ctx.translate(r()*W,r()*H); ctx.rotate(r()*6);
+    ctx.beginPath(); ctx.ellipse(0,0,12,22,0,0,7); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+function diamonds(ctx,seed,cols,n){
+  const r=rng(seed); ctx.save(); ctx.globalAlpha=0.4;
+  for(let i=0;i<n;i++){
+    const x=r()*W, y=r()*H, s=14+r()*22;
+    ctx.fillStyle=cols[i%cols.length];
+    ctx.beginPath(); ctx.moveTo(x,y-s); ctx.lineTo(x+s,y); ctx.lineTo(x,y+s); ctx.lineTo(x-s,y); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+function confetti(ctx,seed,cols,n){
+  const r=rng(seed); ctx.save();
+  for(let i=0;i<n;i++){
+    ctx.fillStyle=cols[i%cols.length]; ctx.save(); ctx.translate(r()*W,r()*H); ctx.rotate(r()*6);
+    ctx.fillRect(-6,-3,12,6); ctx.restore();
+  }
+  ctx.restore();
+}
+function waves(ctx,col){
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=6; ctx.globalAlpha=0.5;
+  for(let y=60;y<H;y+=90){ ctx.beginPath(); for(let x=0;x<=W;x+=10) ctx.lineTo(x,y+Math.sin(x/40+y)*14); ctx.stroke(); }
+  ctx.restore();
+}
+function gridLines(ctx,step,col){
+  ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=2; ctx.globalAlpha=0.6;
+  for(let x=0;x<=W;x+=step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0;y<=H;y+=step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.restore();
+}
+function checker(ctx,step,col){
+  ctx.save(); ctx.fillStyle=col; ctx.globalAlpha=0.5;
+  for(let y=0;y<H;y+=step) for(let x=0;x<W;x+=step) if(((x/step)+(y/step))%2===0) ctx.fillRect(x,y,step,step);
+  ctx.restore();
+}
+
+// 추가 시안 전용 합성 (배경·테두리·글자 색을 시안마다 다르게)
+function composeStyled(f, pics, title){
+  const s = f.style;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  f.paint(ctx);
+  const x = (W - PW) / 2;
+  for (let i = 0; i < 4; i++){
+    const y = TOP + i * (PH + GAP);
+    if (s.border){
+      ctx.save();
+      if (s.shadow){ ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 12; }
+      ctx.fillStyle = s.border; roundRect(ctx, x - s.pad, y - s.pad, PW + s.pad * 2, PH + s.pad * 2, s.radius + 4); ctx.fill();
+      ctx.restore();
+    }
+    ctx.save(); roundRect(ctx, x, y, PW, PH, s.radius); ctx.clip();
+    if (pics && pics[i]) ctx.drawImage(pics[i], x, y, PW, PH);
+    else {
+      ctx.fillStyle = s.slot; ctx.fillRect(x, y, PW, PH);
+      ctx.fillStyle = s.slotText; ctx.textAlign = 'center';
+      ctx.font = 'bold 40px "Malgun Gothic", sans-serif';
+      ctx.fillText('사진 ' + (i + 1), W / 2, y + PH / 2 + 14);
+    }
+    ctx.restore();
+  }
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = s.font; ctx.fillStyle = s.title;
+  if (s.titleGlow){ ctx.shadowColor = s.titleGlow; ctx.shadowBlur = 14; }
+  ctx.fillText(title || '축제 인생네컷', W / 2, 95);
+  ctx.restore();
+  const d = new Date();
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = '36px "Malgun Gothic", sans-serif'; ctx.fillStyle = s.date;
+  ctx.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`, W / 2, H - 90);
+  ctx.restore();
+  return c;
+}
+
 // 4컷 세로 스트립 합성 (사진이 없으면 자리 표시)
 function compose(idx, pics, title){
   const f = FRAMES[idx];
+  if (f.style) return composeStyled(f, pics, title);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, H);
