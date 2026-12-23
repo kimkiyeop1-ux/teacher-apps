@@ -31,6 +31,12 @@ button.done{background:#166534;color:#fff;border:0}
 .danger{background:#dc2626;color:#fff;border:0}
 .danger:disabled{background:#9ca3af}
 .tools{display:flex;justify-content:flex-end;margin-bottom:8px}
+.row img{cursor:zoom-in}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:16px}
+#viewer.show{display:flex}
+#viewer img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px;background:#fff}
+#viewer .vcap{color:#fff;font-size:17px;margin-top:10px}
+#viewer button{margin-top:12px;background:#fff}
 </style>
 </head>
 <body>
@@ -53,6 +59,13 @@ button.done{background:#166534;color:#fff;border:0}
     <div id="list"></div>
   </section>
 </main>
+
+<!-- 사진 확대 보기 -->
+<div id="viewer">
+  <img id="viewerImg" alt="확대된 사진">
+  <div class="vcap" id="viewerCap"></div>
+  <button id="btnViewerClose">닫기</button>
+</div>
 
 <script>
 const PIN_KEY = 'photobooth_admin_pin';   // 태블릿 안에만 보관 (저장소에는 넣지 않음)
@@ -140,6 +153,8 @@ async function render(){
     const img = document.createElement('img');
     img.src = URL.createObjectURL(rec.blob);
     img.alt = '사진 ' + rec.seq;
+    img.title = '눌러서 크게 보기';
+    img.onclick = () => openViewer(rec);
 
     const info = document.createElement('div');
     info.className = 'info';
@@ -173,6 +188,23 @@ async function render(){
     box.appendChild(row);
   });
 }
+
+// ---------- 사진 확대 보기 ----------
+let viewerUrl = null;
+function openViewer(rec){
+  if (viewerUrl) URL.revokeObjectURL(viewerUrl);
+  viewerUrl = URL.createObjectURL(rec.blob);
+  $('viewerImg').src = viewerUrl;
+  $('viewerCap').textContent = `순번 ${String(rec.seq).padStart(3,'0')} · 번호: ${fmtPhone(rec.phone)}`;
+  $('viewer').classList.add('show');
+}
+function closeViewer(){
+  $('viewer').classList.remove('show');
+  $('viewerImg').removeAttribute('src');
+  if (viewerUrl){ URL.revokeObjectURL(viewerUrl); viewerUrl = null; }
+}
+$('btnViewerClose').onclick = closeViewer;
+$('viewer').onclick = e => { if (e.target.id === 'viewer') closeViewer(); };
 
 // ---------- 12월 31일 이후 삭제 안내 ----------
 const NOTICE_DATE = '2026-12-31';   // 이 날짜 이후 안내 표시
