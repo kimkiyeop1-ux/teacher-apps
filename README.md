@@ -15,6 +15,7 @@
 | 학교 업무 | 체육대회 원앱 | [열기](https://kimkiyeop1-ux.github.io/sports-day-app/dev/) | [sports-day-app](https://github.com/kimkiyeop1-ux/sports-day-app) |
 | 학교 업무 | 급식지도 알리미 | [열기](https://lunch-duty-alimi.web.app) · [사용 예시](https://lunch-duty-alimi.web.app/demo.html) | lunch-duty-alimi (비공개) |
 | 학교 업무 | 보건실 침상 알리미 | 주소 미등록 | - |
+| 학교 업무 | 절세 계좌와 연말정산 한눈에 | [열기](https://claude.ai/artifact/13huZe9RchxRSBktNwmF2K) | Claude 아티팩트 |
 | AI 활용 | 클로드로 AI 입문 | [열기](https://kimkiyeop1-ux.github.io/teacher-apps/claude-intro/) | [teacher-apps/claude-intro](https://github.com/kimkiyeop1-ux/teacher-apps/tree/main/claude-intro) |
 | AI 활용 | AI 지시 코칭 프롬프트 | [열기](https://claude.ai/artifact/DreepvuSknkuSBFH31bKZB) | Claude 아티팩트 |
 
